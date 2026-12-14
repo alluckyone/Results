@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[skip=6pt plus 2pt minus 1pt,indent=0pt]{parskip}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},pdftitle={Hamiltonicity of Toeplitz Graphs with Consecutive Distances}}
+\title{Hamiltonicity of Toeplitz Graphs with Consecutive Distances}
+\author{Aliaksei Bondarionok}
+\date{14 December 2026 --- preprint v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact arithmetic characterization for the existence of a
+Hamiltonian cycle in the graph on \(0,\ldots,n-1\) with edge distances
+\(a\) and \(a+1\). For \(a\geq3\), the least order beyond which every
+order is Hamiltonian is \(2a(a+1)+1\), and there is an exceptional
+non-Hamiltonian graph at order \(2a(a+1)\). Below the critical quotient,
+explicit vertex partitions obstruct spanning \(2\)-factors in all
+nonzero residues at that quotient. For the noncentral critical orders, a signed-offset
+lattice construction reduces the problem to an alternating boundary
+matching on a square grid. An explicit rank function gives a complementary loop-free path
+cover. The classification and the exact conductors are also verified
+in Lean 4.
+\end{abstract}
+
+\section{Introduction and statement}\label{introduction-and-statement}
+
+Let \(T_n(a,b)\) be the simple undirected graph on \(\{0,\ldots,n-1\}\)
+with an edge \(\{x,y\}\) when \(|x-y|\in\{a,b\}\). There are no
+wraparound edges in this definition. We determine the Hamiltonian orders
+for \(b=a+1\).
+
+\begin{theorem}\label{thm:main}
+For $a\geq2$, put $m=2a+1$, $N=2a(a+1)$, and write $n=qm+r$ with $0\leq r<m$. Then $T_n(a,a+1)$ has a Hamiltonian cycle if and only if one of the following holds:
+\begin{enumerate}
+\item $r=0$ and $q\geq1$;
+\item $r>0$ and $q\geq a$, except that $n=N$ is not Hamiltonian when $a\geq3$.
+\end{enumerate}
+For $a=1$, the answer is $n\geq3$.
+\end{theorem}
+
+The conductor, defined as the least \(C\) for which every order
+\(n\geq C\) is Hamiltonian, is \(N+1\) for \(a\geq3\), \(10\) for
+\(a=2\), and \(3\) for \(a=1\). For example, at \(a=3\) the Hamiltonian
+orders below \(25\) are \(7,14,21,22,23\). At \(a=5\) the order \(60\)
+is the exceptional hole; all orders from \(61\) onward are Hamiltonian.
+
+\paragraph{Relation to prior work.} Van Dal et al.~\cite{vandal} and Heuberger
+\cite{heuberger} establish several families of Hamiltonian orders and
+obstructions, including modular orders and small-parameter cases.
+Integer-lattice coordinates for two-distance graphs are already used in
+\cite{heuberger}. Löwenstein, Rautenbach, and Soták \cite[Theorem~10]{lrs} prove
+eventual Hamiltonicity for all coprime opposite-parity pairs, which
+includes consecutive distances. White, Guy, and Scheidler \cite{whitepre,white}
+study these same cycles as difference necklaces; their fixed-pair
+recurrence and generating-function results include several small
+consecutive pairs, including \((2,3)\) and \((3,4)\), and their additive gluing lemma gives
+the modular extension used here. The result below gives a uniform exact
+threshold and exceptions; the proof uses explicit signed-offset routing
+and a direct square-grid path construction with no external
+square-completion theorem.
+
+The proof gives a direct decision procedure using division with
+remainder and integer comparisons, polynomial in the bit length of
+\((a,n)\). The constructive proof also describes how to recover a cycle when one exists. The result concerns only this restricted
+family of graphs.
+
+\section{Necessity below the critical
+quotient}\label{necessity-below-the-critical-quotient}
+
+For any spanning $2$-factor $F$ and partition $P,Q$ of the vertices, degree
+counting yields
+
+\[\lvert P\rvert-\lvert Q\rvert=\lvert E_F(P)\rvert-\lvert E_F(Q)\rvert\leq\lvert E_G(P)\rvert.\tag{1}\]
+
+For $q=0$, the graph is a proper induced subgraph of the modular
+cycle \(C_m\): x maps to x modulo m, and the two distances are +/-a
+modulo m. Hence there is no cycle.
+
+Suppose $1\leq q<a$ and $1\leq r<m$. The following
+are explicit violations of (1).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(r\leq a\)-q, in block t of length m (t=0,\ldots,q-1) select its
+  first a-t and last t+1 vertices, and select all r final vertices. P
+  has q(a+1)+r vertices. Each full block contributes exactly one
+  internal b=a+1 edge between the two runs. Across consecutive blocks
+  the adjoining runs have combined length a; at the final boundary their
+  combined length is \(q+r\leq a\). The other pairs of runs are farther
+  apart than b. Thus \(E_G(P)\) has q edges and
+  \textbar P\textbar-\textbar Q\textbar=q+r\textgreater q.
+\item
+  If \(a-q\leq r\)\textless=a+q+1, partition n into 2q+1 consecutive
+  blocks of lengths a or a+1, with exactly q+r-a long blocks. Color
+  alternately P,Q, starting and ending P. If \(L_P\),\(L_Q\) count long
+  P and Q blocks, the only edges within P are one a-edge in each long P
+  block and one b-edge across each short Q block. Hence
+  \textbar{}\(E_G(P)\)\textbar=\(L_P\)+q-\(L_Q\) while
+  \textbar P\textbar-\textbar Q\textbar=a+\(L_P\)-\(L_Q\). The
+  difference is a-q\textgreater0.
+\item
+  If \(r\geq a\)+q+1, first construct q+1 blocks of length m, taking a+1
+  consecutive P vertices in block t starting at local index t
+  (t=0,\ldots,q). Each contributes exactly one a-edge. Distinct P runs
+  in successive blocks are separated by distance at least a+2. Delete
+  the last m-r vertices of the last block; all deleted vertices belong
+  to Q. Then \textbar{}\(E_G(P)\)\textbar=q+1 and
+  \textbar P\textbar-\textbar Q\textbar=q+1+m-r\textgreater q+1.
+\end{enumerate}
+
+The same degree count with edge weights in $[0,1]$ of incident sum
+two gives the same inequality, so these partitions also rule out
+fractional spanning $2$-factors. At q=a, the alternating-block count in (b) is
+an equality for every choice of the r long blocks. Equation (1) then
+forces every edge within P to be selected, and every edge within Q
+excluded, in every spanning 2-factor. These tight partitions led
+computationally to the square core below. The sufficiency proof
+constructs the exterior directly and does not rely on a claim that all
+its edges are forced.
+
+\section{Modular extension}\label{modular-extension}
+
+On m vertices, traversal by adding a modulo m is a cycle, since
+gcd(a,m)=1. Its edges have distance a or b.
+
+This splice is a special case of the additive gluing construction of
+White, Guy, and Scheidler \cite[Lemma~2.3]{whitepre}. Given a Hamiltonian cycle
+on 0,\ldots,n-1, its edge (n-1-a,n-1) is mandatory since the last vertex
+has only two possible neighbors. Append a translated modular m-cycle,
+removing its edge (n,n+a), and remove the old mandatory edge. Insert
+(n-1-a,n) and (n-1,n+a); both have distance b. These two edges join the
+two paths into one Hamiltonian cycle. Thus \(n\mapsto n+m\) always
+preserves Hamiltonicity.
+
+For each nonzero residue $r\neq a$, its first candidate is
+$n=am+r=N+(r-a)$. It suffices to construct $N+s$ for $1\leq s\leq a$
+and $N-s$ for $1\leq s<a$. In the central residue $r=a$, we treat
+$N$ separately and construct $N+m$. The residue $r=0$ starts at $m$.
+
+\section{Uniform signed-offset
+exterior}\label{uniform-signed-offset-exterior}
+
+Fix $s\geq1$, and set $p=0$ for $n=N+s$ or $p=1$ for $n=N-s$. In the positive
+case \(s\leq a\); in the negative case $s<a$. Define
+
+\[\begin{aligned} W&=a+1-p, & h&=W-s\geq1,& R&=a+s+p,\\ \ell&=a+p=W-1+2p, & c&=1-2p. \end{aligned}\]
+
+Then h+R=2a+1 and R=\(\ell\)+s. Represent a vertex x uniquely by
+
+\[x=\ell I+WJ-p,\qquad 1\leq I\leq W,\]
+
+where \(J\) is integral. Uniqueness follows from \(\gcd(\ell,W)=1\) and the chosen complete system \(1,\ldots,W\) for \(I\). A positive horizontal step increases \(I\) by one, replacing \((W,J)\) by \((1,J+\ell)\) at the seam. A positive vertical step increases \(J\) by one. Thus the step lengths in the graph are \(\ell\) and \(W\). Write \(t=I+J\). A positive horizontal seam step changes \(t\) by \(2p\) and preserves parity. With \(\mathbf{1}_{S}\) denoting the indicator of \(S\), the vertex domain is exactly
+\[
+\begin{array}{ll}
+x=Wt-I,\quad          &1\leq t\leq 2a+\mathbf{1}_{I>h}, \quad p=0,\\
+x=Wt+I-1,\quad        &0\leq t\leq 2a+\mathbf{1}_{I\leq h},\quad p=1.
+\end{array}
+\]
+The free core \(C\) is the ordinary \(s\times s\) grid
+
+\[h<I\leq W,\qquad 0\leq J<s.\]
+
+Its internal edges are the usual unit horizontal/vertical grid edges. No
+seam edge has both endpoints in C, because its other endpoint has
+I=\(1\leq h\).
+
+Select exterior edges by the following parity rule (horizontal refers to
+the \(I\) direction). Edges entirely in C are temporarily omitted. For a
+positive horizontal edge starting at (I,J), select iff t has parity 1-p
+if J\textless0, or \(J\geq R\), or (I=W and J\textless s); otherwise
+select iff parity p.~For a positive vertical edge starting at (I,J),
+select iff t has parity p if I\textgreater h and \(J\geq s\)-1;
+otherwise select iff parity 1-p.~Only edges with valid endpoints are
+considered.
+
+We now prove that these edges cover every exterior vertex by disjoint
+paths and give a reflection pairing at the core boundary.
+
+\subsection{Rectangular routing band}\label{rectangular-routing-band}
+
+Let B=\{\(1\leq I\)\textless=h, \(0\leq J\)\textless R\}. This rectangle
+lies completely inside the domain since h+R-1=2a. Within B, selected
+edges form zigzags directed alternately horizontal-positive (from t
+parity p) and vertical-positive (from t parity 1-p). Each zigzag has one
+input at the bottom or left and one output at the right or top. Each
+vertex belongs to exactly one zigzag; its integer index
+
+\[d=\left\lfloor (I-J-p)/2\right\rfloor\]
+
+is preserved along selected edges. Inputs are bottom (I,0) for I parity
+p, or left (1,J) for J parity p.~Outputs are right (h,J) for h+J parity
+p, or top (I,R-1) for I+R parity p.~At a corner the orientation
+specifies which port is used; a one-vertex zigzag is allowed. The
+indices form the integer interval {[}L,U{]}, with
+
+\[L=-p-\left\lfloor(R-1-p)/2\right\rfloor,\quad U=\left\lfloor(h-p)/2\right\rfloor,\quad L+U=c-s.\tag{2}\]
+
+Each index occurs exactly once as an input and once as an output, since
+bottom indices are positive for p=0 and nonnegative for p=1, while left
+indices cover the complementary lower range.
+
+\subsection{Lower cap}\label{lower-cap}
+
+In J\textless0 both positive edge types are selected at t parity
+1-p.~Orient a lower-cap zigzag in the direction of increasing I and
+decreasing J. It alternates one down step and one right step, from a
+bottom port (\(I_0\),0) of parity \(I_0\)=p (mod 2) to a wrap at I=W.
+The t values alternate \(I_0\)-1 and \(I_0\); the first has parity 1-p
+and is at least the domain minimum 1-p.~After wrapping, t becomes
+\(I_0\)-1+2p; the path reaches the left band port at J'=\(I_0\)-2+2p.
+This is in {[}0,\(\ell\)-1{]} and has parity p.~Conversely, every left
+port with J'\textless{}\(\ell\) is reached this way, since
+\(I_0\)=J'+2-2p lies in {[}1,W{]}. The lower cap contains no other
+components: every vertex is on a zigzag with these monotone steps, and
+the lower t boundary supplies no selected edge below the domain; the
+other boundaries are exactly the bottom ports or the wrap. For
+\(I_0\)\textless=h this joins two band inputs; for \(I_0\)\textgreater h
+the bottom port is in C. The remaining left inputs
+J'\textgreater=\(\ell\) are connected directly through the wrap to core
+right ports at J'-\(\ell\).
+
+The bottom input has index d=(\(I_0\)-p)/2, and its left counterpart has
+index floor((1-J'-p)/2)=c-d.~Hence the input connection is the
+reflection
+
+\[A(d)=c-d\tag{3}\]
+
+when the reflected index lies in {[}L,U{]}; otherwise the input ends on
+C.
+
+\subsection{Upper cap and right-upper
+region}\label{upper-cap-and-right-upper-region}
+
+In \(J\geq R\) only columns \(I\leq h\) are present. Both edge types are
+selected at t parity 1-p, and the upper t bound in these columns is 2a+p
+(parity p). Thus each zigzag begins at a top band port (\(I_0\),R-1)
+with \(I_0\)+R parity p, goes up, left, up, left, and exits the left
+wrap into column W at J'=\(I_0\)+s-1. This last equality follows from t
+alternating \(I_0\)+R-1 and \(I_0\)+R and from the wrap changing t by
+2p. Every upper-cap vertex is on one such path: reverse the monotone
+steps until J=R-1, or trace forward to the wrap. There are no selected
+edges crossing the upper t boundary. These paths connect top band
+outputs to the right-upper region.
+
+In the right-upper region I\textgreater h,\(J\geq s\), both positive
+edge types are selected at t parity p; the upper t bound is 2a+1-p, of
+parity 1-p.~A right band output (h,\(J_0\)) with \(J_0\)\textgreater=s
+enters this region, then alternates right, down. It either meets the
+core top at (h+\(J_0\)-s+1,s-1) if \(J_0\)\textless=2s-1, or reaches the
+wrap at (W,\(J_0\)-s) if \(J_0\)\textgreater=2s. In the latter case it
+goes through the upper cap to the top band output with
+\(I_0\)=\(J_0\)-2s+1. All right-upper vertices are covered: tracing the
+monotone zigzag backward reaches the right band port; tracing it forward
+reaches the top of C or the wrap. The t bounds eliminate an edge to a
+nonexistent vertex at the upper boundary. Right outputs with
+\(J_0\)\textless s go directly to core left ports. The formula for
+\(I_0\) is in the band range whenever the wrap occurs:
+\(J_0\)\textless=R-1, and in the negative case the endpoint \(J_0\)=R-1
+has the wrong parity to be a right port.
+
+The right band output has index d=(h-\(J_0\)-p)/2; the top output has
+index d'=floor((\(I_0\)-(R-1)-p)/2)=(\(I_0\)-R-p)/2. Substituting the
+connection gives d'=c-2s-d.~Thus the output connection is the second
+reflection
+
+\[B(d)=c-2s-d\tag{4}\]
+
+when the reflected index is in {[}L,U{]}; otherwise the output ends on
+C.
+
+For clarity, the four regions (band, lower cap, upper cap, right-upper
+region) together with C partition the domain: when \(I\leq h\) and
+\(J\geq 0\) we are in B or upper cap; when I\textgreater h and
+\(J\geq 0\) we are in C or right-upper region. The parity rules above
+assign the required connecting edge at each port and no additional
+edges. In each cap the zigzag t levels differ by one, so all
+domain-boundary assertions follow directly from the parity of the
+limiting t level. Hence no vertex outside C is unaccounted for.
+
+\subsection{Exterior has no cycle; its pairing is a
+reflection}\label{exterior-has-no-cycle-its-pairing-is-a-reflection}
+
+Contract each band zigzag to its index d.~It has exactly two ports,
+input and output. An internal connection is given by A or B in (3),(4);
+a missing connection is a core terminal. A and B are fixed-point-free
+involutions (c odd). They have no common pair since s\textgreater0. A
+hypothetical cycle must alternate A and B, but A(B(d))=d+2s and
+B(A(d))=d-2s. A nonempty alternating walk of this form cannot close on
+the integers. Therefore every exterior component is a path.
+
+By (2), the input ports that terminate on the core have
+d=L,\ldots,L+s-1, and the output ports terminating on the core have
+d=U-s+1,\ldots,U. The core ports alternate selected/unselected among all
+4s outward-pointing stubs. Specifically, along the left side the
+selected ports satisfy h+J parity p; on the top I+s-1 parity p; on the
+right W+J parity 1-p; on the bottom I parity p.~At each corner the two
+incident stubs are complementary. This also treats s=1, when the two
+selected stubs attach to the same grid vertex.
+
+Number the selected core stubs in cyclic order along left (J
+increasing), top (I increasing), right (J decreasing), bottom (I
+decreasing). The output indices occur in decreasing order
+U,\ldots,U-s+1: direct left ports correspond to \(J_0\)\textless s and
+top ports to \(J_0\)\textgreater=s in the right-band-output formula. The
+input indices occur in increasing order L,\ldots,L+s-1: right ports
+correspond to J'\textgreater=\(\ell\) and bottom ports to
+J'\textless{}\(\ell\) in the left-band-input formula. Thus for terminal
+index i=0,\ldots,2s-1 its d-index is
+
+\[d=\begin{cases}U-i,&i<s,\\ L+i-s,&i\geq s.\end{cases}\]
+
+Both reflections preserve the orbit $\{d,c-d\}$ modulo $2s$. Since $L+U=c-s$, the input formula equals $c-(U-i)$ for $i\geq s$, so both formulas give the same reflection orbit as $U-i$. There are $s$ such two-element orbits, each
+appearing at exactly two terminals. Every exterior path has exactly two
+terminal stubs and belongs to one class. Therefore its endpoint pair
+must be those two terminals in its class, yielding the reflection
+
+\[Q(i)\equiv 2U-c-i\pmod{2s}.\tag{5}\]
+
+This proves the exterior construction for both signs and every
+admissible s. At s=1 the two stubs lie at the single core vertex, so the
+exterior alone closes into a spanning cycle.
+
+\section{Direct square filling}\label{sec:square}
+
+We use a rank function to fill the core with disjoint paths. A boundary
+\emph{stub} is the outward incidence of a grid edge; a corner has two
+distinct stubs. Number all $4s$ stubs starting on the left, proceeding
+up the left side, right across the top, down the right, and left across
+the bottom. The selected stubs are $t=2\nu+\epsilon$, where
+$0\leq\nu<2s$ and $\epsilon\in\{0,1\}$ specifies the alternating phase.
+
+\begin{lemma}\label{lem:square}
+For either phase and every odd $z$, the $s\times s$ grid admits a
+spanning collection of disjoint paths pairing the selected stubs
+by $\nu\mapsto z-\nu\pmod{2s}$. A one-vertex path is allowed.
+\end{lemma}
+
+\begin{proof}
+In full stub coordinates the desired reflection is
+$t\mapsto 2(z+\epsilon)-t \pmod{4s}$. Its two fixed slots
+are opposite and unselected. Choose the axis representative in
+$[0,2s-1]$; by rotating the square a quarter turn if it falls on the
+top, put that representative at a left slot $c_0$, $0\leq c_0<s$.
+In these coordinates let $c_1=s-1-c_0$. For a grid vertex
+$(i,j)\in\{0,\dots,s-1\}^2$, set
+\[
+\begin{gathered}
+ L(i,j)=\left\lfloor\frac{i+|j-c_0|}{2}\right\rfloor,\qquad
+ H(i,j)=\left\lfloor\frac{i+s-|j-c_1|}{2}\right\rfloor,\\
+ \rho(i,j)=\max\{L(i,j),\min\{i,H(i,j)\}\}.
+\end{gathered}
+\]
+Use precisely the unit edges whose endpoints have equal rank $\rho$,
+and retain all selected stubs. Since $|j-c_0|+|j-c_1|\leq s-1$,
+we have $L\leq H$ and $0\leq\rho<s$. For a fixed rank $k$, put
+$x=|j-c_0|$ and $y=|j-c_1|$. Expanding the two floors gives
+\begin{equation}\tag{6}\label{eq:rank-cases}
+\begin{array}{c|l}
+ \text{column} & \rho(i,j)=k\ \text{if and only if}\\ \hline
+ i<k & x\in\{2k-i,\ 2k+1-i\}\\
+ i=k & x\leq k+1,\quad y\leq s-k\\
+ i>k & y\in\{i+s-2k-1,\ i+s-2k\}.
+\end{array}
+\end{equation}
+
+\emph{Degree and connectivity.}
+Count the stubs as incidences when checking degrees. In a column
+$i<k$, the left incidence is active exactly at the upper distance
+$2k+1-i$, and the right one exactly at the lower distance $2k-i$.
+The vertical incidence goes toward $c_0$ at the upper distance and
+away from $c_0$ at the lower distance. These rules follow by changing
+$i$ or $j$ by one in \eqref{eq:rank-cases}; at $i=k-1$ the inward step
+satisfies the middle row by $x+y\leq s-1$.
+For a boundary step the rules agree with the alternating stubs:
+the distances from the axis on the left, top, right and bottom
+are respectively
+\[
+  |j-c_0|,\qquad s+i-c_0,\qquad
+  2s-|j-c_1|,\qquad i+c_0+1,
+\]
+and a stub is selected exactly when its distance is odd.
+For example, at $i=0$ the larger of the two rank distances is odd;
+at $j=0$ or $j=s-1$, an outward vertical step is selected exactly
+at the smaller distance. The substitution
+$(i,c_0,k)\mapsto(s-1-i,c_1,s-1-k)$ reflects horizontal directions,
+interchanges $L$ with $s-1-H$, and takes rank $k$ to $s-1-k$.
+It gives the rules for $i>k$. Thus every off-center vertex has one
+horizontal and one vertical incidence.
+
+In column $k$, the allowed rows form the intersection
+\[
+ [0,s-1]\cap[c_0-k-1,c_0+k+1]\cap[c_1-(s-k),c_1+(s-k)].
+\]
+This interval is nonempty: its last two intervals overlap between
+their centers, because $|c_0-c_1|\leq s-1$.
+At a row of this interval, the left and right incidences are active
+exactly when the corresponding bound $x\leq k+1$ or $y\leq s-k$
+is tight. A downward incidence is lost exactly at a lower endpoint
+of one of the last two intervals, and an upward incidence at an upper
+endpoint. These statements include the bottom and top stubs by the
+odd-distance rule above. The two lower endpoints are $c_0-k-1$ and
+$k-c_0-1$, and can coincide only at $-1$; the two upper endpoints
+can coincide only at $s$. Thus every tight bound replaces one missing
+vertical incidence by a horizontal one, and the degree is again two.
+
+Each left-arm vertex reaches column $k$: at the larger distance
+take a vertical step toward $c_0$ first, then take the inward
+horizontal edge. The reflected rule gives the same conclusion from
+the right. The vertices of column $k$ form a contiguous vertical
+path, so each rank is connected.
+
+\emph{Boundary pairing.}
+If a stub lies at odd cyclic distance $d$ from $c_0$, its incident
+vertex has rank $\lfloor d/2\rfloor$. On the left this follows from
+$\rho(0,j)=\lfloor|j-c_0|/2\rfloor$; on the right it follows by the
+reflection above and the oddness of $d=2s-|j-c_1|$. On the top and
+bottom, $L$ and $H$ coincide when the displayed side distance is
+odd and equal its half rounded down. Therefore a rank $k$ meets
+exactly the two stubs at $c_0\pm(2k+1)\pmod{4s}$. With the stub
+endpoints included, its connected graph has degree two at all
+grid vertices and exactly two degree-one vertices, so it is a path.
+Undoing the rotation gives the claimed reflection.
+\end{proof}
+
+For the exterior $Q(\nu)=e-\nu$ with $e=2U-c$ from (5), take the
+interior reflection $\nu\mapsto e+2-\nu$.
+Composing the two reflections adds two modulo $2s$, hence has exactly
+two orbits, one on each parity. The reflections exchange parity;
+the union of their matchings is connected. Expanding the matched
+paths therefore gives a single Hamiltonian cycle through the core and
+the entire exterior. When $s=1$ the two stubs of the only core vertex
+already close the exterior path. This handles both $N+s$ and $N-s$.
+
+\section{The central hole and the next central
+seed}\label{the-central-hole-and-the-next-central-seed}
+
+Use the checkerboard diamond coordinates
+
+\[\lambda(u,v)=\frac{m(v+1)-u}{2},\quad 0\leq u,v\leq 2a,\quad u+v\text{ odd}.\]
+
+These labels run consecutively from 1 to N (row by row in decreasing u).
+Ordinary diagonal unit steps have lengths a or b. The only other allowed edges are seam edges between $u=0$ and
+$u=2a$ with $v$-difference $0$ or $2$. Indeed, substituting in
+$2\Delta\lambda=m\Delta v-\Delta u$ with
+$|\Delta u|\leq 2a$ leaves just the diagonal steps and these seams. The two classes according to u parity have equal
+size a(a+1); every ordinary edge crosses them, and every seam edge lies
+within the even class. Equation (1) in its equality form therefore
+forbids all seam edges in a 2-factor. Every boundary vertex of the
+remaining diamond has degree two. The ordinary diagonal perimeter edges
+form a single zigzag cycle on the vertices of boundary distance at most
+one (trace the four sides in turn). Each of its edges meets a vertex on
+the boundary itself, so all of its edges are forced. Removing this cycle
+leaves a translated \(D_{a-2}\), nonempty for \(a\geq 3\). Therefore n=N
+is not Hamiltonian for \(a\geq 3\). For a=2 the outer ring is the full
+diamond: e.g.~the 0-based cycle 0,2,5,7,10,8,11,9,6,4,1,3,0 is valid.
+
+For n=N+m use the rectangle with the same u range and
+\(0\leq v\)\textless=2a+2, u+v odd. The same lambda labels exactly
+1,\ldots,N+m. Let \(w_a\)=a if a is odd and a-1 if a is even. We prove a
+spanning ordinary-diagonal path from A=(0,\(w_a\)) to B=(2a,\(w_a\)+2).
+Their labels differ by b, so the seam edge closes the cycle.
+
+Base a=1: (0,1),(1,0),(2,1),(1,2),(0,3),(1,4),(2,3).
+
+Base a=2:
+(0,1), (1,0), (2,1), (3,0), (4,1), (3,2), (2,3), (1,2), (0,3), (1,4), (0,5), (1,6), (2,5), (3,6), (4,5), (3,4), (4,3).
+
+For \(a\geq 3\) the outer ring is a zigzag cycle around the perimeter.
+Its complement is the translated rectangle of order a-2, offset (2,2).
+Set C=(2a-1,\(w_a\)+3), D=(1,\(w_a\)-1). In the orientation going upward
+on the left side, the perimeter order is A \ldots{} C,B \ldots{} D,A.
+Delete the edges CB and DA. The two remaining arcs go from A to C and
+from D to B. The inner inductive path (translated by (2,2)) joins
+A'=(2,\(w_a\)) and B'=(2a-2,\(w_a\)+2), since \(w_{a-2}\)=\(w_a\)-2. C
+is adjacent to B', D to A'. Concatenating the first arc, C-B', reversed
+inner path, A'-D, and the second arc yields the desired full path. All
+connectors are valid for \(a\geq 3\), since \(w_a\)\textgreater=3 and
+\(w_a\)+\(3\leq 2a\). This completes the central later seed.
+
+Together with modular extension, all cases of the statement follow. For
+a=1, traverse 0,2,4,\ldots{} then the odd labels in decreasing order;
+every step and the closing step has length 1 or 2 whenever \(n\geq 3\).
+No smaller simple graph has a Hamiltonian cycle.
+
+\section{Formal verification and reproducibility}
+
+The accompanying Lean 4.19.0 formalization proves the unrestricted
+statement of Theorem~\ref{thm:main} for this graph family, as well as
+all three least-conductor statements. Its Hamiltonicity predicate
+requires $n\geq3$ and a list of distinct natural numbers with
+membership exactly $0,\ldots,n-1$. It checks the absolute difference
+of each consecutive pair and of the last and first entries,
+without reduction modulo $n$. Thus the formal predicate describes a
+spanning simple cycle in the stated undirected, non-wraparound graph.
+As a separate statement audit, \texttt{ToeplitzModelAudit.lean} defines
+a circle directly using absolute differences of integer labels and
+appends the first label to the end to check the closing pair.
+It proves equivalence with the manuscript model for all $a,n$ and
+derives the original one-based $\{2,3\}$ result using exactly the labels
+$1,\ldots,n$. This latter check assumes no minimum order; it derives it
+from the adjacency rule.
+
+The entry points are \texttt{Toeplitz.consecutive\_classification},
+\texttt{Toeplitz.classification}, and
+\texttt{Toeplitz.conductor\_one}, \texttt{Toeplitz.conductor\_two}, and
+\texttt{Toeplitz.conductor\_general}, in \texttt{ToeplitzTheorem.lean}.
+The formalization separately proves the degree obstructions, modular
+splice, central cases, exterior routing, direct square filling, and
+the lifting of the two matchings to one spanning cycle. In the
+supplement, run \verb|bash verify.sh| in the Lean folder. The script
+clean-builds all modules, treats warnings as errors, rejects proof
+placeholders and unchecked native decision, and audits the reported
+axiom dependencies. The classification and conductors use only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The Lean check certifies its exact statements; it is not a
+literature-priority search or external peer review.
+
+The separate Python implementation constructs and checks cycles using
+the same rank rule. Its finite tests are reproducibility checks, not
+premises of the theorem. From the accompanying supplement, run:
+\begin{verbatim}
+python3 consecutive_complete.py --max-a 35 --extra
+\end{verbatim}
+The supplied log includes signed
+seeds for $2\leq a\leq35$, selected larger seeds through $a=100$,
+explicit obstructions, and cycle constructions after modular extension.
+
+\section*{AI disclosure}
+OpenAI's ChatGPT assisted in developing proof constructions, translating
+them into Lean, implementing verification code, reviewing the literature,
+and drafting and revising the manuscript. Its use materially influenced
+the mathematical development, including the direct square filling and
+formalization. The Lean build and Python checks described above can be
+reproduced from the supplement. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+
+\bibitem{vandal}
+R.~van Dal, G.~Tijssen, Z.~Tuza, J.~A.~A.~van der Veen,
+C.~Zamfirescu, and T.~Zamfirescu.
+Hamiltonian properties of Toeplitz graphs.
+\emph{Discrete Mathematics}, 159 (1996), 69--81.
+\href{https://doi.org/10.1016/0012-365X(95)00111-9}{doi:10.1016/0012-365X(95)00111-9}.
+
+\bibitem{heuberger}
+C.~Heuberger. On Hamiltonian Toeplitz graphs.
+\emph{Discrete Mathematics}, 245 (2002), 107--125.
+\href{https://doi.org/10.1016/S0012-365X(01)00136-4}{doi:10.1016/S0012-365X(01)00136-4}.
+
+\bibitem{lrs}
+C.~L\"owenstein, D.~Rautenbach, and R.~Sot\'ak.
+On Hamiltonian paths and cycles in sufficiently large distance graphs.
+\emph{Discrete Mathematics \& Theoretical Computer Science},
+16(1) (2014), 7--30.
+\href{https://dmtcs.episciences.org/en/articles/1261/download}{Journal version}.
+
+\bibitem{whitepre}
+E.~P.~White, R.~K.~Guy, and R.~Scheidler.
+On the enumeration of difference necklaces.
+\href{https://arxiv.org/abs/2006.15250v1}{arXiv:2006.15250v1}, 2020.
+See Lemma~2.3.
+
+\bibitem{white}
+E.~P.~White, R.~K.~Guy, and R.~Scheidler.
+Difference necklaces.
+\emph{Journal of Integer Sequences}, 25 (2022), Article 22.5.3.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/White/white2.pdf}{Journal version}.
+
+\end{thebibliography}
+\end{document}

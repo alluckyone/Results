@@ -1,0 +1,108 @@
+\section{Direct square filling}\label{sec:square}
+
+We use a rank function to fill the core with disjoint paths. A boundary
+\emph{stub} is the outward incidence of a grid edge; a corner has two
+distinct stubs. Number all $4s$ stubs starting on the left, proceeding
+up the left side, right across the top, down the right, and left across
+the bottom. The selected stubs are $t=2\nu+\epsilon$, where
+$0\leq\nu<2s$ and $\epsilon\in\{0,1\}$ specifies the alternating phase.
+
+\begin{lemma}\label{lem:square}
+For either phase and every odd $z$, the $s\times s$ grid admits a
+spanning collection of disjoint paths pairing the selected stubs
+by $\nu\mapsto z-\nu\pmod{2s}$. A one-vertex path is allowed.
+\end{lemma}
+
+\begin{proof}
+In full stub coordinates the desired reflection is
+$t\mapsto 2(z+\epsilon)-t \pmod{4s}$. Its two fixed slots
+are opposite and unselected. Choose the axis representative in
+$[0,2s-1]$; by rotating the square a quarter turn if it falls on the
+top, put that representative at a left slot $c_0$, $0\leq c_0<s$.
+In these coordinates let $c_1=s-1-c_0$. For a grid vertex
+$(i,j)\in\{0,\dots,s-1\}^2$, set
+\[
+ L(i,j)=\left\lfloor\frac{i+|j-c_0|}{2}\right\rfloor,\qquad
+ H(i,j)=\left\lfloor\frac{i+s-|j-c_1|}{2}\right\rfloor,\qquad
+ \rho(i,j)=\max\{L(i,j),\min\{i,H(i,j)\}\}.
+\]
+Use precisely the unit edges whose endpoints have equal rank $\rho$,
+and retain all selected stubs. Since $|j-c_0|+|j-c_1|\leq s-1$,
+we have $L\leq H$ and $0\leq\rho<s$. For a fixed rank $k$, put
+$x=|j-c_0|$ and $y=|j-c_1|$. Expanding the two floors gives
+\begin{equation}\label{eq:rank-cases}
+\begin{array}{c|l}
+ \text{column} & \rho(i,j)=k\ \text{if and only if}\\ \hline
+ i<k & x\in\{2k-i,\ 2k+1-i\}\\
+ i=k & x\leq k+1,\quad y\leq s-k\\
+ i>k & y\in\{i+s-2k-1,\ i+s-2k\}.
+\end{array}
+\end{equation}
+
+\emph{Degree and connectivity.}
+Count the stubs as incidences when checking degrees. In a column
+$i<k$, the left incidence is active exactly at the upper distance
+$2k+1-i$, and the right one exactly at the lower distance $2k-i$.
+The vertical incidence goes toward $c_0$ at the upper distance and
+away from $c_0$ at the lower distance. These rules follow by changing
+$i$ or $j$ by one in \eqref{eq:rank-cases}; at $i=k-1$ the inward step
+satisfies the middle row by $x+y\leq s-1$.
+For a boundary step the rules agree with the alternating stubs:
+the distances from the axis on the left, top, right and bottom
+are respectively
+\[
+  |j-c_0|,\qquad s+i-c_0,\qquad
+  2s-|j-c_1|,\qquad i+c_0+1,
+\]
+and a stub is selected exactly when its distance is odd.
+For example, at $i=0$ the larger of the two rank distances is odd;
+at $j=0$ or $j=s-1$, an outward vertical step is selected exactly
+at the smaller distance. The substitution
+$(i,c_0,k)\mapsto(s-1-i,c_1,s-1-k)$ reflects horizontal directions,
+interchanges $L$ with $s-1-H$, and takes rank $k$ to $s-1-k$.
+It gives the rules for $i>k$. Thus every off-center vertex has one
+horizontal and one vertical incidence.
+
+In column $k$, the allowed rows form the intersection
+\[
+ [0,s-1]\cap[c_0-k-1,c_0+k+1]\cap[c_1-(s-k),c_1+(s-k)].
+\]
+This interval is nonempty: its last two intervals overlap between
+their centers, because $|c_0-c_1|\leq s-1$.
+At a row of this interval, the left and right incidences are active
+exactly when the corresponding bound $x\leq k+1$ or $y\leq s-k$
+is tight. A downward incidence is lost exactly at a lower endpoint
+of one of the last two intervals, and an upward incidence at an upper
+endpoint. These statements include the bottom and top stubs by the
+odd-distance rule above. The two lower endpoints are $c_0-k-1$ and
+$k-c_0-1$, and can coincide only at $-1$; the two upper endpoints
+can coincide only at $s$. Thus every tight bound replaces one missing
+vertical incidence by a horizontal one, and the degree is again two.
+
+Each left-arm vertex reaches column $k$: at the larger distance
+take a vertical step toward $c_0$ first, then take the inward
+horizontal edge. The reflected rule gives the same conclusion from
+the right. The vertices of column $k$ form a contiguous vertical
+path, so each rank is connected.
+
+\emph{Boundary pairing.}
+If a stub lies at odd cyclic distance $d$ from $c_0$, its incident
+vertex has rank $\lfloor d/2\rfloor$. On the left this follows from
+$\rho(0,j)=\lfloor|j-c_0|/2\rfloor$; on the right it follows by the
+reflection above and the oddness of $d=2s-|j-c_1|$. On the top and
+bottom, $L$ and $H$ coincide when the displayed side distance is
+odd and equal its half rounded down. Therefore a rank $k$ meets
+exactly the two stubs at $c_0\pm(2k+1)\pmod{4s}$. With the stub
+endpoints included, its connected graph has degree two at all
+grid vertices and exactly two degree-one vertices, so it is a path.
+Undoing the rotation gives the claimed reflection.
+\end{proof}
+
+For the exterior $Q(\nu)=e-\nu$ with $e=2U-c$ from (5), take the
+interior reflection $\nu\mapsto e+2-\nu$.
+Composing the two reflections adds two modulo $2s$, hence has exactly
+two orbits, one on each parity. The reflections exchange parity;
+the union of their matchings is connected. Expanding the matched
+paths therefore gives a single Hamiltonian cycle through the core and
+the entire exterior. When $s=1$ the two stubs of the only core vertex
+already close the exterior path. This handles both $N+s$ and $N-s$.

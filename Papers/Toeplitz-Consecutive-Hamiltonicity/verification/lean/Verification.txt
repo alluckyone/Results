@@ -1,0 +1,92 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== ToeplitzAudit.lean ==
+'ToeplitzAudit.no_factor_of_partition_counts' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.tight_partition_forces_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzAudit.alternating_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzAudit.terminal_index_bridge' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.reflection_label_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzAudit.splice_edge_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzAudit.central_a2_certificate' does not depend on any axioms
+'ToeplitzAudit.later_central_a1_certificate' does not depend on any axioms
+'ToeplitzAudit.terminal_pairing' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.later_central_a2_certificate' does not depend on any axioms
+'ToeplitzAudit.lower_cap_port_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzAudit.upper_cap_port_arithmetic' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.checkCycle_sound' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.two_reflection_matchings_connected' depends on axioms: [propext, Quot.sound]
+'ToeplitzAudit.signed_negative_certificate' does not depend on any axioms
+'ToeplitzAudit.signed_positive_certificate' does not depend on any axioms
+'ToeplitzAudit.later_central_a3_certificate' does not depend on any axioms
+== ToeplitzCycles.lean ==
+'Toeplitz.modular_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.witness_at' depends on axioms: [propext, Quot.sound]
+'Toeplitz.extend_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.modular_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.no_cycle_below_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.a1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.classification_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzGeometry.lean ==
+'Toeplitz.label_decode' depends on axioms: [propext, Quot.sound]
+'Toeplitz.decode_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.label_east' depends on axioms: [propext, Quot.sound]
+'Toeplitz.domain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.domain_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.band_index_invariant' depends on axioms: [propext, Quot.sound]
+'Toeplitz.input_index_surjective' depends on axioms: [propext, Quot.sound]
+'Toeplitz.band_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.output_index_surjective' depends on axioms: [propext, Quot.sound]
+'Toeplitz.index_interval_sum' depends on axioms: [propext, Quot.sound]
+== ToeplitzObstruction.lean ==
+'Toeplitz.graph_partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.below_critical_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.below_critical_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.link_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzDiamond.lean ==
+'Toeplitz.coords_label_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.coords_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.grid_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.diag_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.diamond_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.no_square_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.shell_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.central_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzPaths.lean ==
+== ToeplitzLater.lean ==
+'Toeplitz.later_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzFill.lean ==
+'Toeplitz.rank_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.fill_off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.fill_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.fill_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzExterior.lean ==
+'Toeplitz.Signed.ext_valid_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzRouting.lean ==
+'Toeplitz.Signed.band_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.Signed.exterior_to_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzPortLogic.lean ==
+'Toeplitz.ports_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzPorts.lean ==
+'Toeplitz.Signed.exterior_reflection_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.Signed.exterior_to_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzCoreBridge.lean ==
+'Toeplitz.Signed.core_rank_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.Signed.inner_same_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzAssemble.lean ==
+'Toeplitz.connected_degree_two_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.classification_if_signedSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzSeed.lean ==
+'Toeplitz.Signed.whole_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.Signed.core_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.signed_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.consecutive_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzTheorem.lean ==
+'Toeplitz.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.conductor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.conductor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.conductor_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzModelAudit.lean ==
+'Toeplitz.universityPuzzle_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.manuscript_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toeplitz.original_circle_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated all reported axiom sets.

@@ -1,0 +1,5 @@
+PASS: 1258 critical noncentral and later-central seeds, a=2..35; 1,649,153 cycle vertices.
+PASS: 19 selected larger signed-offset seeds, through a=100; later-central cases also passed.
+PASS: 10,400 explicit no-2-factor certificates, a=2..25.
+PASS: 1,112 valid constructions across residues and extensions, a=1..15, q<=a+3.
+Elapsed: 6.09s
