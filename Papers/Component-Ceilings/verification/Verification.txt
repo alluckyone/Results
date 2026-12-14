@@ -1,0 +1,48 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+=== SquareAudit.lean ===
+'SquareAudit.flux' depends on axioms: [propext, Quot.sound]
+'SquareAudit.zeroTable' depends on axioms: [propext]
+'SquareAudit.negUnique' depends on axioms: [propext]
+'SquareAudit.posUnique' depends on axioms: [propext]
+'SquareAudit.ringCost' depends on axioms: [propext, Quot.sound]
+'SquareAudit.seamProjects' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GateAudit.lean ===
+'GateAudit.mustCross' depends on axioms: [propext]
+'GateAudit.projectionBound' depends on axioms: [propext, Quot.sound]
+'GateAudit.gateForcesTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAudit.ceilingCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAudit.detourBudget' depends on axioms: [propext, Quot.sound]
+=== ConcreteDetour.lean ===
+'ConcreteDetour.validGraph' does not depend on any axioms
+'ConcreteDetour.bipartiteCertificate' does not depend on any axioms
+'ConcreteDetour.factor0' does not depend on any axioms
+'ConcreteDetour.factor1' does not depend on any axioms
+'ConcreteDetour.factor2' does not depend on any axioms
+'ConcreteDetour.factor3' does not depend on any axioms
+'ConcreteDetour.factor4' does not depend on any axioms
+'ConcreteDetour.tour' does not depend on any axioms
+'ConcreteDetour.endpointDiff' does not depend on any axioms
+'ConcreteDetour.steps' does not depend on any axioms
+'ConcreteDetour.counts' does not depend on any axioms
+Verified path and supplied tour: n=2, order=48, length=4
+Verified path and supplied tour: n=2, order=68, length=4
+Verified path and supplied tour: n=3, order=72, length=6
+Verified path and supplied tour: n=3, order=100, length=6
+Verified path and supplied tour: n=4, order=96, length=8
+Verified path and supplied tour: n=4, order=132, length=8
+Verified path and supplied tour: n=6, order=144, length=12
+Verified path and supplied tour: n=6, order=196, length=12
+Verified path and supplied tour: n=10, order=240, length=20
+Verified path and supplied tour: n=10, order=324, length=20
+Verified path and supplied tour: n=16, order=384, length=32
+Verified path and supplied tour: n=16, order=516, length=32
+Verified path and supplied tour: n=32, order=768, length=64
+Verified path and supplied tour: n=32, order=1028, length=64
+2 1 7 1 2
+3 1 18 1 3
+4 1 47 1 4
+5 1 123 1 5
+6 1 322 1 6
+7 1 843 1 7
+8 1 2207 1 8
+9 1 5778 1 9

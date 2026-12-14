@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Aliaksei Bondarionok},pdftitle={Component ceilings in alternating-cycle reconfiguration}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\fl}{\delta}
+\title{Component ceilings in alternating-cycle reconfiguration\\
+Hardness at distance two and exact linear detours}
+\author{Aliaksei Bondarionok}
+\date{December 14, 2026 \quad\(\bullet\)\quad Preprint v1 (unrefereed)}
+\begin{document}
+\maketitle
+\begin{abstract}
+A move between spanning 2-factors replaces one alternating cycle. We show
+that deciding whether two specified factors can be linked without exceeding
+their common component count is NP-hard even on simple cubic graphs with a
+supplied Hamiltonian cycle, and even when the two factors are only two moves
+apart without the ceiling. The variant allowing at most the graph order
+many moves is NP-complete on this same restricted class. Separately, we
+construct planar cubic Hamiltonian examples, including bipartite examples,
+where a two-move unrestricted route requires exactly \(2k\) moves at
+ceiling \(k\), linear in the graph order. A two-edge composition gives a
+common proof of both results and an exact peak formula when the joining
+edges are kept selected.
+\end{abstract}
+
+\section{Problem and results}
+All graphs are finite, undirected and simple. A \emph{factor} here means a
+spanning 2-factor, and \(c(F)\) is its number of cycles. In a cubic graph,
+the symmetric difference \(F\sd T\) is the symmetric difference of the
+complementary perfect matchings. It is a union of vertex-disjoint even
+alternating cycles. An \emph{exchange} flips one nonempty alternating
+cycle; equivalently, adjacent factors have symmetric difference one
+cycle. Flipping the difference cycles separately always gives an
+unrestricted path. In particular, two difference cycles imply distance
+exactly two, even allowing moves that use other edges.
+
+For a path \(F=F_0,\ldots,F_t=T\), its \emph{peak} is
+\(\max_i c(F_i)\). The decision problem is whether a path exists with peak
+at most \(c(F)\). Our hardness result concerns a specified target, not
+merely reaching any Hamiltonian factor.
+
+\begin{theorem}\label{thm:hard}
+Ceiling-constrained fixed-target reachability is NP-hard on simple cubic
+graphs with a supplied Hamiltonian cycle, even when \(c(F)=c(T)\) and
+\(F\sd T\) consists of exactly two cycles. On these inputs the variant
+requiring a path of at most \(N=|V(G)|\) moves is NP-complete. The unbounded
+problem is in PSPACE.
+\end{theorem}
+
+\begin{theorem}\label{thm:detour}
+For each \(k\ge 2\), there is a simple planar cubic Hamiltonian graph of
+order \(24k\) and a simple planar bipartite cubic Hamiltonian graph of
+order \(32k+4\), each with specified factors \(F,T\) having \(k\) cycles
+and unrestricted distance two. Their distance at ceiling \(k\) is
+exactly \(2k\).
+\end{theorem}
+
+Takaoka \cite{takaoka} studies Hamiltonian-only reconfiguration by replacing
+two edges at a time, with hardness and PSPACE-completeness results.
+Ito et al.\ \cite{ito} allow arbitrary-length alternating cycles on
+perfect matchings and study shortest paths with no component constraint on
+their complements. Neither those move restrictions nor those objectives
+are the ones used here: our bound is on the components of intermediate
+2-factors, with switches of arbitrary length. Minmax objectives also
+appear in other reconfiguration models, for example target sets
+\cite{ohsaka}. We make no priority claim beyond this comparison.
+
+\section{Two-edge joins and a square-ring construction}
+Given disjoint cubic graphs \(A,Y\) and one designated root edge in each,
+delete the two roots and join their exposed ends in pairs across the
+cut. A factor uses both new edges or neither, by parity (sum the
+degrees on one side). Write \(s\in\{0,1\}\) for this bit. Restoring the
+deleted roots precisely when \(s=1\) gives factors \(K_A,K_Y\), and the
+joined factor has count
+\begin{equation}\label{eq:seam}
+c(K_A)+c(K_Y)-s.
+\end{equation}
+Indeed, when both joining edges are used, the two cycles containing the
+restored roots become one. The count in \eqref{eq:seam} is at least
+either projected count. A single difference cycle crosses the cut
+zero or two times; in the latter case each segment closes with the
+restored root. Thus each projection changes by at most one exchange,
+but \emph{both may change in a single exchange}. If \(s\) does not
+change, the difference cycle lies in one side. Conversely a one-side
+exchange preserving its root lifts with the other side fixed. The join
+preserves planarity for planar operands (expose each deleted edge on
+the outside of its embedding), and preserves bipartiteness for
+bipartite operands after choosing the colors on one side.
+
+\paragraph{The ring.}
+Use \(r\ge2\) squares \(a_i b_i c_i d_i a_i\), indexed modulo \(r\), with
+inter-square edges \(x_i=d_i a_{i+1}\) and \(y_i=c_i b_{i+1}\).
+Use the same symbols for their selection bits in a factor.
+Summing the selected degrees of the two color classes within square
+\(i\) gives \(x_{i-1}+y_i=y_{i-1}+x_i\). The difference
+\(\fl=x_i-y_i\in\{-1,0,1\}\) is consequently constant around the ring.
+At \(\fl=-1\) the unique factor \(L\) uses the \(y\)-edges and each
+square minus \(b_ic_i\). At \(\fl=1\) the unique factor \(R\) uses the
+\(x\)-edges and each square minus \(a_id_i\). Both are tours. Their
+difference is two vertex-disjoint cycles: the \(x\)-edges together
+with the \(a_id_i\) edges, and the \(y\)-edges with the \(b_ic_i\) edges.
+A single exchange cannot take \(L\) to \(R\).
+The ring is bipartite, with \(a_i,c_i\) one color and \(b_i,d_i\) the
+other. It is planar: arrange the squares cyclically as disjoint boxes
+with terminals \(a_i,b_i\) on the incoming side and \(d_i,c_i\) on the
+outgoing side in matching order along the two tracks.
+
+\paragraph{Cost of zero difference.}
+Let \(W=\{a_i b_i\}\), and charge one for each missing edge of \(W\).
+When \(\fl=0\) both connectors at an interface have the same
+selection bit. Write \(I,O\) for the incoming and outgoing bits.
+Enforcing degree two at all four vertices gives the following table.
+A cap is a path joining the two terminals on one active side.
+\begin{center}
+\begin{tabular}{cc l r r r}
+\(I\)&\(O\)& Edges inside the square & Missing \(a_ib_i\)& Closed square & Caps\\
+\hline
+0&0& all four &0&1&0\\
+1&0& all except \(a_ib_i\)&1&0&1\\
+0&1& all except \(c_id_i\)&0&0&1\\
+1&1& \(a_ib_i,c_id_i\)&0&0&2\\
+1&1& \(a_id_i,b_ic_i\)&1&0&0
+\end{tabular}
+\end{center}
+Let the frequencies of these rows be \(z,l,q,b,h\); cyclicity gives
+\(l=q\). Make an auxiliary multigraph on the active interfaces, with
+one link between consecutive active interfaces for each square of
+the last row (two through paths). Incidences without a link terminate
+in caps. Every path component, including an isolated interface, has
+two caps and yields one factor cycle, obtained by traversing both
+tracks along the path. A cyclic component has no caps and only adds
+cycles. This description allows parallel links at \(r=2\).
+The closed squares and the capped path components imply
+\[
+ c(K)+|W\setminus K|
+ \ \ge\ z+b+(l+q)/2+l+h=r.
+\]
+The all-square factor \(Z\) attains \(r\). The path \(L,Z,R\) consists
+of two single exchanges and keeps every edge of \(W\).
+
+\paragraph{Realizing the cost.}
+Replace an edge of \(W\) by a two-terminal gadget: delete edge \(01\)
+from \(K_4\) (a diamond) or the binary cube \(Q_3\), and attach
+terminals \(0,1\) to the old ends. In an active gadget both new
+connectors are selected and its terminal path contracts to the old
+edge, possibly leaving detached cycles. In an inactive gadget
+neither is selected and at least one internal cycle is detached.
+Factor projection respects exchanges or identities, by the same
+cut argument as above. Applying these projections yields an actual
+component count at least the base count plus the missing-edge charge.
+Use the spanning terminal paths \(0,2,3,1\) and
+\(0,2,6,4,5,7,3,1\), respectively, in canonical active gadgets.
+The canonical lifted \(L,Z,R\) keeps these states unchanged, and
+retains edge \(02\) in the first gadget. The resulting graph, denoted
+\(Y_r\), has order \(8r\) or \(12r\), is simple cubic and planar, and
+is bipartite for the cube version. The cube is labeled by binary
+integers, and deleting \(01\) exposes opposite-color terminals on
+a common face. Every exchange path between the lifted \(L,R\)
+must reach a state of count at least \(r\), and the canonical path
+attains \(r\).
+
+\section{What the join forces}
+Join a cubic graph \(A\) to \(Y_r\) along an edge \(e\) of its initial
+factor \(I\) and the common edge \(02\) just described. Start and end
+at the joins of \(I\) with \(L\) and \(R\). At some intermediate state,
+the gate projects to a zero-difference state, so its count is at least
+\(r\). Equation \eqref{eq:seam} implies that if the joint count is at
+most \(r\) throughout, the source projection \(K_A\) at that state must
+be a tour, the gate count must equal \(r\), and \(s=1\). Throughout
+the path the source projection itself has count at most \(r\).
+Conversely, a path on \(A\) to a tour of peak at most \(r\) that keeps
+\(e\) selected lifts with the gate fixed at \(L\); at the tour we
+apply \(L,Z,R\) and reverse the source path with the gate fixed at
+\(R\). This gives a joint path under ceiling \(r\).
+
+For completeness, let \(D(I,K)\) denote the minimum peak within \(A\)
+to reach \(K\), and \(D_e(I,K)\) the analogous peak using only factors
+containing \(e\), with value \(+\infty\) if unreachable. If \(P\)
+is the minimum joint peak, then
+\[
+ \min_K\max\{D(I,K),c(K)+r-1\}\ \le P \le\
+ \min_{K:\,e\in K}\max\{D_e(I,K),c(K)+r-1\}.
+\]
+At the zero-difference gate state, \eqref{eq:seam} gives the left-hand
+bound, using the projected prefix to witness \(D(I,K)\le P\).
+The right-hand bound follows by lifting a path to \(K\), crossing the
+gate and reversing, as above. If \(s=1\) is required throughout, the
+left argument uses \(D_e\), so the right expression is exact. We do
+not assume this equality for unrestricted joins.
+
+\section{Reduction proving Theorem \ref{thm:hard}}
+\paragraph{Source instance.}
+Protti and Souza's Theorem 7 \cite{protti} proves hardness of the spanning
+\(s\)-to-\(t\) path problem in a Hamiltonian fairly cubic graph, with
+\(s,t\) its only degree-two vertices. The reduction supplies an explicit
+tour through the backbone (their Figure 3). In those instances \(s,t\)
+are nonadjacent. At \(s\) the tour uses \(sd,sp\), where \(sd\) is one
+edge of the two-edge cut of the diamond in their Figure 3(b).
+Adding \(st\) creates a simple cubic graph \(C\) on \(k\) vertices. A
+tour using \(st\) must use \(sd\) because the diamond cut must be crossed
+twice; deleting \(st\) gives precisely the sought path. Thus the
+prescribed \emph{hard pair} \(sd,st\) is required to be in a tour,
+and a tour for the \emph{easy pair} \(sd,sp\) is supplied.
+No oracle is needed to obtain an initial hard-pair factor \(C_0\):
+find a perfect matching containing \(sp\) by deleting its endpoints
+and using a polynomial-time matching algorithm \cite{edmonds}.
+If no such matching exists, the answer is NO; use the fixed NO cap
+below instead. Write \(c_0=c(C_0)\).
+
+\paragraph{Embedding the source in a ring.}
+Replace \(a_0\) of the ring on \(k+1\) squares by \(C-s\). Attach
+the three ports \(d,t,p\) to \(b_0,d_0,d_k\), respectively. A factor uses
+zero or two connectors at this three-edge cut. Zero is impossible:
+on collapsing the fragment to \(a_0\), all other vertices still have
+degree two; degree zero at \(a_0\) would contradict equality of degree
+sums on the two equally sized color classes of the base ring.
+With two connectors, the internal terminal path contracts to \(a_0\);
+any detached cycles are counted separately. Restoring \(s\) instead
+produces a factor of \(C\). A difference cycle crosses this cut zero
+or two times, so its projection is an identity or a single exchange:
+a crossing cycle has a single outside path closed at \(a_0\).
+In the negative sector the selected ports are at \(b_0,d_0\),
+which restore \(sd,st\); in the positive sector they are at
+\(b_0,d_k\), which restore \(sd,sp\). In a nonzero sector the base part is a tour,
+so with all weight gadgets in their canonical open state the count
+equals that of the chosen factor of \(C\).
+
+Insert diamonds on the edges corresponding to \(W\), including the
+common port edge at \(b_0\). Undoing the diamond insertions before
+the port contraction shows that every zero-difference state costs
+at least \(k+1\). Start in the negative sector with \(C_0\). Pad its
+count to \(k\) by inserting \(k-c_0\) chain-linked cubes on the
+common selected edge \(c_1d_1\). Each padding cube uses the dirty
+terminal path \(0,2,3,1\) and detached cycle \(4,5,7,6,4\) initially.
+One square exchange \((2,3,7,6)\) turns it into the spanning clean
+path \(0,2,6,4,5,7,3,1\). With all pads clean, the easy-pair tour
+lifts to a supplied positive-sector tour \(J\). Let \(A\) be this
+expanded source and \(I\) its starting \(k\)-cycle factor.
+
+In a YES instance, clean the pads, then flip the difference cycles
+between \(C_0\) and a hard-pair tour. These cycles avoid \(s\), so
+the exchanges lift and the count never exceeds \(k\). All these
+states retain the root \(02\) in the first diamond, also retained by
+\(J\). The path has at most \(k-c_0+\lfloor k/4\rfloor\) moves.
+In a NO instance, any path starting from \(I\) and staying at or
+below \(k\) cannot leave its negative sector. It cannot reach any
+tour, since a tour there would give a hard-pair tour in \(C\).
+These arguments apply to arbitrary intermediate gadget states, by
+projection; canonical states are required only for the witnesses.
+
+The fixed NO cap, if the hard-pair factor test failed, is the
+two-edge join of two copies of \(K_4\): delete \(01,45\) and
+add \(04,15\). Use \(s=0\) with hard pair \(02,03\) and easy pair
+\(02,04\). The two cycles \((0,2,1,3)\) and \((4,6,5,7)\) give
+\(C_0\), while \((0,2,3,1,5,7,6,4)\) is the supplied tour. The
+two-edge cut forces \(04\) in any tour. The subsequent ring
+construction only uses the shared port and the two distinct pairs,
+so this cap can be passed through it without modification.
+
+\paragraph{Completing the reduction.}
+Join \(A\) to the diamond \(Y_k\) at the chosen roots. The endpoints
+\(F,T\) join \(I\) to \(L,R\), respectively; supply the join of
+\(J\) and \(R\) as a Hamiltonian witness. The endpoints have count
+\(k\) and differ by exactly the two gate cycles, which avoid the root.
+Section 3's join argument gives a ceiling path if and only if the
+hard-pair instance is YES. Its YES length is at most
+\(2(k-c_0+\lfloor k/4\rfloor)+2<N\), since \(A\) alone has at least
+\(8(k+1)+k-2\) vertices. The construction has \(N\le25k+6\)
+vertices. All validity conditions, including the two difference
+cycles and a supplied tour, can be checked in polynomial time, as
+can a path of at most \(N\) moves. This proves the NP-completeness
+assertion. For unbounded reachability, any reachable target has a simple path of fewer than \(2^{|E(G)|}\)
+moves; store a bitset
+for the current factor and an exponential-length counter using
+polynomial space. Nondeterministic polynomial space equals PSPACE
+\cite{savitch}. We make no NP membership claim for the unbounded
+case or hardness claim with a constant number of endpoint cycles.
+
+\section{Exact detours proving Theorem \ref{thm:detour}}
+Take \(A\) to be \(Y_{k+1}\) with \(k-1\) padding cubes inserted
+serially on the common edge \(c_1d_1\). Use the negative tour with
+dirty pads as \(I\) and the same tour with clean pads as \(Q\).
+Use diamonds in both rings for the planar example and cubes in both
+rings for the bipartite example. Join the resulting \(A\) to \(Y_k\)
+at the common first-gadget roots as before, with endpoints consisting
+of \(I\) joined to \(L\) and \(R\). The join of \(Q\) and \(L\) is a
+Hamiltonian witness. Counting vertices gives \(8(k+1)+8(k-1)+8k=24k\)
+or \(12(k+1)+8(k-1)+12k=32k+4\). The endpoints differ in two
+gate cycles. Cleaning the pads, crossing the gate and restoring the
+pads gives \(2(k-1)+2\) exchanges under ceiling \(k\).
+
+For the lower bound, project any ceiling-\(k\) path to \(A\) and
+then to its base ring. The latter cannot pass through zero
+difference, which would cost at least \(k+1\) in \(A\). It must
+therefore remain at the unique negative factor, so the padding
+edge is selected at all times. The whole serial chain of padding
+connectors then stays selected, by parity in each two-edge cut
+(or by reversing the edge replacements in order). Consequently any
+exchange affecting a padding cube internally must stay there:
+crossing its boundary would require changing a connector. At
+the gate's zero-difference state, \(A\) must be a tour, so every
+padding cube has changed from its dirty state. All must change
+back before the end. These account for at least \(2(k-1)\)
+distinct exchanges. The gate needs at least two more, neither of
+which can affect a padding cube. This attains the claimed lower
+bound. In particular the obstruction persists even with arbitrary
+moves rather than only flips of the endpoint difference.
+
+\section{Verification, limitations, and availability}
+The accompanying Lean 4.19.0 files kernel-check the local square
+degree table, the nonzero cases, flux balance, the arithmetic lower
+bound from the table counts, and the abstract projection and
+crossing bounds, including the case of coupled projected moves.
+A finite certificate checks the graph, bipartition, factors and exchange
+path in the 68-vertex example, including the component counts
+\(2,1,2,1,2\) and the two-cycle endpoint difference.
+The build treats warnings as errors; the axiom report uses only
+standard Lean axioms. These checks do not formalize the
+graph-to-interface correspondence, the source reduction, or the
+full infinite families. Those arguments are given above.
+A separate standard-library Python checker validates 14 explicit
+detour witnesses, checking degrees, adjacency, the two-cycle
+endpoint difference, the peak and the supplied tour. The universal
+distance lower bound is a proof, not an exhaustive search.
+The editable source and verification files accompany this preprint.
+The supplementary ring checker independently enumerates the small
+unpadded cases \(2\le r\le9\); it is not used in the proof.
+
+The results do not resolve P vs NP or imply a general lower bound
+on the length of certificates for reachable pairs. In particular
+the planar bipartite examples establish detours, not hardness in
+that class. OpenAI ChatGPT assisted with the mathematical development, manuscript,
+and verification code. This public preprint is unrefereed and the
+general reduction and infinite-family arguments have not received
+independent human review.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{protti}
+F. Protti and U. S. Souza, Decycling a graph by the removal of a
+matching: new algorithmic and structural aspects in some classes of
+graphs, \emph{Discrete Mathematics \& Theoretical Computer Science}
+20(2), no. 15 (2018). \href{https://doi.org/10.23638/DMTCS-20-2-15}{doi:10.23638/DMTCS-20-2-15}.
+\bibitem{takaoka}
+A. Takaoka, Complexity of Hamiltonian cycle reconfiguration,
+\emph{Algorithms} 11(9), 140 (2018).
+\href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+\bibitem{ito}
+T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto,
+Shortest reconfiguration of perfect matchings via alternating cycles,
+\emph{SIAM Journal on Discrete Mathematics} 36(2), 1102--1123 (2022).
+\href{https://doi.org/10.1137/20M1364370}{doi:10.1137/20M1364370}.
+\bibitem{ohsaka}
+N. Ohsaka, Tight inapproximability of target set reconfiguration,
+\href{https://arxiv.org/abs/2402.15076}{arXiv:2402.15076}.
+\bibitem{edmonds}
+J. Edmonds, Paths, trees, and flowers,
+\emph{Canadian Journal of Mathematics} 17, 449--467 (1965).
+\href{https://doi.org/10.4153/CJM-1965-045-4}{doi:10.4153/CJM-1965-045-4}.
+\bibitem{savitch}
+W. J. Savitch, Relationships between nondeterministic and
+deterministic tape complexities, \emph{Journal of Computer and
+System Sciences} 4(2), 177--192 (1970).
+\href{https://doi.org/10.1016/S0022-0000(70)80006-X}{doi:10.1016/S0022-0000(70)80006-X}.
+\end{thebibliography}
+\end{document}
