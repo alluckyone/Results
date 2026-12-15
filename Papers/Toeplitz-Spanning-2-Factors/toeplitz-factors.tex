@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Aliaksei Bondarionok},pdftitle={Spanning 2-Factors in Two-Distance Toeplitz Graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\dist}{dist}
+\title{Spanning 2-Factors in Two-Distance Toeplitz Graphs\\\large Exact residue thresholds and square-switch distances}
+\author{Aliaksei Bondarionok}
+\date{December 15, 2026 \quad\(\bullet\)\quad Preprint v1 (unrefereed)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T_n(a,b)\) be the graph on \(0,\ldots,n-1\) whose edges
+have ordinary absolute difference \(a\) or \(b\).
+For coprime jumps of opposite parity, we give an exact arithmetic
+criterion for the first order admitting a spanning \(2\)-factor
+in each residue modulo \(a+b\). It takes \(O((a+b)^2)\) arithmetic
+operations per residue, and every larger order in the residue is
+feasible. We also show that elementary square switches connect the
+spanning \(2\)-factors and that their shortest switch distance is
+the \(\ell_1\) distance between integer prefix vectors. A common
+midpoint for the edge-capacity intervals enables simultaneous
+rounding, yielding fractional-to-integral feasibility for all
+two-distance pairs. The results concern spanning cycle covers;
+they do not require the cover to be a single cycle.
+\end{abstract}
+
+\section{Introduction}
+Write $T_n(a,b)$ for the graph on $\{0,\ldots,n-1\}$ in which
+$u$ and $v$ are adjacent if $|u-v|\in\{a,b\}$, where $0<a<b$ and
+$n\ge1$. The definition has no modular wraparound. A fractional
+spanning $2$-factor is an edge weighting in $[0,1]$ with incident
+weight two at each vertex. An integral spanning $2$-factor has
+weights in $\{0,1\}$ and is a disjoint union of cycles covering all
+vertices.
+
+\begin{theorem}\label{thm:arith}
+Suppose $\gcd(a,b)=1$ and $m=a+b$ is odd. For each $0\le r<m$,
+the least feasible quotient in the orders $qm+r$ can be computed
+with $O(m^2)$ arithmetic operations per residue, in addition to
+precomputing an inverse modulo $m$. Every larger quotient in the
+same residue is feasible. Equivalently, there are thresholds
+\(N_r\equiv r\pmod m\) such that feasibility at order \(n\) is
+exactly \(n\ge N_{n\bmod m}\). For $n\ge2m$, an integral factor at a
+feasible order can be constructed with $O(nm+m^2)$ arithmetic
+operations, without a flow or matching solver.
+\end{theorem}
+
+\begin{theorem}\label{thm:switch}
+Suppose $\gcd(a,b)=1$ and $a+b$ is odd. In an elementary square
+switch, the selected pair of opposite edges on
+\(\{u,u+a,u+b,u+a+b\}\) is exchanged for the unselected pair.
+The minimum number of such switches between any two spanning
+$2$-factors with prefix vectors $X$ and $Y$
+(Section~\ref{sec:prefix}) is
+\[
+d_{\square}(X,Y)=\sum_{i,k}|X_i(k)-Y_i(k)|.
+\]
+In particular, the switch graph is connected whenever nonempty.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+For every $0<a<b$ and $n\ge1$, $T_n(a,b)$ has a fractional spanning
+$2$-factor if and only if it has an integral spanning $2$-factor.
+\end{theorem}
+
+\paragraph{Related work and scope.}
+L\"owenstein, Rautenbach, and Sot\'ak \cite{LRS} prove eventual
+Hamiltonicity for coprime opposite-parity jumps. Their result
+already implies eventual existence of a $2$-factor. White, Guy,
+and Scheidler \cite{WGS} count difference necklaces, which correspond
+to single Hamiltonian cycles rather than spanning cycle covers.
+Standard flow or matching methods already decide $2$-factor
+existence in an explicitly given graph \cite{Tutte}.
+The contribution here is a per-residue arithmetic threshold
+independent of the queried order, together with an exact distance
+for elementary square switches. The operation counts are
+pseudopolynomial in the numerical jumps, not polynomial in
+their binary encoding lengths. Rounding and signed constraints
+are standard for unit two-variable-per-inequality systems
+\cite{LM,SS}; the graph-specific step is finding a common
+midpoint for all prefix capacity intervals.
+
+\section{Path interfaces and prefix variables}\label{sec:prefix}
+Splitting by $\gcd(a,b)$ and rescaling each nonempty residue
+class reduces Theorem~\ref{thm:main} to coprime jumps. If
+$m=a+b$ is even, both jumps are odd and bipartite flow integrality
+(with capacities two at the vertices and one at the edges)
+proves the result. Assume henceforth $m$ odd.
+The graph on $m$ vertices is the modular cycle obtained by
+repeatedly adding $a\bmod m$. Every positive order below $m$
+is a proper induced subgraph of that cycle, so it has no
+fractional $2$-factor. Thus suppose $n\ge m$.
+
+Index residues cyclically by $r_i=ia\bmod m$, writing the
+vertices in class $i$ in increasing order as $R_i$ and their
+number as $N_i$. The graph on $R_i\cup R_{i+1}$ induces a path:
+successive vertices alternate between the two classes and the
+gaps alternate $a,b$; vertices at distance two or more in this
+ordering differ by at least $m$. Every original edge belongs to
+a unique interface between consecutive classes.
+
+Let $X_i(k)$ be the incident edge weight into $R_{i+1}$ from
+the first $k$ vertices of $R_i$. Set $X_i(0)=0$ and
+$X_i(N_i)=W_i$. Summing the degree equations gives
+\begin{equation}\label{eq:end}
+ W_{i-1}+W_i=2N_i,\qquad
+ W_i=\sum_{j=0}^{m-1}(-1)^jN_{i-j}.
+\end{equation}
+The second identity follows by telescoping on the odd cycle;
+in particular all the endpoints are integers.
+
+A nonempty proper prefix of interface $i$ contains $k,l$
+vertices of $R_i,R_{i+1}$, respectively. Let $\sigma=1$ if
+its last vertex comes from $R_i$ and $-1$ otherwise. Taking
+the difference of the two classes' interface degree sums
+within that prefix cancels all edges except its crossing edge.
+The crossing weight is
+\begin{equation}\label{eq:edge}
+ w=\sigma\bigl(X_i(k)+X_{i+1}(l)-2l\bigr),\qquad 0\le w\le1.
+\end{equation}
+These constraints and the indicated endpoint values are also
+sufficient. Define each edge by~\eqref{eq:edge}. Subtracting
+successive signed prefix sums shows that the degree contributed
+by interface $i$ at vertex $k$ of $R_i$ is
+$X_i(k)-X_i(k-1)$, and at vertex $l$ of $R_{i+1}$ is
+$2-X_{i+1}(l)+X_{i+1}(l-1)$. This includes the last vertex
+because the full signed prefix sum vanishes by~\eqref{eq:end}.
+Adding the two interface contributions at each vertex gives two.
+No separate monotonicity constraints are needed.
+
+\section{A common midpoint}
+Put $s_i=-1/2$ if $r_i<r_{i+1}$ and $s_i=1/2$ otherwise.
+The odd cyclic system $c_i+c_{i+1}=s_i$ has a unique solution:
+$2c_i$ is the alternating sum of the $m$ consecutive right-hand
+sides starting at $i$. Thus $C_i=4c_i$ is odd, and
+$C_i+C_{i+1}=\pm2$ shows that all $C_i$ have the same residue
+modulo four. Define $M_i(k)=k+c_i$, without imposing endpoint
+conditions on $M$.
+
+In an interface starting in $R_i$, the value of $k-l$ is
+$1$ or $0$ according as $\sigma=1$ or $-1$. In an interface
+starting in $R_{i+1}$, the corresponding values are $0$ and
+$-1$. In all cases
+\[
+ \sigma\bigl(M_i(k)+M_{i+1}(l)-2l\bigr)=\tfrac12.
+\]
+Equivalently, every capacity interval has the form
+$L\le X+Y\le L+1$ with $L\in\Z$, and its reference values
+satisfy $M_X+M_Y=L+\frac12$.
+
+\begin{lemma}\label{lem:round}
+For a collection of such intervals with a common reference
+vector, round each real coordinate to its nearest integer,
+breaking ties toward its reference. All intervals survive.
+\end{lemma}
+\begin{proof}
+Suppose a rounded sum exceeded $L+1$. Since it is integral,
+it is at least $L+2$. Each correction is at most $1/2$, so
+the original sum is $L+1$ and both corrections are exactly
+$+1/2$. This would place both original coordinates below
+their references, contradicting $M_X+M_Y=L+1/2$. The lower
+endpoint follows by reversing the inequalities. A tie at a
+coordinate equal to its reference is impossible when the
+reference is an odd quarter-integer, as it is here. More
+generally, arbitrary choices at these exact-reference ties
+are harmless: simultaneous upward ties would still force a
+sum at most $L+1/2$, and simultaneous downward ties a sum at
+least $L+1/2$.
+\end{proof}
+
+Apply the lemma to any fractional prefix solution. Pinned
+endpoints, being integral, do not change. Reconstruction
+from~\eqref{eq:edge} gives integer weights in $[0,1]$ and all
+required degrees. This proves Theorem~\ref{thm:main}; the
+converse is immediate. For a given input factor, constructing
+the prefixes, centers and output takes $O(n+m)$ arithmetic
+operations by merging the sorted interface lists. Feasibility
+equivalence does not assert that the fractional polytope is
+integral. For instance, in $T_8(1,2)$ put weight $1/2$ on
+each edge of the triangles $\{1,2,3\}$ and $\{4,5,6\}$, unit weight on
+$01,02,34,57,67$, and zero elsewhere. This is a fractional extreme
+point: the zero and unit weights cannot change in a convex
+decomposition, and each triangle's residual degree equations force
+all three remaining weights to be $1/2$.
+
+The same proof works for a finite graph partitioned into
+nonempty ordered classes on an odd cycle (of length at least
+three) where every consecutive pair induces a single
+alternating path covering its two classes, consistent with
+both class orders, and every edge belongs to exactly one
+interface. An even cycle of classes is bipartite.
+
+\section{Centered constraints and signed distances}\label{sec:centered}
+For $0\le k\le N_i$, identify $X_i(k)$ with the label
+$u=r_i+(k-1)m$ and set $F(u)=4(X_i(k)-M_i(k))$.
+The labels run through $[-m,n-1]\cap\Z$; the lower pins
+are $[-m,-1]$, the upper pins $[n-m,n-1]$, and the internal
+labels $[0,n-m-1]$. The edge inequalities are
+\begin{equation}\label{eq:center}
+ |F(u)+F(v)|\le2.
+\end{equation}
+Their pairs are precisely $u<v$ with $v-u\in\{a,b\}$,
+$v\ge0$ and $u<n-m$. Indeed, consecutive entries $u,v,u+m$
+of an infinite alternating interface describe the most recent
+positions in its two classes and the next position of the
+first class. The crossing edge in the original path is
+$\{v,u+m\}$, which exists precisely when $v\ge0$ and $u+m<n$.
+The internal graph is therefore $T_{n-m}(a,b)$.
+
+Write $n=qm+r$ and $I_i=\mathbf1_{\{r_i<r\}}$. Then
+$N_i=q+I_i$ and
+$W_i=q+w_i$, with $w_i=\sum_{j=0}^{m-1}(-1)^jI_{i-j}$.
+The pinned values are
+\begin{equation}\label{eq:pins}
+ B_i=-C_i,\qquad T_i=4(w_i-I_i)-C_i.
+\end{equation}
+They depend on $r$, but not $q$, and share an odd residue
+modulo four.
+
+On the signed double cover, replace each pair $uv$ by
+edges from $(u,+)$ to $(v,-)$ and from $(u,-)$ to $(v,+)$.
+If $u$ is pinned to $p$, pin $(u,\sigma)$ to $\sigma p$.
+A solution of~\eqref{eq:center} is equivalent to an
+antisymmetric $2$-Lipschitz labeling of the cover (edge
+length one). Such a labeling exists exactly when any two
+pins in one connected component have value difference in
+absolute value at most twice their distance. Necessity is
+the triangle inequality. For sufficiency, use the McShane
+minimum extension \cite{McShane}: in a component
+with pins take
+\[
+ f_0(x)=\min_{p\ {\rm pinned}}\bigl(\operatorname{value}(p)+2\dist(p,x)\bigr),
+\]
+and take zero in components without pins. This is
+$2$-Lipschitz and takes the specified values. Let $J$
+flip signs. Then $f=(f_0-f_0\circ J)/2$ remains
+$2$-Lipschitz, agrees with the pins, and is antisymmetric.
+
+It suffices to consider pin-to-pin path segments with
+no intermediate pin, since concatenating segments and
+adding the bounds recovers the full inequalities. For
+a direct pin edge with values $p,t$, require $|p+t|\le2$.
+Otherwise, record two attachments $(v,p),(z,t)$, namely
+internal vertices neighboring their respective pins.
+If $D_e(v,z)$ is the shortest internal walk length of parity
+$e\in\{0,1\}$ (infinite if none), the exact remaining tests are
+\begin{equation}\label{eq:boundary}
+ |p-(-1)^e t|\le2\bigl(2+D_e(v,z)\bigr).
+\end{equation}
+All pairs, including repeated attachments, are needed because
+two distinct signed pins may represent the same unsigned pin.
+
+\section{Arithmetic evaluation in long intervals}
+When $n\ge2m$, the internal interval has at least $m$ vertices.
+Writing $d=z-v$,
+\begin{equation}\label{eq:distance}
+ D_e(v,z)=
+ \min_{\substack{ax+by=d\\ x+y\equiv e\pmod 2}}
+ (|x|+|y|).
+\end{equation}
+A walk gives its net counts $x,y$; their absolute sum is at
+most its length and has the same parity. Conversely, schedule
+$|x|$ steps of signed size $a$ and $|y|$ steps of signed size
+$b$. If the two signs agree, the walk is monotone. Otherwise,
+as long as both types remain, they cannot both be blocked
+at a current vertex: the upward size and downward size sum
+to $m$, and the interval width is at least $m-1$. Indeed,
+simultaneous failure would imply that the distances to the two
+ends sum to at most $m-2$. Choose an available legal step.
+Once one type remains, the remaining monotone walk stays
+between the current vertex and the specified endpoint.
+
+Put $h=x-y$, $s=x+y$, and let $h_0$ be the residue in
+$[0,2m-1]$ satisfying $h_0\equiv a^{-1}d\pmod m$ and
+$h_0\equiv e\pmod2$. The admissible $h$ are exactly
+$h_0+2m\Z$, and
+\[
+ d=\frac{ms+(a-b)h}{2},\qquad
+ s=\frac{2d+(b-a)h}{m},\qquad
+ |x|+|y|=\max(|h|,|s|).
+\]
+Integrality and the common parity of $h,s$ follow from these
+congruences and the oddness of $m,b-a$. Over real $h$ the last
+objective is convex and minimized at $h=-d/b$:
+$|ax+by|\le b(|x|+|y|)$, with equality attained at $x=0$.
+Therefore the two admissible $h$ bracketing $-d/b$ suffice.
+They are obtained by flooring $(-d-bh_0)/(2mb)$ to get the
+lower lattice index. This gives a constant number of arithmetic
+operations per distance after precomputing the modular inverse.
+
+\section{The exact threshold}
+For $q\ge2$ there are no direct pin-to-pin edges. A lower
+attachment has $v=u+\delta\ge0$ with $-m\le u<0$ and
+$\delta\in\{a,b\}$, and value $p=B_i$ for $r_i\equiv u\pmod
+m$. An upper attachment has actual coordinate
+$n-m+z$ with $z=j-\delta<0$, $0\le j<m$, and value
+$t=T_i$ for $r_i\equiv r+j\pmod m$. These coordinates are
+internal and each side has $m$ attachments with multiplicity.
+Tests on the same side are independent of $q$ and all hold:
+by \cite[Theorem~10]{LRS} the graph has a $2$-factor at all
+sufficiently large orders, which by necessity satisfies
+these same tests in each residue.
+
+For a cross pair, write the displacement as
+$d=(q-1)m+D_0$, $D_0=r+z-v$. With fixed parity $e$, the test
+fails exactly when
+\[
+ D_e(v,n-m+z)\le K,\qquad
+ K=\tfrac12|p-(-1)^e t|-3.
+\]
+Here $K$ is integral; negative $K$ is discarded.
+When $K\ge0$, look for integers $h,s$ of parity $e$ with
+$|h|,|s|\le K$ and $h\equiv a^{-1}D_0\pmod m$.
+Let $H$ be the least such $h\ge-K$ in the prescribed residue
+modulo $2m$, and $S$ the largest integer $\le K$ of parity $e$.
+Discard the pair and parity if $H>K$ or $S<-K$. Otherwise the
+largest failing displacement for this pair is
+\[
+ d_{\max}=\frac{mS+(a-b)H}{2},\qquad
+ q_{\rm last}=1+\frac{d_{\max}-D_0}{m}.
+\]
+Indeed the coefficients have opposite signs, so the independent
+choices of $H,S$ maximize displacement, which is automatically
+congruent to $D_0\bmod m$. If this quotient is at least two,
+its internal interval is long enough, and \eqref{eq:distance}
+realizes the violating walk. If the quotient is smaller, that
+pair never fails for $q\ge2$.
+
+Let $Q$ be the maximum of one and all such $q_{\rm last}$.
+All $q>Q$ pass, and when $Q\ge2$ at least one test fails at $Q$.
+By disjointly appending an $m$-vertex modular cycle,
+feasibility propagates upward by one quotient within a residue.
+Hence $Q+1$ is the first feasible quotient among $q\ge2$.
+Test $q=1$ separately with direct pin edges and the signed
+distance tests \eqref{eq:boundary}. Its internal graph, on
+$r<m$ vertices, is an induced proper subgraph of the modular
+cycle, so elementary breadth-first searches on its signed
+cover suffice in $O(m^2)$ time. If $q=1$ passes, it is the
+minimum. Positive orders with $q=0$ are infeasible.
+The $O(m^2)$ cross tests and the short-order test establish
+the first part of Theorem~\ref{thm:arith}.
+
+\section{Construction and reproducibility}
+When $n\ge2m$ and the tests pass, for an internal $u$ and sign
+$\sigma$, compute
+\[
+ f_0(u,\sigma)=
+ \min_{(z,p),\,e\in\{0,1\}}
+ \{\sigma(-1)^{e+1}p+2(1+D_e(z,u))\}.
+\]
+The minimum is over the $2m$ attachments at their actual
+coordinates. This is the signed distance extension above:
+paths using an intermediate pin cannot improve on starting
+at that last pin, by pairwise compatibility. The internal
+graph is connected and contains the odd modular cycle, so
+both parities are reachable between all its vertices.
+At pins use the prescribed signed values. Antisymmetrize
+$f_0$ and convert back to the prefixes. Round by
+Lemma~\ref{lem:round} and reconstruct using~\eqref{eq:edge}.
+All arithmetic can be exact over scaled integers: pin values
+and distance terms are integers; antisymmetrization divides
+by two, and the conversion from $F$ to $X$ by four. Taking
+the minima costs $O(nm)$ operations and the rest costs
+$O(n+m)$ in addition to the feasibility test.
+
+\begin{samepage}
+For example, for $(a,b)=(3,8)$ the first feasible sizes are:
+\begin{center}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+$r$ & 0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+minimum $n$ & 11&34&46&36&26&16&17&51&41&31&21\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest infeasible positive order is
+\(\max_r(N_r-m)\), since this is the last order preceding the
+threshold in each residue (the order zero, when present, is
+ignored). Thus for \((3,8)\) every order \(n\ge41\) is feasible
+and order \(40\) is not.
+\end{samepage}
+
+A factor asserts degree two everywhere, not connectivity.
+For example, the following two cycles form a \(2\)-factor in
+\(T_{24}(3,4)\):
+\begin{align*}
+ &(0,3,7,10,14,17,21,18,22,19,23,20,16,13,9,6,2,5,1,4),\\
+ &(8,11,15,12).
+\end{align*}
+That order has no Hamiltonian cycle \cite[Table 4.1]{WGS}.
+No conclusion about general Hamiltonicity or P versus NP
+follows from these results.
+
+
+\section{Reconfiguration by elementary square switches}\label{sec:switch}
+An elementary square at $u$ has vertices $u,u+a,u+b,u+m$,
+where $0\le u<n-m$. Its switch replaces the two selected
+parallel sides of length $a$ by the other two sides of length
+$b$, or conversely, provided the new sides were unselected.
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch}]
+
+If $n<m$ there are no factors; when $n=m$ the factor is
+unique. For a larger order use the centered labels of
+Section~\ref{sec:centered}. A unit change of one internal prefix $X(u)$
+modifies exactly four reconstructed edge weights. Indeed the
+only neighbors of this internal label in the prefix graph
+are $u\pm a,u\pm b$ (some may be pins). A prefix pair $x<y$
+in that graph corresponds to the original edge $\{y,x+m\}$.
+For the four pairs involving $u$, the original edges are
+\[
+ \{u,u+a\},\quad \{u,u+b\},\quad
+ \{u+a,u+m\},\quad \{u+b,u+m\}.
+\]
+For a prefix pair $x<y$, the last included position is $y$.
+If $y-x=a$, its class is the successor of the class of $x$,
+so $\sigma=-1$ in \eqref{eq:edge}; the original crossing edge
+has length $b$. If $y-x=b$, the successor relation is reversed,
+so $\sigma=1$ and the original edge has length $a$.
+Thus increasing $X(u)$ adds one to both $a$-edges and subtracts
+one from both $b$-edges; decreasing it reverses the changes. Feasible unit changes are exactly
+the stated switches, also in reverse by the uniqueness of
+edge and prefix reconstruction.
+
+For integral factors, all centered values share an odd
+residue modulo four, so \eqref{eq:center} requires every
+edge sum to be $-2$ or $2$. Write $F,G$ for the current
+and target centered values. A coordinate with $F(u)\ne G(u)$
+has direction $s_u=1$ if $G(u)>F(u)$ and $s_u=-1$ otherwise;
+it is never pinned. Choose a differing coordinate minimizing
+$s_u F(u)$. If a change by $4s_u$ is blocked, an incident
+constraint is saturated in that direction, so
+$F(u)+F(v)=2s_u$. Feasibility of $G$ forces
+$G(v)-F(v)$ to have direction $s_v=-s_u$ and magnitude at
+least four. But then
+\[
+ s_v F(v)=-s_u F(v)=s_u F(u)-2,
+\]
+contradicting minimality. Hence a switch toward $G$ exists.
+It reduces $\sum_u|G(u)-F(u)|/4$ by one. Repeating gives a
+sequence of exactly that length; no shorter sequence is
+possible since each switch changes only one prefix by one.
+\end{proof}
+
+This is a signed-prefix distance for this graph family.
+For comparison, height-function and flip-distance formulas
+are known for facial flips of plane graph orientations
+\cite{ZQZ}; the argument here operates on the pinned
+odd-residue constraints of Toeplitz factors. The path
+constructed need not preserve the number of factor cycles,
+and does not show that a connected factor exists.
+
+
+\section*{Verification scope}
+The accompanying Lean 4.19.0 code checks the core midpoint and
+pinned rounding lemmas, reconstruction from indexed cuts,
+the finite edge-to-prefix correspondence, the bounded parity-walk
+and arithmetic box equivalences, the four-edge support of a
+coordinate change, and the exact shortest move count in the
+abstract pinned prefix system. The rational rounding and abstract pinned-system results do not
+supply end-to-end Lean proofs of the real-weight graph theorem,
+the full graph instantiation, or the residue algorithm; those
+arguments are given in the paper. An independent enumerative check
+of Theorem~\ref{thm:switch} covered 264 small graphs and 136,766
+shortest-distance comparisons. A separate check compared the
+threshold formula, signed breadth-first search, and continuous and
+binary optimization on the original edge-incidence matrix on 1,021
+instances. In 397 feasible graphs with \(n\ge2m\), a third check
+also reconstructed all edge weights over exact integers and compared
+the parity distances with breadth-first search. These finite checks
+are not used as proof premises.
+
+\section*{AI disclosure}
+OpenAI's ChatGPT assisted in developing mathematical arguments,
+code, and this manuscript. Its use materially affected the
+prefix and arithmetic constructions, the experimental checks,
+and the Lean work. This preprint is unrefereed. The full graph and
+arithmetic proofs have not received independent human review;
+no claim of priority is made.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{LRS} C. L\"owenstein, D. Rautenbach, and R. Sot\'ak.
+On Hamiltonian paths and cycles in sufficiently large distance graphs.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 16(1)
+(2014), 7--30.
+\href{https://dmtcs.episciences.org/en/articles/1261/download}{Journal version}.
+\bibitem{WGS} E. P. White, R. K. Guy, and R. Scheidler.
+Difference necklaces. \emph{Journal of Integer Sequences} 25 (2022),
+Article 22.5.3.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/White/white2.pdf}{Journal version}.
+\bibitem{Tutte} W. T. Tutte.
+The factors of graphs.
+\emph{Canadian Journal of Mathematics} 4 (1952), 314--328.
+\href{https://doi.org/10.4153/CJM-1952-028-2}{doi:10.4153/CJM-1952-028-2}.
+\bibitem{LM} S. K. Lahiri and M. Musuvathi.
+An efficient decision procedure for UTVPI constraints.
+\emph{Frontiers of Combining Systems} (FroCoS), 2005.
+\href{https://www.microsoft.com/en-us/research/publication/an-efficient-decision-procedure-for-utvpi-constraints/}{Author copy}.
+\bibitem{SS} S. A. Seshia, K. Subramani, and R. E. Bryant.
+On solving Boolean combinations of UTVPI constraints.
+\emph{Journal on Satisfiability, Boolean Modeling and Computation}
+3 (2007), 67--90.
+\href{https://doi.org/10.3233/SAT190030}{doi:10.3233/SAT190030}.
+\bibitem{McShane} E. J. McShane.
+Extension of range of functions.
+\emph{Bulletin of the American Mathematical Society} 40 (1934), 837--842.
+\href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{doi:10.1090/S0002-9904-1934-05978-0}.
+\bibitem{ZQZ} W. Zhang, J. Qian, and F. Zhang.
+Flip-distance between $\alpha$-orientations of graphs embedded on
+plane and sphere. \href{https://arxiv.org/abs/1706.00970}{arXiv:1706.00970}, 2017.
+\end{thebibliography}
+\end{document}

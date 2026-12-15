@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== ToeplitzMidpoint ==
+'ToeplitzMidpoint.common_midpoint' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.reconstruct_degree_two' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.round_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.odd_cycle_pins' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.odd_cycle_centers' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.nearest_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.nearest_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.reconstruct_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.interface_adjacency' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.round_reconstruct_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.edge_prefix_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzMidpoint.consecutive_residue_gap' depends on axioms: [propext, Quot.sound]
+'ToeplitzMidpoint.edge_consecutive_residue' depends on axioms: [propext, Quot.sound]
+== ToeplitzDistance ==
+'ToeplitzDistance.opposite_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzDistance.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzDistance.lengthParity_iff_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzDistance.lengthParity_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzDistance.largest_box_displacement' depends on axioms: [propext, Quot.sound]
+'ToeplitzDistance.antisymmetrize_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzSwitch ==
+'ToeplitzSwitch.blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzSwitch.legal_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzSwitch.optimal_walk_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzSwitch.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ToeplitzSquareGeometry ==
+'ToeplitzSquareGeometry.square_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToeplitzSquareGeometry.square_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated 25 reported axiom sets.

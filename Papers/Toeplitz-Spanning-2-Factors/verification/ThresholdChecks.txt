@@ -1,0 +1,2 @@
+(3,8) thresholds [11, 34, 46, 36, 26, 16, 17, 51, 41, 31, 21]
+Closed form, signed BFS, original-edge LP and original-edge MILP agree: 1021 instances.

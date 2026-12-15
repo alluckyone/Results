@@ -1,0 +1,1 @@
+PASS: 264 graphs (109 feasible); 11486 enumerated factors; 136766 shortest-distance comparisons.
