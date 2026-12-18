@@ -3,3 +3,5 @@
 - [Hamiltonicity of Toeplitz Graphs with Consecutive Distances](Toeplitz-Consecutive-Hamiltonicity/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, and Lean verification.
 - [Component ceilings in alternating-cycle reconfiguration](Component-Ceilings/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, and scope-limited Lean/Python verification.
 - [Spanning 2-Factors in Two-Distance Toeplitz Graphs](Toeplitz-Spanning-2-Factors/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, and scope-limited Lean/Python verification.
+- [Exponential seam traces in Hamiltonian cycle reconfiguration](Exponential-Seam-Traces/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, Lean verification of the two graph families, and edge certificates.
+- [Exponential detours in Hamiltonian cycle reconfiguration](Hamiltonian-Exchange-Universality/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, Lean verification of exact distances and specified-target PSPACE-completeness in a two-stack model, and runnable checks.

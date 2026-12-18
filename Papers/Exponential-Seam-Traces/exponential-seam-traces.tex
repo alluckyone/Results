@@ -1,0 +1,741 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},
+  pdftitle={Exponential seam traces in Hamiltonian cycle reconfiguration}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\act}{\operatorname{act}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Exponential seam traces in Hamiltonian cycle reconfiguration}
+\author{Aliaksei Bondarionok}
+\date{18 December 2026 \quad Unrefereed preprint, version 1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two Hamiltonian cycles can agree on a balanced three-edge cut and on
+one entire shore, yet every tour-only route must toggle \emph{each}
+cut edge exponentially often. On \(200h+146\) vertices we obtain exact
+minima of \(3\cdot2^h\) changes of the cut selection and \(2^{h+1}\)
+toggles of each edge. A shortest route takes \(9\cdot2^h-4\) exchanges.
+The endpoints differ on two disjoint six-cycles; allowing two components
+reduces the distance to two. The graphs are simple, cubic, bipartite and
+of bounded bandwidth. A move exchanges a single alternating cycle of
+arbitrary length, but no tour move here changes more than 14 edges.
+The construction uses a twelve-state piece that doubles winding. An
+integer lift gives exact distances, an exponentially long boundary
+quotient path, and a second balanced family in which a difference of
+integer ranks classifies reachability. Lean verifies the two balanced
+constructions and the lower bounds for arbitrary tour walks.
+\end{abstract}
+
+\section{The question at a fixed cut}
+
+In a finite simple cubic graph, a \emph{factor} is the edge set of a
+spanning 2-regular subgraph. A \emph{tour} is a connected factor. The
+complement of a factor is a perfect matching. Thus the nonisolated
+components of the symmetric difference of two factors are vertex-disjoint
+alternating cycles. An \emph{exchange} requires exactly one such cycle,
+with no length or inducedness restriction. Write \(\R_k\) for the graph
+of factors with at most \(k\) components, adjacent by exchanges, and
+\(d_k\) for its distance, infinite across components. At \(k=1\) all
+states are tours; at \(k=\infty\) all factors are allowed.
+
+Fix a three-edge cut \(C=\{e_0,e_1,e_2\}\), called a \emph{seam}.
+Every tour uses exactly two of its edges, by parity and connectedness.
+Its \emph{label} is the index of the omitted edge. For a tour walk \(W\),
+let \(\act_C(W)\) count steps at which the label changes, and
+\(\act_e(W)\) count steps toggling edge \(e\). A change costs one, not
+two, in the first convention. A \emph{trace} lists the successive new
+labels, suppressing stays and omitting the known initial label.
+
+A distance lower bound alone does not locate changes at a specified cut.
+Conversely, many components with a label held fixed need not force long
+walks once that label is released. We ask for a lower bound at a
+\emph{specified} cut, minimized over all walks, including detours.
+
+\begin{theorem}[Local endpoint difference]\label{thm:tap}
+For each integer \(h\ge0\) there is a simple bipartite cubic graph
+\(P_h\) on \(200h+146\) vertices with a seam separating two sets of
+\(100h+73\) vertices. There are tours \(S,T\) agreeing on the cut and
+every edge of the right shore. Their difference consists of two
+vertex-disjoint six-cycles in the left shore. We have
+\[
+ d_1(S,T)=9\cdot2^h-4,\qquad d_2(S,T)=d_\infty(S,T)=2.
+\]
+Over all tour walks from \(S\) to \(T\),
+\[
+ \min_W\act_C(W)=3\cdot2^h,\qquad
+ \min_W\act_{e_j}(W)=2^{h+1}\quad(j=0,1,2).
+\]
+One shortest walk attains all four minima. The bandwidth is at most
+203 and every exchange between tours has length at most 14.
+\end{theorem}
+
+\begin{theorem}[Reflected shores]\label{thm:mirror}
+There is a second family \(H_h\) with the same orders, equal shore sizes,
+graph restrictions, move bound and activity minima. Here the two capped
+shores are identical with the same port, and both must change. The
+marked tours agree on the cut and have distance \(15\cdot2^h-8\).
+The full tour graph has
+\[
+ 2\left\lfloor(5\cdot2^h-2)/3\right\rfloor+1
+\]
+components. Equality of a signed integer offset characterizes
+reachability, and the distance inside each component is explicit.
+\end{theorem}
+
+\paragraph{Comparison.}
+Takaoka~\cite{takaoka} studies Hamiltonian cycles with a two-edge
+replacement rule. Ito et al.~\cite{ito} allow alternating cycles of
+arbitrary length on perfect matchings but do not require connected
+complements. Neither distinction can be dropped in transferring a
+lower bound. Contracted solution graphs~\cite{bp} motivate our boundary
+question. Counting fixed-label components alone does not bound
+unrestricted distance. In~\cite{detour} there are exponential
+tour distances with a unique geodesic and a two-move shortcut at
+ceiling three. The present result localizes the obstruction to three
+specific edges and attains the shortcut at ceiling two. We do not
+assert uniqueness here.
+
+Two earlier finite observations prompted
+the construction. A 32-vertex example needs four label changes at one
+cut; a separate serial search gives tour diameters through eleven moves.
+The second count is not a cost at one seam. We construct an infinite
+family by prescribing the boundary behavior first and realizing the
+entire local tour graphs, rather than extrapolating either search.
+
+\section{Gluing and compulsory wires}
+
+A \emph{port} is a vertex with an ordering of its three incident edges.
+As at a cut, the label is the index of the omitted edge. Delete one
+port in each of two disjoint graphs and join corresponding neighbors
+by three edges, in order. We use distinct neighbors on both sides.
+This preserves simplicity and cubicity. In bipartite graphs choose
+the color classes so the two removed vertices have opposite colors.
+
+\begin{lemma}[Exact synchronization]\label{lem:join}
+Tours of the join correspond bijectively to pairs of tours of the two
+capped graphs with equal port labels. Two pairs are adjacent exactly
+in the following cases:
+\begin{enumerate}
+\item One side makes an exchange, the other stays fixed, and the
+      label is unchanged.
+\item Both sides make exchanges, and the common label changes.
+\end{enumerate}
+In the second case, local difference lengths \(a,b\) give global
+length \(a+b-2\).
+\end{lemma}
+
+\begin{proof}
+The two selected cut edges of a tour leave one spanning path on each
+shore. Restoring the port closes that path. Conversely the two paths
+glue to a single tour. With identical cut selections, the difference
+is a disjoint union of the two local differences away from the caps.
+With different selections, precisely two cut edges change. On each
+capped side one difference cycle contains the port. Deleting the
+ports and adding the two changed cut edges merges these two cycles
+and leaves all other cycles intact. Thus there is one global cycle
+if and only if there is just one on each side. Four local incidences
+are removed and two edges added. This proves both directions, without
+assuming that a walk follows a chosen simulation.
+\end{proof}
+
+In particular, projection to either shore, deleting stays, never
+increases length and preserves the exact cut trace. We will also
+use the following fact for a shortcut: gluing a two-cycle factor to
+a tour at matching selections gives a two-cycle factor. The component
+through the port is spliced to the other tour; the second component
+is untouched.
+
+\paragraph{Cables.}
+For ease of specification some edges of a core will be called
+\emph{wires} and required to be selected. Remove each wire \(BA\)
+and insert a separate \(K_{3,3}-01\) on even and odd vertices
+\(0,\ldots,5\), with connectors \(B1,0A\). A tour must use both
+connectors: parity excludes one, and using neither disconnects the
+block. Its restriction is a spanning path
+\[
+ 0,a,b,c,d,1,\qquad (a,c)\in\{(3,5),(5,3)\},\quad
+ (b,d)\in\{(2,4),(4,2)\}.
+\]
+Number the four paths \(0,1,2,3\) in the displayed product order.
+Suppressing each path and its connectors gives a core tour containing
+the wires. Each such tour extends independently by all four choices
+per wire. The six pairwise difference lengths in lexicographic pair
+order are \(4,4,6,6,4,4\), each a single cycle by direct inspection.
+No connector changes, so a cable difference is disjoint from every
+other cable and every core difference. Consequently the physical tour
+graph is exactly the Cartesian product of the required-wire tour graph
+with one \(K_4\) per wire. In particular, there are no requirements on
+edges in the final problem. This argument is for tours, not arbitrary
+disconnected factors.
+
+\section{Two explicit pieces}
+
+Use pairs \(B_i=2i,A_i=2i+1\), indexed from zero. A trit has two new
+centers \(U,V\), respectively on the \(A,B\) sides, and three odd
+arms between them. An arm of size \(r\) uses the next \(r\) fresh pairs:
+\[
+ U,B_k,A_k,B_{k+1},A_{k+1},\ldots,B_{k+r-1},A_{k+r-1},V .
+\]
+The arms are internally disjoint, in label order \(0,1,2\). Every
+paired vertex has one wire, and the centers have none. With wires
+selected, the option edges on each arm alternate. Exactly one arm is
+omitted at \(U\), hence also at \(V\), since the length is odd. Its
+index is the trit. In zero-based edge order from \(U\), select odd
+indices on that arm and even indices on the other two.
+
+A bit uses the next three pairs. Its options are the two matchings
+\[
+  \{B_{k+i}A_{k+((i+b)\bmod 3)}:0\le i<3\},\qquad b\in\{0,1\}.
+\]
+Their union is a six-cycle. List switches and arms in the order
+below. Join \(B_i\) to \(A_{\pi(i)}\) by a wire. In both specifications
+\(\pi\) is a permutation and none of its edges is an option edge.
+Thus even the cores are simple bipartite cubic graphs. In the actual
+pieces, replace all wires by cables.
+
+\paragraph{Driver.}
+Use a trit \(x\) of sizes \((1,1,1)\), then bits \(b,c\), with
+\[
+ \pi=(8,4,3,7,0,6,1,2,5).
+\]
+The output is \(V_x\). In increasing order of a path index \(u=0,\ldots,5\)
+the entire core tour graph is
+\begin{equation}\label{eq:driver}
+ 000\;-\;100\;-\;110\;-\;210\;-\;211\;-\;011 .
+\end{equation}
+The output labels read \(0,1,1,2,2,0\).
+
+\paragraph{Rotor.}
+Use trits \(x,z,y\) of respective sizes \((2,1,1),(1,1,2),(1,2,1)\),
+with
+\[
+ \pi=(11,5,4,6,2,3,9,0,1,7,8,10).
+\]
+The input is \(U_x\), the output \(V_y\); these are nonadjacent.
+For \(i\) modulo three define
+\[
+\begin{array}{ll}
+ A_i=(i,i,2i), & B_i=(i,i,2i+1),\\
+ C_i=(i,i+1,2i+1), & D_i=(i,i+1,2i+2).
+\end{array}
+\]
+Here \(A_i,B_i\) denote states, not sites. The entire core tour graph
+is the twelve-cycle given by three repetitions of
+\begin{equation}\label{eq:ring}
+ A_i \xrightarrow{y} B_i \xrightarrow{z} C_i
+     \xrightarrow{y} D_i \xrightarrow{x} A_{i+1}.
+\end{equation}
+Arrows give an orientation for counting; every move is reversible.
+
+\begin{lemma}\label{lem:tables}
+The two descriptions are exact. The expanded pieces have orders
+74 and 102. All local tour exchanges have length at most eight, and
+no rotor exchange changes both ports.
+\end{lemma}
+
+\begin{proof}
+Every choice of switch values gives a factor with all wires selected,
+and the degree equations above recover these values from any such
+factor. For completeness the numbers of components are as follows.
+\[
+\begin{array}{c|rrrr}
+ x\backslash bc&00&01&10&11\\ \hline
+ 0&1&2&2&1\\
+ 1&1&2&1&2\\
+ 2&2&2&1&1
+\end{array}
+\qquad
+\begin{array}{c|rrrrrrrrr}
+ x\backslash zy&00&01&02&10&11&12&20&21&22\\ \hline
+ 0&1&1&2&2&1&1&3&2&2\\
+ 1&3&2&2&1&2&1&1&1&2\\
+ 2&1&2&1&3&2&2&2&1&1
+\end{array}
+\]
+One way to reproduce an entry is to suppress the centers by pairing
+their two selected neighbors. The selected options now give a pairing
+\(Q\) of all sites, as do the wires \(W\). Count the orbits of the
+permutation \(WQ\) and divide by two: each alternating component
+contributes two orbits, one for each parity of positions around it.
+For example at driver \(010\) the component through \(U_x,V_x\)
+has order 14 before suppression and the other order six.
+
+Changing one trit toggles two arms, a single cycle of length six
+or eight. Changing one bit toggles its six-cycle. Different switches
+are vertex-disjoint. Thus two entries equal to one are adjacent
+exactly when they differ in one coordinate. Reading the tables gives
+\eqref{eq:driver} and \eqref{eq:ring}, including absence of chords.
+Cables add \(6\cdot9\) and \(6\cdot12\) vertices to the cores of orders
+20 and 30, respectively, and introduce only the independent clique
+moves. The last assertion follows from the edge labels in
+\eqref{eq:ring}.
+\end{proof}
+
+\subsection{Winding amplification}
+
+Give a label change its representative in \(\{-1,0,1\}\) modulo
+three, new minus old. On a closed label walk the sum divided by
+three is its winding. Write \(s=0,1,2,3\) for the offset \(A,B,C,D\)
+within an input group, and \(g(s)=\lceil s/2\rceil\). On every rotor
+move, including a cable move, the signed increments satisfy
+\begin{equation}\label{eq:wind}
+ \delta_{\rm out}=2\delta_{\rm in}+g(s')-g(s).
+\end{equation}
+Indeed the four forward steps have output increments \(1,0,1,0\);
+on the last, \(g\) drops by two while the input rises by one.
+
+\begin{corollary}\label{cor:sweep}
+Join \(m\ge1\) rotors in series, identifying output and next input
+labels in order. The resulting two-port piece on \(100m+2\) vertices
+has winding lattice \(\Z(1,2^m)\). Among closed tour walks making
+three forward input changes and no backward ones, the minimum number
+of output changes is \(3\cdot2^m\).
+\end{corollary}
+
+\begin{proof}
+Project any closed walk to the pieces. Equation~\eqref{eq:wind}
+telescopes, and the two traces at each join agree. Conversely start
+at \(A_0\) in each rotor. A forward circuit of the first rotor gives
+one input turn and two output turns with no backward changes. When
+appending a rotor, just before each forward change of the old output
+run \(A_i,B_i,C_i,D_i\) on the new piece, then synchronize the change
+with \(D_i\) to \(A_{i+1}\). Steps preserving the old output lift
+alone. This closes up, doubles the output count, and keeps all cable
+choices fixed. Repetition and reversal give the whole lattice.
+\end{proof}
+
+This explains why the small single-sweep census in the archive,
+which observed minimum costs only \(0,2,3\) on its sampled pieces,
+cannot supply a universal bound. The construction below additionally
+forces a sweep between two \emph{specified} tours; a winding
+multiplier alone does not do this.
+
+\section{An integer lift of every tour}
+
+Let \(G_h\) consist of a driver followed by \(h\) rotors, joining
+successive ports in label order. Leave the last output intact.
+Its order is \(74+100h\), since each new join deletes two vertices.
+There are \(w=9+12h\) cables. By Lemma~\ref{lem:join}, every tour is
+encoded uniquely by
+\[
+ u\in\{0,\ldots,5\},\qquad s_1,\ldots,s_h\in\{0,1,2,3\},
+ \qquad c\in\{0,1,2,3\}^{w}.
+\]
+Indeed the preceding output specifies an input group of four states
+in each rotor, with no other constraint. There are \(6\cdot4^{h+w}\)
+tours. Define positions \(t_i\) and ranks \(r_i\) by
+\begin{equation}\label{eq:lift}
+ t_0=u,\quad r_0=\lceil u/2\rceil,\qquad
+ t_i=3r_{i-1}+s_i,\quad r_i=2r_{i-1}+g(s_i)\quad(1\le i\le h).
+\end{equation}
+The output after stage \(i\) is \(r_i\bmod3\). In particular ranks
+are not computed from the three visible labels alone. Each is a
+nondecreasing function \(f_i\) of its own position, with increments
+zero or one:
+\[
+ f_0(t)=\lceil t/2\rceil,\qquad
+ f_i(t)=\lfloor(2t+1)/3\rfloor\quad(i>0).
+\]
+At a multiple of three, both possible descriptions of a carry give
+the same rank.
+
+\begin{lemma}[Move rule]\label{lem:carry}
+Apart from independent cable changes, adjoining a rotor permits
+exactly two kinds of step:
+\begin{enumerate}
+\item Keep the prefix fixed and move the new offset by one.
+\item Make a prefix move and keep the new position fixed.
+\end{enumerate}
+Every noncable move changes just one position by one. Every rank
+changes by at most one, and changes exactly when its label changes.
+\end{lemma}
+
+\begin{proof}
+Start with the driver path. Inductively a change of prefix rank is
+a signed unit. For a fixed prefix, edges within a rotor group are
+precisely the consecutive offsets. A prefix step preserving rank
+leaves the rotor fixed. A prefix increase must use the edge from
+\(D_i\) to \(A_{i+1}\); the increase of \(3r_{i-1}\) cancels the
+offset change \(3\) to \(0\). A decrease uses the reverse edge.
+These are exactly the possibilities keeping the position fixed,
+by the offset range. The synchronization lemma proves necessity and
+sufficiency, including across the label wrap \(2\) to \(0\).
+Equation~\eqref{eq:lift} now proves the rank assertions.
+\end{proof}
+
+\begin{theorem}[Serial metric]\label{thm:metric}
+For any two physical tours of \(G_h\) the exact distance is
+\begin{equation}\label{eq:dist}
+ d(x,y)=\sum_{i=0}^h |t_i(x)-t_i(y)|+\Ham(c(x),c(y)).
+\end{equation}
+The minimum output activity is \(|r_h(x)-r_h(y)|\). For edge \(j\)
+at the output the minimum toggle count is
+\[
+ |p_j(r_h(x))-p_j(r_h(y))|,\qquad
+ p_j(r)=\left\lfloor\frac{2r+((j+1)\bmod3)}{3}\right\rfloor .
+\]
+One shortest route attains these bounds simultaneously.
+\end{theorem}
+
+\begin{proof}
+The move rule gives the distance lower bound. For the upper bound
+we construct a route monotone in every position, each toward its
+own target. The driver case is a path. Take such a prefix route.
+The prefix rank is monotone, so all its nonzero changes have one
+sign. If it increases, before each increase advance the last offset
+to 3 and carry to 0. If it decreases, retreat to 0 and carry to 3.
+Rank-preserving steps need no preparation. Finally adjust to the
+target offset. In the increasing case this last adjustment starts at
+0 after the last carry, and in the decreasing case at 3. With no
+carry there is only the final adjustment. Thus the new position is
+also monotone. Change each differing cable once.
+
+Every rank has unit speed and the route just built makes it monotone.
+For a step from rank \(r\) to \(r+1\), the two toggled edges have
+indices \(r,r+1\) modulo three. Precisely for these two indices
+\(p_j(r+1)-p_j(r)=1\); the third difference is zero. This also
+handles reversed steps and stays. The triangle inequality along
+any walk gives the asserted lower bounds, with equality on the
+monotone route. The same argument works for each internal seam
+using its corresponding \(r_i\).
+\end{proof}
+
+Write \(r=r_h\). A useful stronger identity holds on any exchange
+\(x\) to \(y\) changing the output. For \emph{every} destination \(z\),
+\begin{equation}\label{eq:signed}
+ d(x,z)-d(y,z)=|r(x)-r(z)|-|r(y)-r(z)|.
+\end{equation}
+Only the last position changes, by a unit. Since \(f_h\) is
+nondecreasing and increases by one across that step in its forward
+orientation, the target position and rank lie on the same side of
+the step. This gives the identity, including targets at a plateau.
+
+\subsection{Extremes and a shortcut}
+
+Write \(S_h=(0,0,\ldots,0)\) and \(T_h=(5,0,\ldots,0)\) for core
+coordinates, with every cable at choice zero. All visible labels
+are zero at both ends. All ranks start at zero and end at
+\(3\cdot2^i\). The final positions are 5 at the driver and
+\(9\cdot2^{i-1}\) at stage \(i>0\). Hence
+\[
+ d(S_h,T_h)=5+\sum_{i=1}^h9\cdot2^{i-1}=9\cdot2^h-4 .
+\]
+The whole difference lies on the two bit switches of the driver.
+Insert \(010\) between \(000\) and \(011\). This is a factor of two
+cycles, and both steps are single six-cycle exchanges. Cables on
+fixed paths subdivide selected wires, and the remaining pieces
+splice tours into the component through the port. The other cycle
+survives. The shortcut has length two, optimal even without a
+ceiling because the endpoint difference has two cycles.
+
+The rank range is the entire interval \(0,\ldots,M_h\), where
+\[
+ M_h=5\cdot2^h-2.
+\]
+Indeed \(M_0=3\) and every old rank \(a\) gives \(2a,2a+1,2a+2\).
+The maximum occurs at driver index 5 with all offsets 3. This also
+maximizes each position, with \(t_i=15\cdot2^{i-1}-3\) for \(i>0\).
+Taking every cable different from its initial choice now realizes
+all coordinate ranges simultaneously. The diameter of \(\R_1(G_h)\)
+is therefore
+\[
+ 5+\sum_{i=1}^h(15\cdot2^{i-1}-3)+w=15\cdot2^h+9h-1.
+\]
+
+\section{Two ways to close the chain}
+
+In both constructions join a left copy of \(G_h\) at its output
+to another copy of \(G_h\). Only the choice of the right port changes.
+Each shore has \(74+100h-1\) vertices. A schematic of the pieces
+is shown below; \(D\) denotes a driver, \(R\) a rotor, and the
+vertical line the designated seam.
+\[
+\begin{array}{rcccl}
+ P_h:&D\,R_1\cdots R_h&\big|&D'\,R'_1\cdots R'_h&
+       \text{right cable port}\\
+ H_h:&D\,R_1\cdots R_h&\big|&R'_h\cdots R'_1\,D'&
+       \text{right output port}
+\end{array}
+\]
+In the first row the cable port belongs to the right driver and
+is not adjacent to its output. Order the vertices piece by piece
+as shown, including each cable in its piece. Edges stay within a
+piece or join consecutive ones. With at most 102 vertices per
+piece, the bandwidth is at most \(2\cdot102-1=203\).
+
+Every tour exchange in a chain or either join has length at most
+14. Inductively, a change at the exposed output of \(G_h\) is
+confined to the last piece: a rotor cannot change both ports in
+one move. Thus this change has length at most eight. A step across
+a join has length at most \(8+8-2\) by Lemma~\ref{lem:join};
+the cable port used below changes only in its own clique. A
+noncrossing step inherits its previous bound. The restriction is
+on what the graph permits, not on the move rule.
+
+\subsection{A right shore that can return to its starting tour}
+
+Use as right port vertex 3 inside the cable replacing the first
+driver wire, with neighbors in order \(0,2,4\) in that cable.
+Call this the \emph{tap}. Paths \(0,1,2,3\) respectively omit
+labels \(2,1,0,0\). Fix all other right coordinates at their
+initial values. For each label \(j\), choose path \(2-j\). These
+three right tours are pairwise adjacent, with the three distinct
+labels.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tap}]
+Extend each left tour by the chosen right representative of its
+label. A left step preserving the label lifts alone; one changing
+it synchronizes with the corresponding clique edge. Thus this
+extension preserves both length and trace. Conversely, \emph{any}
+walk in the joined graph projects to a left walk of no greater
+length with the same trace, even if it visits other right tours.
+The extension is isometric and preserves minimum activity.
+
+Extend \(S_h,T_h\). The right tours are identical, and no endpoint
+difference edge meets the cut. Theorem~\ref{thm:metric} gives
+\(3\cdot2^h\) cut changes and \(p_j(3\cdot2^h)-p_j(0)=2^{h+1}\)
+toggles per edge. The two-cycle shortcut carries over with the same
+right tour and no cut change. The order and locality bounds were
+proved above.
+\end{proof}
+
+In particular, the signed cut increments on \emph{any} tour route
+sum to \(3\cdot2^h\): each is the corresponding left rank increment.
+The unique minimum-length trace is \(2^h\) repetitions of \(1,2,0\).
+This is a statement about the trace, not the entire walk.
+
+In fact, the full tour graph of \(P_h\) is connected. Write a state
+as \((x,y,a)\), with \(x\) the left tour, \(y\) all right coordinates
+except the tapped cable, and \(a\) an allowed path at its label.
+Let \(d^-\) be~\eqref{eq:dist} for the right side omitting this one
+cable term. Then the distance to \((x',y',a')\) is
+\begin{equation}\label{eq:tapmetric}
+ d(x,x')+d^-(y,y')+
+ {\bf1}\{r(x)=r(x')\text{ and } a\ne a'\}.
+\end{equation}
+Steps changing \(y\) occur alone and cost exactly \(d^-\) in an
+optimal route. If the ranks differ, use the last crossing of a
+monotone left route to choose \(a'\). If they agree, any shortest
+left route keeps the output fixed by~\eqref{eq:dist} and monotonicity
+of \(f_h\). Thus changing \(a\) requires a private clique step or
+a longer left route. One clique step suffices. This proves the
+formula without restricting the right tour to the three representatives.
+
+\subsection{A right shore with its own rank}
+
+Instead join the two output ports. By Lemma~\ref{lem:join} the tours
+of \(H_h\) are pairs \((x,y)\) with \(r(x)\equiv r(y)\pmod3\).
+Put
+\[
+ \Delta(x,y)=r(x)-r(y).
+\]
+
+\begin{proposition}\label{prop:offset}
+Two such pairs \((x,y),(x',y')\) are reachable from one another
+if and only if their offsets agree. If they agree, write
+\(b=|r(x)-r(x')|\). The minimum cut activity is \(b\), and the distance is
+\begin{equation}\label{eq:mirror}
+ d_H\big((x,y),(x',y')\big)=d(x,x')+d(y,y')-b .
+\end{equation}
+Both minima are attained on the same walk.
+\end{proposition}
+
+\begin{proof}
+In one step each rank changes by at most one. Their changes are
+equal modulo three, hence equal as integers. This proves the invariant
+and the activity lower bound.
+
+For distance, simply adding the lengths of projected walks and
+subtracting the \emph{minimum} number of crossings would not be a
+lower bound: a longer walk might synchronize more often. Instead
+hold the destination fixed and take the right side of~\eqref{eq:mirror}
+as a potential of the current pair. A one-sided move decreases it
+by at most one. On a crossing, the change of the left distance
+cancels the change of the subtracted term \emph{exactly} by
+\eqref{eq:signed}. The right distance can decrease by at most one.
+The potential vanishes at the destination, proving the lower bound
+on every walk.
+
+For sufficiency take monotone shortest routes on both shores.
+Equality of offsets makes their signed rank displacements identical.
+Thus they make the same \(b\) label changes in the same order.
+Execute the private steps on either side up to the next change,
+then synchronize the two changes. After the last one, finish
+both private tails. This saves exactly \(b\) moves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mirror}]
+The offsets are exactly the multiples of three in \([-M_h,M_h]\)
+by the full rank range. Apply Proposition~\ref{prop:offset} to
+\((S_h,S_h),(T_h,T_h)\). The distance is
+\(2(9\cdot2^h-4)-3\cdot2^h=15\cdot2^h-8\). The single-edge
+bounds project from the left, and the synchronized monotone route
+attains them all. The two copies contribute four disjoint six-cycles
+to the endpoint difference here, not two.
+\end{proof}
+
+\section{What information must a boundary retain?}
+
+\begin{proposition}[Exact boundary quotient]\label{prop:quotient}
+In \(G_h\), contract every connected component with the output
+label fixed, separately for each label. Discard loops and parallel
+edges. The result is a path on \(5\cdot2^h-1\) vertices, colored
+cyclically modulo three. No two different vertices of the same
+color are interchangeable for reachability in every exterior.
+\end{proposition}
+
+\begin{proof}
+A fixed-label walk has constant rank by unit speed. Conversely,
+equal-rank tours are connected without an output change by
+Theorem~\ref{thm:metric}. Every rank occurs. An edge between
+different ranks joins consecutive integers, and a route from
+minimum to maximum witnesses every consecutive pair.
+
+Let \(x,x'\) have the same label and unequal ranks. Attach the same
+opposite shore as in \(H_h\), initially at \(x\), and use the same
+target \((S_h,S_h)\). The start \((x,x)\) reaches the target;
+\((x',x)\) does not, by its offset. Conversely, at equal ranks a
+fixed-label connecting walk can run with any compatible exterior
+held fixed. Thus the quotient is exact even under this test by
+physical exteriors, not just under the chosen contraction rule.
+\end{proof}
+
+\paragraph{Explicit trace automata.}
+For two specified tours, their output traces are exactly the label
+words read on walks between their ranks in the quotient path,
+omitting the starting label. To lift a prescribed walk, move within
+each fiber to a representative of the next edge and finish within
+the last fiber. The same language occurs at the actual cut of
+\(P_h\) for the extended endpoints. From rank zero to rank \(M_h\)
+the shortest accepted word has length \(M_h\). A nondeterministic
+finite automaton needs at least \(M_h+1\) states: a shortest accepting
+run for a shortest word cannot repeat a state, since removing a
+loop would shorten the word or the run. The quotient itself is a
+partial deterministic automaton of this size: the two possible
+neighbors of a rank have different labels. This lower bound is for
+explicit automata. A rank and its two possible updates have a
+succinct description.
+
+\paragraph{Geometry after suppressing independent cable choices.}
+The reduced serial graph and every reduced reflected component are
+median graphs: any three vertices have a unique vertex lying on
+shortest paths between all three pairs. For the serial graph the
+position vectors are precisely the integer points satisfying
+\[
+ 0\le t_0\le5,\qquad
+ 3f_{i-1}(t_{i-1})\le t_i\le3f_{i-1}(t_{i-1})+3 .
+\]
+Monotonicity makes this set closed under coordinatewise minimum and
+maximum. For a reflected component take two vectors \(t,u\) and add
+the condition \(f_h(t_h)-f_h(u_h)=\Delta\); the same closure holds.
+Replace the last right coordinate \(u_h\) by \(u_h-f_h(u_h)\).
+This map is nondecreasing in that coordinate, so preserves closure.
+It is injective on the component because the left rank and offset
+recover the missing right rank. The replacement subtracts exactly
+the rank gap from the \(\ell_1\) distance, since \(f_h\) has
+increments zero or one. Equations~\eqref{eq:dist} and~\eqref{eq:mirror}
+now give isometric embeddings in integer grids. Coordinatewise
+median is built out of minima and maxima and is the unique common
+point of the three grid intervals. We make no median claim for the
+full graphs with their \(K_4\) factors.
+
+\section{Verification and scope}
+
+\paragraph{Formal proof.}
+The fourteen \texttt{Seam} modules of the companion Lean 4.19.0
+bundle use two partitions of the edge IDs into vertex triples, with
+opposite triples meeting in at most one edge. The choice of a tour
+is an arbitrary Boolean mask. For even masks, being nonempty and
+minimal even is proved equivalent to connected support by walks;
+the difference of two factors has one lost and one gained edge at
+each affected vertex. The join proof exhibits a partition into
+the two listed vertex counts and identifies exactly the three
+crossing IDs.
+
+The kernel checks an exhaustive branching algorithm for degree-two
+masks and both positive and negative circuit certificates. Its
+tables give complete local parametrizations, including both directions
+of adjacency. The proof removes the compulsory wires one at a time
+using an adapter consisting of the cable, a copy of a displaced
+vertex and a temporary cap. Two parallel edges at that cap are
+permitted internally; the cap is deleted and the actual graphs
+are proved simple. No external census or search result is a premise.
+
+The entry points \texttt{balanced\_detour} and
+\texttt{exponential\_seam} in namespace \texttt{Exchange.Seam}
+give the physical families, cut and single-edge optima for arbitrary
+tour walks, and the bound of 14 on every tour move. For the former,
+the shortcut theorem and \texttt{Graph.Shortcut.split} certify the
+two six-cycles and the two-component intermediate. Lean also proves
+the serial metric, diameter, quotient, reflected reachability and
+metric, and the distinguishing exterior. Each formal optimum pairs
+its activity count with shortest length. Simultaneous attainment for
+all three edges also follows by summing: each cut change contributes
+exactly two toggles and the three lower bounds sum to twice the cut
+minimum.
+
+The bandwidth ordering, rotor-only sweep corollary, internal-seam
+extension, full tapped formula~\eqref{eq:tapmetric} outside the
+chosen representatives, component count from the offset interval,
+automata and median deductions are paper arguments. The formal
+objects are not a proof about execution of the Python serializer.
+
+\paragraph{Independent finite checks.}
+The supplied verifier enumerates complementary matchings by branching
+at the least unmatched vertex, tests connectedness of the complements,
+and builds adjacencies from actual differences. On reduced chains
+through \(h=3\) and both joins through \(h=1\), it compares all-pairs
+distances and activity with ordinary and zero-one breadth-first
+searches. In the tapped census only the tapped cable is expanded;
+other wires remain compulsory. Separate checks expand each wire
+in turn in both devices, and validate actual fully expanded routes
+through \(h=6\). At \(h=3\) the two saved edge-only examples each
+have 746 vertices and 1,119 edges. They take 68 and 112 moves,
+respectively, with 24 cut changes and 16 toggles of each edge.
+These route replays are upper witnesses, not exhaustive searches
+of all expanded tours.
+
+The explicit examples show that polynomially bounded trace length
+cannot suffice for all reachable pairs even on these serial assemblies.
+They do not rule out polynomial-time algorithms using other summaries;
+indeed the displayed coordinates give short descriptions. No
+complexity-class separation, minimality of the devices or priority
+claim is intended. This unrefereed preprint and its construction,
+proofs and computational artifacts were developed with substantial
+AI assistance and are provided for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{detour}
+A. Bondarionok. Exponential detours in Hamiltonian cycle reconfiguration.
+\href{https://github.com/alluckyone/Results/tree/main/Papers/Hamiltonian-Exchange-Universality}{Preprint, version 1}, 2026.
+
+\bibitem{bp}
+P. Bonsma and D. Paulusma. Using contracted solution graphs for solving
+reconfiguration problems. \emph{MFCS 2016}, LIPIcs 58, 20:1--20:15.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2016.20}{doi:10.4230/LIPIcs.MFCS.2016.20}.
+
+\bibitem{ito}
+T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto.
+Shortest reconfiguration of perfect matchings via alternating cycles.
+\emph{SIAM J. Discrete Math.} 36 (2022), 1102--1123.
+\href{https://doi.org/10.1137/20M1364370}{doi:10.1137/20M1364370}.
+
+\bibitem{takaoka}
+A. Takaoka. Complexity of Hamiltonian cycle reconfiguration.
+\emph{Algorithms} 11(9) (2018), article 140.
+\href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+Raw N=40: 6304 factors, 1024 tours, 7680 exchange edges.
+Cycle-count identity: 1174 assignments on 11 formulas.
+H-word versus guarded bit distances: 316 ordered queries.
+Normalized N=752, k=1, pads=0: 15 states, distance 14.
+Normalized N=1358, k=2, pads=0: 15 states, distance 14, nearest tour 7.
+Normalized N=5096, k=4, pads=0: 15 states, distance 14.
+Normalized N=848, k=1, pads=0: 9 states, distance infinite.
+Normalized N=1526, k=2, pads=0: 9 states, distance infinite, nearest tour infinite.
+Normalized N=5720, k=4, pads=0: 9 states, distance infinite.
+Normalized N=480, k=1, pads=0: 11 states, distance 10.
+Normalized N=1072, k=1, pads=0: 27 states, distance 26.
+Normalized N=848, k=2, pads=1: 66 states, distance 10.
+Normalized N=440, k=3, pads=0: 4 states, distance 2.
+Normalized N=936, k=3, pads=2: 72 states, distance infinite.
+Active/closed restriction N=120: 601 states, 19364 exchanges.
+One inactive wire: 20 three-exchange witnesses.
+Weighted selector peaks: 8736 ordered queries, {0: 8328, 1: 408}.
+Raw weighted subcubic N=464: peak 3, distance at peak 6.
+Raw weighted subcubic N=944: peak 5, distance at peak 6.
+Raw weighted subcubic N=1424: peak 7, distance at peak 6.
+Raw subcubic N=240: 64 factors, 11 tours, distance 10.
+Ladder h=1: N=480, verified 10 physical exchanges.
+Raw subcubic N=536: 1024 factors, 27 tours, distance 26.
+Ladder h=2: N=1072, verified 26 physical exchanges.
+Ladder h=3: N=1664, verified 58 physical exchanges.
+Ladder h=4: N=2256, verified 122 physical exchanges.
+Ladder h=5: N=2848, verified 250 physical exchanges.
+Ladder h=6: N=3440, verified 506 physical exchanges.

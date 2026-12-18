@@ -1,0 +1,20 @@
+Cable: 1024 patterns, 2 inactive cycles, 4 active paths, all 6 exchanges
+Core 20: 12 matchings, 6 tours, 5 exchanges; all 9 single-cable expansions agree
+Core 30: 27 matchings, 12 tours, 12 exchanges; all 12 single-cable expansions agree
+Chain 0: 12 matchings, 6 tours, 5 exchanges, max length 6, diameter 5, quotient 4
+Mirror 0: 48 matchings, 12 tours, 11 exchanges, max length 10, 3 components
+Tap 0: 192 matchings, 48 tours, 94 exchanges, max length 10, connected
+Chain 1: 108 matchings, 24 tours, 29 exchanges, max length 12, diameter 17, quotient 9
+Mirror 1: 3888 matchings, 192 tours, 320 exchanges, max length 14, 5 components
+Tap 1: 15552 matchings, 768 tours, 2152 exchanges, max length 12, connected
+Chain 2: 972 matchings, 96 tours, 152 exchanges, max length 14, diameter 44, quotient 19
+Chain 3: 8748 matchings, 384 tours, 752 exchanges, max length 14, diameter 101, quotient 39
+Expanded 0: chain 74 vertices, 5 moves; balanced 146 vertices, tap 5 moves, mirror 7 moves, 3 central changes, 2 toggles each
+Expanded 1: chain 174 vertices, 14 moves; balanced 346 vertices, tap 14 moves, mirror 22 moves, 6 central changes, 4 toggles each
+Expanded 2: chain 274 vertices, 32 moves; balanced 546 vertices, tap 32 moves, mirror 52 moves, 12 central changes, 8 toggles each
+Expanded 3: chain 374 vertices, 68 moves; balanced 746 vertices, tap 68 moves, mirror 112 moves, 24 central changes, 16 toggles each
+Expanded 4: chain 474 vertices, 140 moves; balanced 946 vertices, tap 140 moves, mirror 232 moves, 48 central changes, 32 toggles each
+Expanded 5: chain 574 vertices, 284 moves; balanced 1146 vertices, tap 284 moves, mirror 472 moves, 96 central changes, 64 toggles each
+Expanded 6: chain 674 vertices, 572 moves; balanced 1346 vertices, tap 572 moves, mirror 952 moves, 192 central changes, 128 toggles each
+mirror-3.json: exact regeneration and edge-only replay agree
+tap-3.json: exact regeneration and edge-only replay agree

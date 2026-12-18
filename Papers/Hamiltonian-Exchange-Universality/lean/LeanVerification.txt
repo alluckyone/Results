@@ -1,0 +1,622 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== Walk.lean ==
+'Exchange.Walk.project' depends on axioms: [propext, Quot.sound]
+'Exchange.Walk.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Circuits.lean ==
+'Exchange.Circuits.clause' depends on axioms: [propext]
+'Exchange.Circuits.choices_iff' depends on axioms: [propext, Quot.sound]
+'Exchange.Circuits.splice' depends on axioms: [propext, Quot.sound]
+'Exchange.Circuits.unique_records' depends on axioms: [propext, Quot.sound]
+'Exchange.Circuits.count' depends on axioms: [propext, Quot.sound]
+'Exchange.Circuits.marker' depends on axioms: [propext]
+'Exchange.Circuits.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Circuits.subdivision' does not depend on any axioms
+== Blocks.lean ==
+'Exchange.Blocks.exhaustive' depends on axioms: [propext, Quot.sound]
+'Exchange.Blocks.ports' does not depend on any axioms
+'Exchange.Blocks.chain' depends on axioms: [propext, Quot.sound]
+'Exchange.Blocks.active' does not depend on any axioms
+'Exchange.Blocks.inactive' does not depend on any axioms
+'Exchange.Blocks.exchanges' does not depend on any axioms
+'Exchange.Blocks.bypass' depends on axioms: [propext, Quot.sound]
+'Exchange.Blocks.padPorts' does not depend on any axioms
+'Exchange.Blocks.pads' does not depend on any axioms
+'Exchange.Blocks.unitGraph' does not depend on any axioms
+'Exchange.Blocks.unitOptions' does not depend on any axioms
+'Exchange.Blocks.unitFactors' does not depend on any axioms
+== Product.lean ==
+'Exchange.one_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.coordinates' depends on axioms: [propext, Quot.sound]
+'Exchange.isometry' depends on axioms: [propext, Quot.sound]
+'Exchange.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.bandwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Options.lean ==
+'Exchange.Options.matching' depends on axioms: [propext, Quot.sound]
+'Exchange.Options.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Options.connected' depends on axioms: [propext, Quot.sound]
+'Exchange.Options.consistent' depends on axioms: [propext, Quot.sound]
+'Exchange.Options.contract' depends on axioms: [propext, Quot.sound]
+'Exchange.Options.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Completion.lean ==
+'Exchange.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Violations.lean ==
+'Exchange.CNF.circuit_count' depends on axioms: [propext, Quot.sound]
+'Exchange.CNF.completion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.CNF.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.CNF.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Representation.lean ==
+'Exchange.Blocks.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.apart_iff' depends on axioms: [propext]
+'Exchange.cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Selector.lean ==
+'Exchange.Selector.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Selector.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Selector.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Words.lean ==
+'Exchange.Words.site_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.bit_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Guards.lean ==
+'Exchange.Words.last_flag' depends on axioms: [propext, Quot.sound]
+'Exchange.Words.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.any_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.marker_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Segment.lean ==
+'Exchange.Segment.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Segment.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Segment.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Ladder.lean ==
+'Exchange.Ladder.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Peak.lean ==
+'Exchange.isolated' does not depend on any axioms
+'Exchange.Model.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Model.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Model.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Model.exact_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Detours.lean ==
+'Exchange.Ladder.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.unrestricted_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.fixed_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Words.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Weighted.lean ==
+'Exchange.Weighted.moves' depends on axioms: [propext, Quot.sound]
+'Exchange.Weighted.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Weighted.size' depends on axioms: [propext, Quot.sound]
+'Exchange.Weighted.all_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Weighted.exact_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Bypass.lean ==
+'Exchange.Bypass.cubic' depends on axioms: [propext]
+'Exchange.Bypass.tours' depends on axioms: [propext]
+'Exchange.Bypass.active_middle' depends on axioms: [propext]
+'Exchange.Bypass.inactive_middle' depends on axioms: [propext]
+'Exchange.Bypass.bypass' depends on axioms: [propext]
+== Wiring.lean ==
+'Exchange.Network.wire_source' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.source_wire' depends on axioms: [propext, Quot.sound]
+== Indexing.lean ==
+'Exchange.Network.get_distinct' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Routes.lean ==
+'Exchange.Network.key_wire' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.key_option' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Factors.lean ==
+'Exchange.Blocks.plain' depends on axioms: [propext, Quot.sound]
+'Exchange.Blocks.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Blocks.index' depends on axioms: [propext, Quot.sound]
+'Exchange.Blocks.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Blocks.constant' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.Factor.sync' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.Factor.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.exchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Readout.lean ==
+'Exchange.Network.Factor.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.read_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Components.lean ==
+'Exchange.Network.Factor.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.active_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Physical.lean ==
+'Exchange.Realizes.walk' does not depend on any axioms
+'Exchange.Network.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.protected_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.subcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.whole_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.exact_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Host.lean ==
+'Exchange.Network.Factor.in_host' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.Factor.cord_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.host_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Incidence.lean ==
+'Exchange.Network.incidence' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.distinct_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.degrees' depends on axioms: [propext, Quot.sound]
+== EdgeSets.lean ==
+'Exchange.Network.Factor.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.Factor.edges_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.piece_iff' does not depend on any axioms
+'Exchange.Network.Factor.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.cubic_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.subcubic_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Size.lean ==
+'Exchange.Network.wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.graph_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LadderCNF.lean ==
+'Exchange.Ladder.change_bit' depends on axioms: [propext, Quot.sound]
+'Exchange.Ladder.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.occurrences' depends on axioms: [propext, Quot.sound]
+'Exchange.Ladder.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Exponential.lean ==
+'Exchange.Ladder.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.tour_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.subcubic_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.unique_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Ladder.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WordCNF.lean ==
+'Exchange.CNF.copies_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.CNF.copies_count' depends on axioms: [propext]
+'Exchange.WordCNF.moves' depends on axioms: [propext, Quot.sound]
+'Exchange.WordCNF.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.WordCNF.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.WordCNF.selectors' depends on axioms: [propext, Quot.sound]
+'Exchange.WordCNF.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.WordCNF.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Splice.lean ==
+'Exchange.Splice.host_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.distinct_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.cubic' depends on axioms: [propext, Quot.sound]
+== Projection.lean ==
+'Exchange.Splice.sync' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.contract' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.compulsory_cord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.separate' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.project_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.project_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Padding.lean ==
+'Exchange.Splice.pattern' does not depend on any axioms
+'Exchange.Splice.inserted_two' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.down_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+== OptionCycles.lean ==
+'Exchange.Network.scan_positions' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.boxes_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.option_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.split' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FixedCeiling.lean ==
+'Exchange.Splice.graph_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.connected' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.lift_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.project_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GraphTests.lean ==
+'Exchange.Table.encode' depends on axioms: [propext, Quot.sound]
+'Exchange.Table.degree_iff' depends on axioms: [propext, Quot.sound]
+'Exchange.Table.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.move_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Midpoints.lean ==
+'Exchange.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.midpoint' depends on axioms: [propext, Quot.sound]
+'Exchange.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.halve' depends on axioms: [propext, Quot.sound]
+== Stack.lean ==
+'Exchange.Table.Computes.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.Computes.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Membership.lean ==
+'Exchange.Table.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.polynomial' depends on axioms: [propext, Quot.sound]
+== Addresses.lean ==
+'Exchange.Table.View.simulate' depends on axioms: [propext, Quot.sound]
+'Exchange.Table.indexed_eq' depends on axioms: [propext, Quot.sound]
+'Exchange.Table.bounded_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Work.lean ==
+'Exchange.Work.normalized' depends on axioms: [propext, Quot.sound]
+'Exchange.Work.Bounded.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Work.cached' depends on axioms: [propext, Quot.sound]
+'Exchange.Work.cache_time' depends on axioms: [propext, Quot.sound]
+== ClauseWriter.lean ==
+'Exchange.WordCNF.clauses_out' depends on axioms: [propext, Quot.sound]
+'Exchange.WordCNF.clauses_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Lookup.lean ==
+'Exchange.Work.rank_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Work.var_time' depends on axioms: [propext, Quot.sound]
+'Exchange.Work.pos_time' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.passes_all' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.passes_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Compile.lean ==
+'Exchange.Network.matrix' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EdgeWriter.lean ==
+'Exchange.Network.all_pins' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.host_list' depends on axioms: [propext, Quot.sound]
+'Exchange.Network.chosen_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Network.edge_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.raw_iff' depends on axioms: [propext, Quot.sound]
+'Exchange.Splice.mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.raw_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.mask_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Tables.lean ==
+'Exchange.Splice.graph_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.graph_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.graph_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.graph_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Splice.graph_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Labels.lean ==
+'Exchange.FixedCeiling.label_inj' depends on axioms: [propext]
+'Exchange.FixedCeiling.label_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Rename.lean ==
+'Exchange.Table.image_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.well_rename' depends on axioms: [propext, Quot.sound]
+'Exchange.Table.rename_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.cycles_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Instances.lean ==
+'Exchange.Table.Promises.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Instance.rename_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Instance.rename_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Instance.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Construction.lean ==
+'Exchange.FixedCeiling.print_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.print_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.print_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Growth.lean ==
+'Exchange.FixedCeiling.Source.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Packets.lean ==
+'Exchange.FixedCeiling.Codec.vertex_bits' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Codec.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Binary.lean ==
+'Exchange.FixedCeiling.records_le_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.bits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.binary_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.binary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.binary_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+== TwoStack.lean ==
+'Exchange.FixedCeiling.input_le_clock' depends on axioms: [propext]
+'Exchange.FixedCeiling.Machine.output_bound' depends on axioms: [propext]
+== Transfer.lean ==
+'Exchange.FixedCeiling.Source.check_iff' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Source.parse_length' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Generator.length_bound' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Generator.total_cost' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitMachine.lean ==
+== BitPairs.lean ==
+'Exchange.FixedCeiling.BitMachine.copy_run' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.exchange_run' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.combine_run' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.first_run' depends on axioms: [propext, Quot.sound]
+== BitControl.lean ==
+'Exchange.FixedCeiling.BitMachine.Run.lower' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.compiled' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.exit' depends on axioms: [propext, Quot.sound]
+== BitCost.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.pair' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.machine' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Space.decide' depends on axioms: [propext, Quot.sound]
+== BitLoop.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.loop' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Space.loop' depends on axioms: [propext, Quot.sound]
+== BitScan.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.scan' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.collect' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.mapping' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.gather' depends on axioms: [propext, Quot.sound]
+== BitCases.lean ==
+== BitRead.lean ==
+'Exchange.FixedCeiling.BitMachine.Reader.pair' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.alt' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitPacket.lean ==
+'Exchange.FixedCeiling.BitMachine.Reader.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Reader.unpackMachine' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitArithmetic.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.equal' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.iterations' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.get' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.indices' depends on axioms: [propext, Quot.sound]
+== BitLists.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.filter' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitTests.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitDispatch.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.byTags' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitEvaluate.lean ==
+'Exchange.FixedCeiling.BitMachine.Eval.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Eval.Fits.cost' depends on axioms: [propext, Quot.sound]
+== BitTrace.lean ==
+'Exchange.FixedCeiling.BitMachine.Eval.Fits.trace' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Eval.solve' depends on axioms: [propext, Quot.sound]
+== BitMembership.lean ==
+'Exchange.FixedCeiling.BitMachine.Eval.polynomial' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Eval.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.decideSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.graph_stack_pspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.graph_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitWrite.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.unary' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.readLetter' depends on axioms: [propext, Quot.sound]
+== BitFormula.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.formula' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.repeated' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Time.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitIndex.lean ==
+'Exchange.FixedCeiling.BitMachine.Ready.passes' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.loc' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.sign' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitWires.lean ==
+'Exchange.FixedCeiling.BitMachine.Ready.boxPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.jointPin' depends on axioms: [propext, Quot.sound]
+== BitEdges.lean ==
+'Exchange.FixedCeiling.BitMachine.Live.connector' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Live.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.edgeList' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitGraph.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.splice' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Ready.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.writer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.writerMachine' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Examples.lean ==
+'Exchange.FixedCeiling.Examples.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaRewrite.lean ==
+'Exchange.Rewriting.Split.guarded' does not depend on any axioms
+'Exchange.Rewriting.Split.exact_rewriting' depends on axioms: [propext]
+== WrochnaLists.lean ==
+'Exchange.Rewriting.Book.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaGates.lean ==
+'Exchange.Rewriting.Gates.length' depends on axioms: [propext]
+'Exchange.Rewriting.Gates.valid' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Gates.lift' depends on axioms: [propext, Quot.sound]
+== WrochnaProjection.lean ==
+'Exchange.Rewriting.Gates.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.Gates.guarded_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaWords.lean ==
+'Exchange.Rewriting.encode_length' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.encode_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaStream.lean ==
+'Exchange.Rewriting.Frame.emit' depends on axioms: [propext, Quot.sound]
+== WrochnaTransfer.lean ==
+'Exchange.Rewriting.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.wrochna_of_rewriting' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaMachine.lean ==
+'Exchange.Rewriting.Tape.accepts_iff' depends on axioms: [propext]
+'Exchange.Rewriting.Tape.sound' depends on axioms: [propext]
+== WrochnaRun.lean ==
+'Exchange.Rewriting.Tape.complete' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Tape.run_iff' depends on axioms: [propext, Quot.sound]
+== WrochnaCount.lean ==
+'Exchange.Rewriting.Counter.room' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Counter.budget' depends on axioms: [propext, Quot.sound]
+== WrochnaPadding.lean ==
+'Exchange.Rewriting.Counter.Device.emit' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Counter.generator' depends on axioms: [propext, Quot.sound]
+== WrochnaInterpreter.lean ==
+'Exchange.Rewriting.Tape.paired' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Tape.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.hard_of_interpreter' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.wrochna_of_interpreter' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaVirtual.lean ==
+'Exchange.Rewriting.Virtual.Controller.implement' depends on axioms: [propext, Quot.sound]
+== WrochnaControl.lean ==
+'Exchange.Rewriting.Universal.execute_one' depends on axioms: [propext, Quot.sound]
+== WrochnaLookup.lean ==
+'Exchange.Rewriting.Universal.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaSimulation.lean ==
+'Exchange.Rewriting.Universal.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaLoader.lean ==
+'Exchange.Rewriting.Universal.boot' depends on axioms: [propext, Classical.choice, Quot.sound]
+== WrochnaTable.lean ==
+'Exchange.Rewriting.Deck.graph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Rewriting.Deck.catalog_rules' depends on axioms: [propext, Quot.sound]
+'Exchange.Rewriting.Deck.machineGraph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Wrochna.lean ==
+'Exchange.Rewriting.Universal.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.hard_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.wrochna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.stack_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SiteGroups.lean ==
+'Exchange.WordCNF.bundles' depends on axioms: [propext, Quot.sound]
+'Exchange.WordCNF.near_bundle' depends on axioms: [propext, Quot.sound]
+'Exchange.WordCNF.occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CyclicSites.lean ==
+'Exchange.WordCNF.neighbour_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.WordCNF.wire_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+== TableLayout.lean ==
+'Exchange.Table.banded_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.banded_of_stripes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.short_of_stripes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Table.short_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+== HostLayout.lean ==
+'Exchange.FixedCeiling.Layout.stripe_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Layout.host_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Layout.banded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.banded' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ShortMoves.lean ==
+'Exchange.FixedCeiling.Layout.fixed_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Layout.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.short_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitGenerator.lean ==
+'Exchange.FixedCeiling.BitMachine.Emission.step' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Emission.trace' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.BitMachine.Emission.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.Source.parse_bits' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Generator.sourceTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BitCompleteness.lean ==
+'Exchange.FixedCeiling.BitMachine.Time.stack' depends on axioms: [propext, Quot.sound]
+'Exchange.FixedCeiling.Generator.graphTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.graph_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.promise_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.FixedCeiling.graph_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamMetric.lean ==
+'Exchange.Seam.ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.speed' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.unit' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.span' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.hits' depends on axioms: [propext, Quot.sound]
+== SeamRows.lean ==
+'Exchange.Seam.Shore.close_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Shore.close_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamJoin.lean ==
+'Exchange.Seam.Join.exists_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.cut' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Join.good' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Join.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamCheck.lean ==
+'Exchange.Seam.Check.exhaustive' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Check.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Check.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamDevices.lean ==
+'Exchange.Seam.Driver.census' depends on axioms: [propext]
+'Exchange.Seam.Driver.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Driver.out_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rotor.census' depends on axioms: [propext]
+'Exchange.Seam.Rotor.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rotor.in_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rotor.out_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Cable.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Cable.cap_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamAtlas.lean ==
+'Exchange.Seam.Join.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamFactors.lean ==
+'Exchange.Seam.Graph.circuit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Graph.hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Graph.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Driver.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamLengths.lean ==
+'Exchange.Seam.Join.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Graph.Shortcut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Join.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Driver.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Driver.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rotor.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Cable.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamCable.lean ==
+'Exchange.Seam.Cable.tap_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Cable.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Cable.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamChain.lean ==
+'Exchange.Seam.driver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.doubler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Doubler.no_double' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.next_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.carry_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.carry_tap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.exposed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamDistance.lean ==
+'Exchange.Seam.core_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.signed_step' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamRoutes.lean ==
+'Exchange.Seam.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.focus_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.full_turns' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Rules.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rules.exact_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Rules.single_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.range' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Serial.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamMirror.lean ==
+'Exchange.Seam.Duo.lock' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Duo.bound' depends on axioms: [propext, Quot.sound]
+'Exchange.Seam.Duo.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.mirror_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.exponential_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SeamTap.lean ==
+'Exchange.Seam.Join.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.second_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.Serial.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Seam.balanced_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fixtures.lean (generated from construction.py and chain.py) ==
+'Exchange.Fixtures.wires' does not depend on any axioms
+'Exchange.Fixtures.zero' does not depend on any axioms
+'Exchange.Fixtures.one' does not depend on any axioms
+'Exchange.Fixtures.graph' depends on axioms: [propext]
+'Exchange.Fixtures.start' depends on axioms: [propext]
+'Exchange.Fixtures.mixed' depends on axioms: [propext]
+'Exchange.Fixtures.goal' depends on axioms: [propext]
+'Exchange.Fixtures.seamDriver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Fixtures.seamRotor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.Fixtures.seamCable' depends on axioms: [propext]
+Validated 500 axiom reports.

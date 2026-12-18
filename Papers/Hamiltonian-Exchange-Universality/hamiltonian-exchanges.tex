@@ -1,0 +1,1142 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi % Omit pdfTeX's path-dependent ID.
+\usepackage[letterpaper,hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},
+  pdftitle={Exponential detours in Hamiltonian cycle reconfiguration}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sol}{\mathcal S}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\powbox}[2]{#1^{\square #2}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Exponential detours in Hamiltonian cycle reconfiguration}
+\author{Aliaksei Bondarionok}
+\date{18 December 2026 \quad Unrefereed preprint, version 1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every \(h\ge 1\), we construct a simple bipartite cubic graph of
+bounded bandwidth on \(592h-112\) vertices with two Hamiltonian cycles
+whose unique shortest tour-only exchange sequence has length
+\(8\cdot2^h-6\). The same endpoints are two exchanges apart if
+intermediate spanning 2-factors may have up to three components.
+An exchange flips a single alternating cycle of arbitrary length.
+The construction realizes Boolean solution graphs as entire tour
+exchange graphs in the subcubic case and as Cartesian products with
+copies of \(K_4\) in the cubic case. The exact representation gives
+\(\PSPACE\)-completeness of reachability at every fixed component
+ceiling on simple bipartite cubic graphs of bounded bandwidth, even
+with a supplied tour and unrestricted distance two. We also give
+hardness results for reaching any tour and for minimizing the peak
+component count. Lean verifies the representation, the exponential
+distances and uniqueness, and the specified-target completeness
+theorem in a deterministic two-stack model, including the source
+hardness proof and the machine bounds for construction and search.
+\end{abstract}
+
+\section{The move and the state restriction}
+
+In a finite simple graph \(G\) with all degrees in \(\{2,3\}\), a
+\emph{factor} is a spanning 2-regular subgraph, identified with its edge
+set. Write \(c(F)\) for its number of cycles. A \emph{tour} is a factor
+with \(c(F)=1\). The complement of a factor is a perfect matching on
+the degree-three vertices, since both edges at each degree-two vertex
+are forced. Thus the nonempty components of
+\(F\sd T\), ignoring isolated vertices, are vertex-disjoint even cycles
+alternating between the two edge sets.
+
+Let \(\R_k(G)\) have as vertices the factors with at most \(k\) cycles.
+Two are adjacent if their symmetric difference is \emph{one nonempty
+cycle}. There is no upper bound on its length, no requirement that it be
+induced, and no restriction to edges of the target. Write \(d_k\) for
+distance, with value \(\infty\) between components. In \(\R_\infty(G)\)
+all factors are allowed. Flipping the difference cycles one by one always
+works there. In particular, two difference cycles give distance exactly
+two. What can happen if every intermediate state must be a tour?
+
+\begin{theorem}\label{thm:long}
+For each \(h\ge 1\) there is a simple bipartite cubic graph of bounded
+bandwidth on \(592h-112\) vertices with tours \(F,T\) such that
+\[
+ d_1(F,T)=8\cdot 2^h-6,\qquad d_3(F,T)=d_\infty(F,T)=2.
+\]
+The shortest tour-only route is unique. The endpoint difference is two
+22-cycles, and every tour-to-tour exchange in the graph has length at
+most 46.
+\end{theorem}
+
+\begin{theorem}\label{thm:hard}
+For each fixed \(k\ge 1\), deciding whether \(d_k(F,T)<\infty\) is
+\(\PSPACE\)-complete even on simple bipartite cubic graphs of bounded
+bandwidth with a supplied tour, \(c(F)=c(T)=k\), and \(F\sd T\) consisting
+of two cycles, each of length \(24\lceil k/2\rceil-2\).
+In the hard instances every legal move in \(\R_k\) changes a bounded
+number of edges, although the move rule imposes no such bound.
+\end{theorem}
+
+\paragraph{Comparison.}
+Takaoka \cite{takaoka} proves hardness for reconfiguring Hamiltonian cycles
+by replacing \emph{two edges} at a time. Allowing larger exchanges could
+connect previously separate components. Ito et al.\ \cite{ito} allow
+arbitrary alternating cycles on perfect matchings, but do not require
+that the complements stay connected. The component-ceiling construction
+of \cite{ceilings} gives NP-hardness with a growing ceiling and separate
+linear detours. Here the ceiling can be one and the detours exponential.
+There is no conflict with the easy unrestricted reachability argument:
+the difficulty lies in which factors may occur along the path.
+The exchange graph also differs from the edge graph of the
+traveling salesman polytope: adjacency there is defined by exposed
+faces, not by whether a difference consists of a single cycle.
+
+Boolean solution graphs and exponential diameters already occur in
+\cite{gkmp}. Our task is to realize the graph, accounting for \emph{all}
+possible exchanges, not merely to simulate a proposed walk.
+Theorem~\ref{thm:product} does so with two passes through each clause
+and one option cycle per variable. We use Wrochna's word problem
+\cite{wrochna} to obtain bounded
+bandwidth, including for the unspecified-target problem
+(Corollary~\ref{cor:any}). Section~\ref{sec:peak} treats paths beyond
+the range of the representation. There, some variables may no
+longer have a well-defined value. Controlling the cost of completing
+these partial assignments gives a linear gap for general tour pairs
+and a square-root gap at unrestricted distance two in cubic graphs.
+The long paths are unconditional and given by explicit formulas.
+
+\section{Representing a Boolean solution graph}
+
+Let \(\Phi\) be a nonempty CNF with nonempty clauses, \(p\) occurring
+variables and \(L\) literal occurrences. Repetition and both signs are
+allowed. Write \(b(x)\) for the number of clauses false at \(x\),
+counting copies separately.
+Let \(\Sol_j(\Phi)\) be the subgraph of the Boolean cube induced by
+\(b(x)\le j\), with one-bit changes as edges. Thus \(\Sol_0\) is the
+solution graph. In a Cartesian product of graphs an edge moves along
+one edge in one coordinate and leaves every other coordinate unchanged.
+Write \(\powbox{K_4}{q}\) for the product of \(q\) four-vertex cliques.
+
+\begin{theorem}[Representation]\label{thm:product}
+Put \(W=6L-p\). For each integer \(s\ge 1\) one can construct a connected
+simple bipartite cubic graph \(G_s(\Phi)\) on \((6s+2)W\) vertices, in
+time linear in the output size for consecutively numbered variables,
+such that simultaneously for \(1\le k\le s\),
+\begin{equation}\label{eq:product}
+ \R_k(G_s(\Phi))\ \cong\
+ \Sol_{\lfloor(k-1)/2\rfloor}(\Phi)\ \square\ \powbox{K_4}{sW}.
+\end{equation}
+Changing a variable with \(r\) occurrences, when allowed, exchanges a
+cycle of length \(12r-2\). Each \(K_4\) coordinate exchanges a cycle of
+length four or six.
+If degree-two vertices are permitted, a connected simple bipartite graph
+\(G_0(\Phi)\) on \(4W\) vertices gives
+\(\R_k(G_0(\Phi))\cong\Sol_{\lfloor(k-1)/2\rfloor}(\Phi)\)
+for \emph{every} finite \(k\ge1\), without the clique factors.
+\end{theorem}
+
+Thus every induced subgraph of a positive-dimensional Boolean cube is
+a tour exchange graph in the subcubic case: one may forbid each excluded
+string by a clause and include tautologies for unused variables. The size
+bound is in the given CNF. This exact assertion cannot extend to cubic
+graphs: a one-vertex solution graph would require a unique tour, whereas
+Smith's parity theorem \cite{thomason} gives an even number of tours
+through each edge. In \eqref{eq:product}, fixing all block choices
+still gives an isometric copy: any path projects to a walk after deleting
+stays, and any walk lifts with the choices fixed.
+
+We first specify the circuit traced by an assignment, then force the
+individual occurrences of each variable to act as one exchange, and
+finally implement the fixed connections in a cubic graph.
+
+\subsection{Two passes through a clause}
+
+For now there are two types of edges: \emph{wires}, always selected,
+and \emph{options}. Every vertex has one wire and two options; a state
+selects one option there. Use input vertices on the left and output
+vertices on the right of a bipartition. Direct options from inputs to
+outputs, and wires from outputs to inputs, only to describe the routes.
+Each selected circuit then has a consistent direction. A temporary wire
+and an option may have the same endpoints; the final graph has no such
+parallel edges.
+
+A box has main and side inputs and main and side outputs. Its four options
+form \(K_{2,2}\). The two perfect matchings are straight (main to main,
+side to side) and crossed. For a literal the box is straight if the
+literal is false and crossed if true. For clause
+\((\ell_1\vee\cdots\vee\ell_m)\) make two boxes \(A_i,B_i\) for each
+\(\ell_i\). At first suppose that both read the same variable consistently
+with all its other occurrences. Each wire connects an output to the
+same-named input of the destination box. For an isolated clause use:
+\[
+\begin{array}{c|cc}
+\text{source box} & \text{main destination}
+                  & \text{side destination}\\ \hline
+ A_i & A_{i+1} & B_i\\
+ B_i & B_{i-1} & A_{i+1}
+\end{array}
+\]
+Indices wrap within the clause. Thus the main lines run in opposite
+orders. The side connections, not the main ones, advance the literal
+index on the return from \(B\) to \(A\).
+
+\begin{lemma}\label{lem:clause}
+The isolated clause has one selected circuit if true and three if false.
+\end{lemma}
+\begin{proof}
+First undo the two main wraparounds: instead of \(A_m\to A_1\) and
+\(B_1\to B_m\) use \(A_m\to B_m\) and \(B_1\to A_1\). Think of line
+0 as the main line and line \(i\) as the side line visiting box \(i\)
+in each pass. A forward pass through the \(A\)'s applies, in increasing
+order, the swaps \((0\,i)\) for the true literals. Call its permutation
+\(P\). A side line skips all boxes except its own. The return through
+the \(B\)'s applies \(P^{-1}\). Closing the lines from the end of the
+return to the beginning of the forward pass fixes 0 and cycles
+\(1,\ldots,m\), by the side wiring. Every circuit meets this closing
+section since the two passes before closure are acyclic. There are
+therefore two circuits, also when \(m=1\).
+
+\begin{center}
+\small
+\setlength{\unitlength}{1pt}
+\newcommand{\rail}[3]{%
+  \put(6,#1){\makebox(0,0){#2}}\put(16,#1){\vector(1,0){254}}%
+  \put(281,#1){\makebox(0,0){#3}}}
+\newcommand{\boxpair}[4]{%
+  \put(#1,68){\makebox(0,0){\(#4\)}}\put(#1,54){\circle*{4}}%
+  \put(#1,#2){\line(0,1){#3}}\put(#1,#2){\circle*{4}}}
+\begin{picture}(287,76)
+  \rail{54}{0}{0}\rail{38}{1}{2}\rail{22}{2}{3}\rail{6}{3}{1}
+  \boxpair{38}{38}{16}{A_1}\boxpair{78}{22}{32}{A_2}\boxpair{118}{6}{48}{A_3}
+  \boxpair{168}{6}{48}{B_3}\boxpair{208}{22}{32}{B_2}\boxpair{248}{38}{16}{B_1}
+\end{picture}
+
+Temporary wiring for \(m=3\). Each box fixes or swaps its two marked
+lines.\\ The right labels give the inputs to which the lines return.
+\end{center}
+
+The main wire \(B_1\to A_1\) belongs to the circuit of 0. The middle
+wire \(A_m\to B_m\) is in that same circuit precisely when \(P(0)=0\).
+If any literal is true, the first true index captures line 0 and no
+later swap touches that index. Hence \(P(0)=0\) exactly for a false
+clause. Restoring the two wraparounds swaps the destinations of these
+wires. This splits one directed circuit into two when they are on the
+same circuit, and joins two circuits otherwise.
+\end{proof}
+
+Now cut the main wire \(A_m\to A_1\) of each clause and send its tail
+to the corresponding head of the next clause cyclically. Exactly one
+circuit from each clause is opened into a path. The paths form one
+circuit together, leaving the other circuits untouched. Thus by
+Lemma~\ref{lem:clause} the selected circuit count for a consistent
+assignment is
+\begin{equation}\label{eq:count}
+                         1+2b(x).
+\end{equation}
+
+\subsection{One alternating cycle per variable}
+
+Color an option by the \emph{variable value} 0 or 1 selecting it, so
+negative literals reverse the colors of the two matchings. The colors
+are separate from the bipartition. Initially the option subgraph is a
+collection of alternating four-cycles. Simply making several boxes read
+the same value would not suffice: a bit change would have disconnected
+difference, and a factor could read inconsistent values.
+
+\begin{lemma}[Fusion]\label{lem:fuse}
+Two disjoint alternating option cycles can be replaced by one, using
+two new vertices and one new wire. Its two choices have the same routes,
+up to subdivision, as the two consistent choices of the old cycles.
+\end{lemma}
+\begin{proof}
+Cut a color-0 option \(a\to b\) of the first cycle and a color-1 option
+\(c\to d\) of the second. Add input \(u\), output \(v\), the wire
+\(v\to u\), and the following options:
+\[
+\begin{array}{c|c|c}
+ \text{color}&\text{removed}&\text{added}\\ \hline
+ 0 & a\to b & a\to v,\ u\to b\\
+ 1 & c\to d & c\to v,\ u\to d
+\end{array}
+\]
+Ignoring wires, the two old cycles have become paths from \(a\) to \(b\)
+and from \(c\) to \(d\). The links through \(v\) and through \(u\) join
+their respective ends into a single cycle, with one edge of each color
+at each vertex. Its only perfect matchings are its color classes.
+In choice 0 the new vertices simply subdivide the step \(a\to b\)
+as \(a\to v\to u\to b\); in choice 1 they subdivide \(c\to d\) instead.
+In neither choice is a circuit added or any other connection changed.
+\end{proof}
+
+For each variable order all its boxes, including both passes, and fuse
+successive boxes. At a middle box use an original 1-edge for the preceding
+fusion and an original 0-edge for the following fusion. These edges are
+distinct; the next box is always outside the cycle fused so far. In the
+formal construction both cuts use the option out of the side input of
+the specified color. A variable
+with \(r\) occurrences has \(2r\) boxes and \(2r-1\) fusions. Its option
+cycle has length
+\[
+                    4(2r)+2(2r-1)=12r-2 .
+\]
+We now have \(2W=12L-2p\) vertices, with the wires a perfect matching.
+Whenever all wires are used, the remaining selected edges are precisely
+one color class per variable, and conversely. Undoing the subdivisions
+in reverse order proves \eqref{eq:count} without assuming consistency.
+
+\subsection{Making the wires compulsory}
+
+In both versions the main \(A\)-wiring links the variable cycles of
+all successive occurrences, and every variable occurs there. Thus
+replacing each wire by a connected network preserves connectivity.
+For \(G_0\), replace each wire by a three-edge path with fresh internal
+vertices. This preserves bipartiteness and eliminates all possible
+parallel edges. Degree two forces every path, so \emph{all} factors
+are indexed bijectively by assignments, with cycle count
+\eqref{eq:count}. Two assignments differ on precisely one disjoint
+option cycle per changed bit. This proves the subcubic assertion,
+and in fact \(\R_\infty(G_0)\) is the entire \(p\)-cube.
+
+For \(G_s\) with \(s\ge1\), replace each wire instead by a chain of
+\(s\) disjoint copies of
+\(D=K_{3,3}-e\), with the ends of \(e\) as terminals. Connect the
+original output to the first left terminal, each right terminal to
+the next left terminal, and the last right terminal to the original
+input. Call these edges \emph{connectors}. Every degree is three;
+the bipartition extends, and the graph is simple since all option
+cycles are simple and every wire gets fresh vertices. The blocks add
+\(6sW\) vertices.
+
+\begin{lemma}\label{lem:wire}
+Every factor with \(c(F)\le s\) uses every connector. With both its
+connectors selected a block contributes one of four spanning terminal
+paths. Any two distinct paths have symmetric difference one cycle.
+\end{lemma}
+\begin{proof}
+An even-degree subgraph uses an even number of edges of any cut.
+The two connectors of each block therefore have equal selection bits,
+and this equality propagates along a chain. With bit zero, each of its
+\(s\) blocks contains a separate cycle, and there is at least one cycle
+on the nonempty remaining vertex set. This exceeds the ceiling.
+
+With bit one, restore \(e\) in the block after deleting the connectors.
+The resulting 2-factor of \(K_{3,3}\) must be a six-cycle: two disjoint
+cycles would require at least eight vertices. Its complement is a perfect
+matching avoiding \(e\), giving \(3!-2!=4\) possibilities. Distinct
+matchings on these six vertices differ by exactly one cycle for the
+same size reason. The restored edge is common to the two six-cycles
+and cancels when taking the difference.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Contract the selected terminal paths to their wires. By
+Lemmas~\ref{lem:fuse} and~\ref{lem:wire} the data are exactly an
+assignment \(x\) and one independent path choice per block. Their cycle
+count is \eqref{eq:count}, so the allowed assignments are exactly as
+in \eqref{eq:product}. For two such states all connectors cancel.
+Each changed bit contributes its whole option cycle and each changed
+block contributes one internal cycle. These cycles are vertex-disjoint,
+even for a wire added by fusion. Thus the number of difference cycles is
+exactly the number of changed coordinates. This proves both directions
+of the adjacency assertion and excludes simultaneous shortcuts. The
+construction scans the occurrences, their lists by variable and the
+chains, doing constant work per box, fusion and block.
+\end{proof}
+
+\paragraph{Locality.}
+Bandwidth is the minimum, over linear vertex orders, of the largest
+separation of the ends of an edge.
+Suppose the clauses are in a cyclic list of nonempty groups, each with
+at most \(B\) occurrences, and the occurrences of each variable lie in
+one group or two consecutive groups. For fixed \(B,s\) the graph has
+bounded bandwidth. Indeed, place each box in its group, each fusion in
+the group of one incident box and all vertices replacing a wire in
+its source group.
+There are boundedly many vertices per group since each box participates
+in at most two fusions. Each edge stays within or between neighboring
+groups: the only original interclause wires follow the cyclic list.
+For \(m\) groups use the linear order \(1,m,2,m-1,\ldots\), stopping
+when exhausted. Cyclic neighbors are at most two positions apart, so
+the largest difference of vertex indices on an edge is bounded. This
+argument also permits a fixed number of extra blocks on one wire.
+
+\section{Reachability with two difference cycles}
+
+\subsection{From words to bits with an exact distance}
+
+For a digraph \(H=(\Sigma,E)\), possibly with loops, an \(H\)-word
+is a string over \(\Sigma\) with every consecutive pair in \(E\).
+Write \(D(S,T)\) for the minimum number of single-symbol changes through
+\(H\)-words of the same length, or \(\infty\) if impossible.
+Wrochna's \(H\)-Word Reachability theorem \cite{wrochna} states that
+for some \emph{fixed} digraph \(H\) deciding finiteness is
+\(\PSPACE\)-complete. We use the hardness direction here. The Lean
+companion gives a self-contained proof for its two-stack model.
+
+Given legal words \(S,T\) of length \(n\ge 1\), make one bit \(x_{i,a}\)
+per position \(i\) and symbol \(a\). Require
+\[
+ \bigvee_{a\in\Sigma} x_{i,a}\quad (1\le i\le n),\qquad
+ \neg x_{i,a}\vee\neg x_{i+1,b}\quad (i<n,\ (a,b)\notin E).
+\]
+Thus each site carries a nonempty set and every pair from consecutive
+sets is compatible. Denote the singleton encoding of a word by a hat.
+There is deliberately no at-most-one condition.
+
+\begin{lemma}\label{lem:word}
+The bit distance between \(\widehat S\) and \(\widehat T\) in this
+solution graph is \(2D(S,T)\).
+\end{lemma}
+\begin{proof}
+For a word move, first add the new symbol, then remove the old one.
+Both are compatible with the unchanged neighbors. Conversely, keep a
+chosen representative at each site, changing it only when it is removed.
+Then choose any remaining symbol at that site. This always gives a legal
+word, and the two singleton endpoints force the right endpoints. The
+numbers of additions and removals on the bit path agree, so at most
+half its length is used for changes of representatives.
+\end{proof}
+
+Add flags \(g_1,\ldots,g_n\) with clauses
+\[
+ \neg g_i\vee g_{i-1}\quad(i>1),\qquad
+ \neg g_i\vee\neg x_{i,a}\quad(a\ne T_i).
+\]
+Finally add two selector bits \(u,v\) with clauses
+\begin{equation}\label{eq:selector}
+                  \neg u\vee v,\qquad u\vee\neg v\vee g_n .
+\end{equation}
+Let \(\Psi\) be the resulting formula. Use the same singleton string
+\(\widehat S\) and all flags zero at both endpoints, with selectors
+\(00\) and \(11\), respectively.
+
+\begin{lemma}\label{lem:guard}
+The distance between these solutions of \(\Psi\) is
+\(4D(S,T)+2n+2\), with the usual convention for infinity.
+\end{lemma}
+\begin{proof}
+The selectors must visit \(01\), since \(10\) is forbidden. At such a
+visit \(g_n=1\), so all flags are one and the symbol sets are exactly
+\(\widehat T\). Project the parts before and after this visit onto the
+symbol bits. Each part needs at least \(2D(S,T)\) changes by
+Lemma~\ref{lem:word}; there must also be at least \(2n\) flag changes
+and two selector changes. These are separate moves. Conversely, go to
+\(\widehat T\) with flags zero, set the flags in increasing order, pass
+through \(01\) to \(11\), clear the flags in decreasing order, and reverse
+the symbol path.
+\end{proof}
+
+Order the clauses by site, placing both an adjacent-pair clause and a
+flag implication at the earlier of their two sites. Append the selector
+clauses at site \(n\). Each variable occurs within one site or two
+consecutive sites. Since \(H\) is fixed, the number of occurrences per
+site is bounded. The locality argument therefore applies. Each selector
+occurs exactly twice, giving the two 22-cycles at \(s=k=1\).
+
+\subsection{Protecting a fixed ceiling and attaining it at both ends}
+
+Fix \(k\ge1\) and put \(t=\lceil k/2\rceil\). Replace each clause by
+\(t\) consecutive copies and apply the construction with \(s=k\).
+A false original clause would cost at least \(1+2t>k\) cycles.
+Consequently \emph{every} state at ceiling \(k\) in this construction
+is a tour, and the assignment coordinate is still precisely the original
+solution graph. With identical block choices, distances between lifted
+solutions are unchanged.
+
+To make both endpoints attain \(k\), insert \(k-1\) additional blocks
+in series on one wire, keeping its \(k\) copies of \(D\). Each extra
+block is the binary cube \(Q_3\) minus edge \(01\), labeled by integers
+from 0 to 7 with adjacency at one differing bit. Its terminals are 0
+and 1, of opposite colors. We use two choices from \cite{ceilings}:
+\[
+\begin{array}{c|l|l}
+ &\text{terminal path}&\text{detached cycle}\\ \hline
+ \text{clean}&0,2,6,4,5,7,3,1 &\text{none}\\
+ \text{dirty}&0,2,3,1 &4,5,7,6,4
+\end{array}
+\]
+All connectors remain compulsory: parity propagates their common
+selection bit through the entire enlarged wire, and an inactive wire
+would still force at least \(k\) separate cycles in its original blocks
+and one cycle outside them. In any allowed state the edges inside a cube form a terminal
+path and possibly detached cycles, by the degrees. Contracting that
+path and removing any detached cycles cannot increase the count. Hence
+the projection still satisfies the original formula. No move can change
+a cube and an option cycle together, since no connector changes.
+This argument does not assume that intermediate cubes are canonical.
+
+Use the dirty choice in all extra blocks at both endpoints, and the same
+choice of \(D\)-paths throughout. The lifted endpoints have exactly
+\(k\) cycles. Keeping these choices realizes every solution path at
+ceiling \(k\), and projection gives the reverse distance inequality.
+Cleaning all cubes in the starting state supplies a tour.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hard}]
+Apply the preceding construction to \(\Psi\). The lifted distance is
+\(4D(S,T)+2n+2\) by Lemma~\ref{lem:guard}. The selectors now occur
+\(2t\) times each, giving exactly the claimed two difference cycles.
+For fixed \(k,H\) the graph has linearly many vertices and edges
+in \(n\), and bounded bandwidth. The occurrence counts are bounded, so any legal move is
+on one bounded-length option cycle or inside one block of order at
+most eight. This proves hardness. For membership, at most \(2^{|E(G)|}\)
+states exist. Reachability within this many steps can be decided by
+recursively halving the length bound and enumerating possible midpoint
+edge sets. There are at most \(|E(G)|\) halvings. Each level needs
+space for only one candidate at a time, with polynomial space for
+the states, counters, degree, cycle and adjacency tests.
+\end{proof}
+
+\subsection{Reaching any tour}
+
+The prescribed destination matters in the preceding reduction: at
+ceiling one, asking only to reach some tour is trivial. At ceiling
+two the situation changes.
+
+\begin{corollary}\label{cor:any}
+For each fixed \(k\ge2\), it is \(\PSPACE\)-complete to decide whether
+a factor with exactly two components can reach \emph{any} tour in
+\(\R_k\), even in simple bipartite cubic graphs of bounded bandwidth.
+One may supply a tour as a witness of Hamiltonicity. The unrestricted
+distance to the set of tours is exactly two in the hard instances.
+\end{corollary}
+\begin{proof}
+Use the \(t=\lceil k/2\rceil\) copies of each clause of \(\Psi\) and
+depth \(s=k\), but no padding. Before fusion insert one extra box on
+the main wire from the last \(A\) to the first \(A\). Connect its
+side output to its own side input. Read the positive literal \(v\)
+and fuse this box with the others of \(v\). When straight it adds a
+separate side circuit; when crossed both options occur on the main
+route. Thus, with all wires active, the count is
+\[
+                    1+2t\,b_\Psi(x)+(1-v).
+\]
+The box and its fusion add six option vertices and three wires, all
+local to the last group. Lemma~\ref{lem:wire} still applies. Hence
+at ceiling \(k\) the assignments are exactly the solutions of \(\Psi\),
+and the tours are precisely those with \(v=1\).
+
+Start as before at \(00\), and supply the tour at \(11\) with the
+other bits and block paths unchanged. The first visit to a tour must
+take the selectors to \(01\), since \(10\) is forbidden. As in
+Lemma~\ref{lem:guard}, the distance to the nearest tour is therefore
+\(2D(S,T)+n+1\): reach \(\widehat T\), set the flags and flip \(v\).
+This includes nonreachability. Even without a ceiling there is no
+adjacent tour, since every tour has either both selectors changed or
+\(v\) and at least one flag changed. The supplied tour gives the
+two-exchange upper bound. For membership one may enumerate candidate
+tours in polynomial space and use the search of Theorem~\ref{thm:hard}.
+\end{proof}
+
+\section{Minimizing the peak component count}\label{sec:peak}
+
+For tour endpoints let \(\pi(F,T)\) be the minimum, over paths in
+\(\R_\infty\), of the maximum component count along the path. We
+first get an exact gap with a constant bandwidth bound, then ask how
+large a gap can be obtained as a function of \(N=|V(G)|\).
+
+\begin{corollary}\label{cor:gap}
+For each fixed integer \(t\ge1\) it is \(\PSPACE\)-hard to distinguish
+\(\pi=1\) from \(\pi=2t+1\) on simple bipartite cubic graphs of bounded
+bandwidth with \(d_\infty=2\).
+\end{corollary}
+\begin{proof}
+Repeat each clause of \(\Psi\) exactly \(t\) times. Use depth \(s=2t\)
+and \emph{no} padding cubes. With the same block paths at both ends,
+the endpoints are tours and differ on just the two selector cycles.
+If the words are connected, a route of tours exists. Otherwise no
+route at ceiling \(2t\) exists by Theorem~\ref{thm:product} and
+Lemma~\ref{lem:guard}: one false original clause would give at least
+\(2t+1\) cycles. For the matching upper bound, change \(u\) first
+and then \(v\), leaving every other coordinate fixed. At \(10\)
+only the \(t\) copies of \(\neg u\vee v\) fail. By \eqref{eq:count}
+the intermediate factor has \(2t+1\) cycles, and each step changes
+one option cycle. For fixed \(t\) the same locality argument applies.
+\end{proof}
+
+Even without a gap theorem for Boolean reconfiguration, this gives
+hardness of an \(N^{1/2-\varepsilon}\)-factor upper estimate for each
+fixed \(0<\varepsilon<1/2\) if we drop bounded bandwidth. Indeed,
+\(N=O(nt^2)\) for words of length \(n\). Take \(t=n^a\) with a fixed
+integer \(a\) large enough that \((1+2a)(1/2-\varepsilon)<a\).
+The factor is then \(o(t)\), separating the two cases for all
+sufficiently large \(n\).
+
+\subsection{Recovering assignments when wires can be inactive}
+
+For solutions \(X,Y\) of \(\Phi\), put
+\[
+ \rho_\Phi(X,Y)=\min_{X=x_0,\ldots,x_\ell=Y}\ \max_i b(x_i),
+\]
+where the minimum is over walks in the full Boolean cube. This is the
+minimum peak number of violated clauses, not a fraction. Use the same
+block paths in the lifts \(F_X,F_Y\). If all wires stay active the
+optimal peak is exactly \(1+2\rho_\Phi(X,Y)\). This is automatic for
+\(G_0\). In a cubic graph we need a bound on \emph{arbitrary} walks.
+
+\begin{lemma}[Completion bound]\label{lem:complete}
+Suppose each variable has at most \(B\) occurrences. For \(G_s(\Phi)\)
+with \(s\ge1\), writing \(\rho=\rho_\Phi(X,Y)\), we have
+\[
+  1+\min\{2,s/B\}\rho\ \le\ \pi(F_X,F_Y)\ \le\ 1+2\rho .
+\]
+In particular, depth \(2B\) preserves the optimum exactly, even when
+that optimum exceeds the range of ceilings in \eqref{eq:product}.
+\end{lemma}
+\begin{proof}
+The upper bound lifts a Boolean walk. For the lower bound, at any
+factor \(F\) call a wire \emph{inactive} if its connectors are absent.
+Let \(q\) count inactive wires. Read a bit on every variable cycle
+untouched by inactive wires, and leave the other variables blank.
+There are at most \(q\) blanks, not just \(2q\): on an option cycle
+the selected option degree is one at each vertex except that it is two
+at the ends of inactive wires. The two sides of this cycle have equal
+size and equal sums of selected option degrees. Thus a blank variable
+must contain at least one \emph{output} of an inactive wire.
+
+Let \(a\) count false clauses involving only read bits. Each has its
+own closed main \(B\)-pass and closed side circuit, since its boxes are
+straight and all their wires are active. Fusion merely subdivides these
+circuits. They are disjoint from the \(sq\) or more cycles in inactive
+blocks, and none contains an original main input of an \(A\)-box.
+At least one more cycle is therefore present. Every completion \(x\)
+of the partial string satisfies
+\[
+ c(F)\ge 1+sq+2a,\qquad
+ b(x)\le a+Bq\le \max\{1/2,B/s\}\,(c(F)-1).
+\]
+
+The completions form a connected subcube. For adjacent factors, at
+most one bit read at both can disagree: each such disagreement puts
+its entire option cycle in the difference. Hence consecutive subcubes
+intersect or have an edge between them, by agreeing on all free
+coordinates wherever possible. Along any factor path their union thus
+contains a bit path from \(X\) to \(Y\). Applying the displayed bound
+to its vertices and minimizing proves the lemma.
+\end{proof}
+
+\subsection{Why one cannot simply ignore inactive wires}
+
+For a guarantee uniform over the choices of fusions, the sufficient
+depth \(2B\) is within a factor of two of necessary. In the next
+example \(B=2t\), and even a single inactive wire can eliminate an
+arbitrarily large Boolean penalty.
+
+\begin{proposition}\label{prop:bypass}
+Take \(t\ge1\) copies of \(x\vee\neg y\) followed by \(t\) copies of
+\(\neg x\vee y\). There is a choice of fusions for which the lifts of
+\(00,11\) in \(G_s\), \(s\ge1\), have
+\[
+             \rho=t,\qquad \pi=1+\min\{s,2t\}.
+\]
+For \(s<2t\) their distance at the optimal peak is three.
+\end{proposition}
+\begin{proof}
+The two mixed strings each violate \(t\) clauses. A route keeping
+the wires active thus needs and attains peak \(1+2t\), whereas using
+an inactive wire costs at least \(1+s\).
+
+Order the boxes of \(x\) by clause, \(A_1\) before \(B_1\) in each.
+In every fusion cut the option out of the side input for each
+specified color. Temporarily omit just the fusion between the positive
+and negative groups. Read \(x=1\) in the former and \(x=0\) in the
+latter. For either value of \(y\) every clause is true, so we have
+one directed circuit. Both options cut by the omitted fusion are
+unused: color 0 on the positive side and color 1 on the negative side.
+
+In the first negative clause let \(c,d\) be the side input and side
+output of \(A_1\), and \(e\) the side input of \(B_1\). The omitted
+fusion cuts the straight option \(c\to d\) on this side. The next
+fusion, between these two boxes, has a new output \(w\) with options
+\(c\to w\) (selected) and \(e\to w\) (unselected). Insert the omitted
+fusion using its subdivision of \(c\to d\), and make the following
+change to the circuit:
+\[
+ \begin{array}{c|c}
+ \text{remove} & \text{join, now ignoring directions}\\ \hline
+ \text{wire }d\to e,\ \text{option }c\to w
+ & d\text{ to }c\text{ through the new fusion},\quad e\text{ to }w
+ \end{array}
+\]
+Joining the two tails and the two heads reconnects the two remaining
+paths into one undirected circuit. Thus only the wire \(d\to e\) is
+inactive. Put a six-cycle in each of its \(s\) blocks. Call the two
+resulting factors \(J_0,J_1\) according to \(y\). Both have \(s+1\)
+cycles and they differ by the option cycle of \(y\).
+
+To see that \(F_{00},J_0,J_1,F_{11}\) is a legal walk, label the
+parts of each block by even and odd integers from 0 to 5, with missing
+edge \(01\). Use active path \(0,3,2,5,4,1\) and inactive cycle
+\(0,3,2,1,4,5,0\). Their difference is the path \(0,5,2,1\), so over
+the whole chain the difference, including connectors, is a \(d,e\)-path.
+On the option cycle of \(x\) the difference from either ordinary choice
+is also a \(d,e\)-path: only these vertices have odd difference degree,
+and a proper subset of a cycle contains no cycle. This proves both
+outer adjacencies.
+
+If \(s<2t\), a two-step route at peak \(1+s\) would have to use an
+inactive wire in the middle. There can be only one, hence at most one
+blank variable. The other variable would have to change on a step
+also changing connectors, impossible since its entire option cycle
+would be a separate difference component.
+\end{proof}
+
+\subsection{Large gaps}
+
+\begin{theorem}\label{thm:gap}
+There is an absolute \(\delta>0\) such that it is \(\PSPACE\)-hard
+to distinguish \(\pi=1\) from \(\pi\ge 1+\delta f(N)\) for tour pairs
+in each of these classes of simple bipartite graphs:
+\[
+\begin{array}{l|c}
+\text{restriction}& f(N)\\ \hline
+\text{cubic}&N\\
+\text{cubic, }d_\infty=2&\sqrt{N}\\
+\text{degrees two and three, }d_\infty=2&N .
+\end{array}
+\]
+No bandwidth bound is claimed here. In particular the hardness applies
+to computing an upper estimate \(\pi\le U\le (1+\delta f(N)/2)\pi\);
+no explicit output path is required.
+\end{theorem}
+\begin{proof}
+We use one further external input. For constants \(B\) and \(\eta>0\)
+it is \(\PSPACE\)-hard, given an \(m\)-clause E3-CNF \(\Phi\) of
+occurrence bound \(B\) and two satisfying assignments \(X,Y\), to
+distinguish \(\rho_\Phi(X,Y)=0\) from \(\rho_\Phi(X,Y)\ge\eta m\).
+This is the bounded-occurrence reduction of Ohsaka
+\cite[Theorem~3.1]{ohsaka} together with the proofs of the
+Reconfiguration Inapproximability Hypothesis \cite{gkmrw,ho}:
+the minimum satisfied fraction along a walk is one minus the peak
+number of violations divided by \(m\). Unused variables can be dropped,
+as their flips affect no clause.
+
+For the first row use \(G_{2B}(\Phi)\). Lemma~\ref{lem:complete}
+gives \(\pi=1+2\rho_\Phi(X,Y)\), and \(N=O(m)\). There can be many
+difference cycles here, but each has length at most \(12B-2\).
+
+For the other rows we first reduce the endpoint difference to two
+bits \emph{without changing the Boolean optimum}. Let \(r_i\) count
+occurrences of variable \(i\), and let \(\ell_i\) be its literal true
+at \(Y\). Form \(\Theta\) by keeping \(\Phi\) and adding
+\[
+ m\text{ copies of }\neg u\vee v,\qquad
+ r_i\text{ copies of }u\vee\neg v\vee\ell_i\quad\text{for each }i .
+\]
+Use \(X00,X11\) as endpoints. Following an optimal walk to \(Y\),
+changing the selectors through \(01\), and returning shows that
+\(\rho_\Theta\le\rho_\Phi\). Conversely a walk visiting \(10\)
+already pays \(m\ge\rho_\Phi\). Otherwise it visits \(z01\) for some
+string \(z\). Project the prefix onto the original bits and correct
+all disagreements of \(z\) with \(Y\) one at a time. Throughout the
+correction the number of false original clauses is at most
+\[
+ b_\Phi(z)+\sum_{i:z_i\ne Y_i} r_i = b_\Theta(z01),
+\]
+since only clauses touching a corrected variable can become newly
+false. This proves the reverse inequality.
+
+There are \(14m\) occurrences in \(\Theta\). With \(B'\) its maximum
+variable occurrence count, \(G_{2B'}(\Theta)\) preserves the peak
+\(1+2\rho_\Phi\) by Lemma~\ref{lem:complete} and has \(N=O(m^2)\).
+The subcubic \(G_0(\Theta)\) preserves it with \(N=O(m)\). In both,
+only the two selector cycles differ. Taking a sufficiently small
+common \(\delta>0\) proves the remaining rows.
+\end{proof}
+
+\section{An explicit exponential detour}
+
+We give a linear-size family for which the entire Boolean solution graph
+is a path. Its recursive structure requires a return journey at each
+level, while its endpoints differ on only two bits.
+
+Use levels \(i=1,\ldots,h\). Each has bits \(a_i,b_i,c_i,d_i\) in
+nonincreasing order, enforced by three binary clauses. The phase
+\(z_i\) is their sum, in \(\{0,1,2,3,4\}\). A one-bit change at a level
+moves to a neighboring phase. For \(i>1\) impose the following three
+clauses:
+\[
+\begin{array}{ll}
+ \text{clause} & \text{equivalent phase condition}\\ \hline
+ a_i\vee\neg a_{i-1} & z_i=0\ \Longrightarrow\ z_{i-1}=0,\\
+ \neg d_i\vee\neg a_{i-1} & z_i=4\ \Longrightarrow\ z_{i-1}=0,\\
+ \neg b_i\vee c_i\vee d_{i-1} & z_i=2\ \Longrightarrow\ z_{i-1}=4 .
+\end{array}
+\]
+At phases 1 and 3 there is no restriction on the preceding level.
+Finally add the two clauses \eqref{eq:selector} with \(d_h\) in place
+of \(g_n\). Use all levels zero at both endpoints and selectors \(00\)
+and \(11\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}]
+Before adding the selectors, the graph on the first \(i\) levels is
+a path whose endpoints have all levels zero, or just the highest phase
+equal to 4 with all lower levels zero. For one level it has length four.
+For the induction step, the successive slices by highest phase are
+\[
+\begin{array}{c|ccccc}
+ \text{phase} &0&1&2&3&4\\ \hline
+ \text{lower levels} &\text{first endpoint}&\text{full path}&
+ \text{last endpoint}&\text{full path}&\text{first endpoint}.
+\end{array}
+\]
+Indeed, phase 0 below forces zeros all the way down, and phase 4 below
+forces all levels beneath it to zero. Between consecutive slices the
+lower state must be identical, so each interface gives exactly one edge.
+There are no other edges between slices. The length satisfies
+\(D_1=4,\ D_i=2D_{i-1}+4\), hence \(D_h=4(2^h-1)\).
+
+The selector slices \(00,01,11\) are two full copies with a singleton
+between them, attached to the last endpoint of each since \(d_h=1\)
+forces \(z_h=4\). Thus the full solution graph is a path of length
+\(2D_h+2=8\cdot2^h-6\) between the stated assignments.
+The formula has \(p=4h+2\) variables and \(L=6h+7(h-1)+5=13h-2\)
+occurrences. At \(s=1\), Theorem~\ref{thm:product} gives
+\[
+ |V(G)|=8(74h-14)=592h-112,\qquad
+ \R_1(G)\cong P_{8\cdot2^h-5}\ \square\ \powbox{K_4}{74h-14},
+\]
+where \(P_j\) has \(j\) vertices. Keep the same block paths at both
+ends. A shortest path cannot spend a step changing a block, so it is
+unique. The selectors have two occurrences each; no variable has more
+than four. This gives the cycle lengths, and locality follows by
+grouping clauses by level, putting the selectors last at level \(h\).
+
+Finally, flipping \(u\) and then \(v\) without changing any level
+violates just the first selector clause in the intermediate assignment.
+With all wires active this gives exactly three cycles by
+\eqref{eq:count}. Each flip is one exchange and the endpoints are not
+adjacent, proving the two remaining distances.
+\end{proof}
+
+\paragraph{Why the two direct routes leave the tour graph.}
+Consider the two direct sequences obtained by flipping the endpoint
+difference cycles in either order. With the ladder phases held
+at zero, selector \(10\) violates the first selector clause and \(01\)
+violates the second; either first flip therefore gives three components.
+This also separates the exchange graph from the polytope graph.
+In the convex hull of the Hamiltonian-cycle incidence vectors, fix each
+common endpoint edge to one and each edge outside their union to zero.
+The remaining degree-two choices select one alternating matching on
+each of the two difference cycles. The two mixed choices just ruled
+out are not tours, so this face is the line segment between the
+endpoints. They are adjacent in the polytope despite the exponential
+distance proved here for the exchange graph.
+
+On \(296h-56\) vertices the subcubic variant gives the path itself as
+the entire tour exchange graph. The repetition and padding argument
+for the cubic case also gives exponential detours
+at every fixed \(k\), with both endpoints having \(k\) components:
+it preserves the solution distance and increases the order by only a
+constant factor for fixed \(k\).
+
+\section{Verification and scope}
+
+\paragraph{Formal graph model.}
+The supplement includes Lean 4.19.0 proofs, a proof map and a clean
+build script (\texttt{lean/verify.sh}). For every nonempty signed CNF
+with nonempty clauses on its occurring variables, the formalization
+indexes the two boxes of each occurrence and constructs the wire
+permutation, including all wraps and fusion joints. For the unpadded
+graphs it proves simplicity, bipartiteness, connectivity, the degrees
+and the vertex counts in Theorem~\ref{thm:product}.
+
+An undirected edge is stored in one orientation and listed once at
+each end. The proof identifies \emph{all} edge subsets of degree two
+at every vertex with the local data of option bits, connector bits
+and internal block selections. It does not assume an assignment or
+active wires. In the symmetric difference, every affected vertex
+loses one edge and gains one. The test that no cut separates two
+difference edges is proved equivalent, for nonempty support, to
+connectivity by undirected walks. This gives the stated exchange rule.
+
+\paragraph{Counting components.}
+The component count is the least number of roots from which walks
+reach every vertex, including the interiors of the cables. On an
+active factor, labels constant across selected edges propagate along
+the block paths and through the fused boxes. The proof classifies
+these labels by one common main circuit and two further circuits per
+false clause. Taking the reachable set of each vertex as its label
+gives the upper bound; distinct labels on the indicated circuits
+give the lower bound. This proves \eqref{eq:count} directly.
+
+There is also an independent check of the clause gadget using binary
+labels. A factor with \(c\) components has exactly \(2^c\) labellings
+constant across selected edges.
+
+Read the main lines of \(A\) forwards and \(B\) backwards. At index
+\(i\), let \(a,b\) be the labels at the main input of \(A_i\) and main
+output of \(B_i\), and \(s,t\) those at the side input of \(A_i\) and
+side output of \(B_i\). Equating labels across the two boxes and their
+shared side wire gives the complete transition table:
+\[
+\begin{array}{c|c|c}
+  \ell_i & \text{constraint} & \text{next triple from }(a,b,s) \\ \hline
+  \text{false} & s=t & (a,b,t)\\
+  \text{true} & a=b & (s,t,t)
+\end{array}
+\]
+Closing the side and \(B\) wraps leaves the final \(A\) label equal
+to its initial one. All side returns have the same label \(s\);
+the initial \(a,b,s\) are free for a false clause and must agree for
+a true one. The Lean proof characterizes the complete traces for
+arbitrary clause lengths, then enumerates their splicings without
+duplication. There are two choices for the common main label and
+four further choices per false clause, recovering \eqref{eq:count}.
+
+\paragraph{Uniform results.}
+For arbitrary factors, the degree balance, partial assignment and
+the bound \(c(F)\ge 1+sq+2a\) of Lemma~\ref{lem:complete} are proved
+from the selected edges. In the protected range this forces every
+wire active; at depth zero the degree-two vertices do so without a
+ceiling. Decoding all such factors and checking both directions of
+adjacency proves the two graph isomorphisms in
+Theorem~\ref{thm:product}. Above the protected range the proof uses
+compatibility of consecutive partial assignments instead, yielding
+both completion inequalities without an active-wire assumption.
+The weighted selector transformation is verified at every violation
+budget.
+
+For every positive height the formalization constructs the ladder
+CNF and identifies its entire solution graph with an integer interval
+under unit steps. It proves the graph orders, all three distances of
+Theorem~\ref{thm:long} and uniqueness of the shortest tour route on
+the actual edge subsets. No enumeration at bounded height is used
+for this result.
+
+\paragraph{Specified targets.}
+For every positive ceiling the formalization verifies the signed
+word clauses, consecutive copies and serial insertion of \(k-1\)
+cubes. The projection sends all inserted vertices to the left end
+of the replaced connector. Link equality makes every selected edge
+project to an edge or a stay, so a root cover projects even before
+activity is known. Depth protection then fixes the links, separating
+old and new difference supports. Thus the bound \(4D(S,T)+2n+2\)
+holds in both directions for arbitrary legal graph walks, including
+nonreachability. Lean checks the clean tour, the two exact endpoint
+counts, both disjoint alternating cycles and their lengths, and
+unrestricted distance two.
+
+\paragraph{Locality of the printed graphs.}
+For the formal bounds, split off the two selector clauses as one
+extra group at the end of the list. A variable's home is its site,
+or the extra group for a selector. With \(q=|\Sigma|\), each group
+after repetition has at most
+\(B=(q^2+q+2)\lceil k/2\rceil(q+3)\) occurrences.
+Each occurrence is at most one group from its home, so a variable
+has at most \(3B\) occurrences. Assign its ports, fusion joints and
+outgoing cables to its home, including the added cubes on one cable.
+Deleting the site coordinate leaves a fixed finite list of possible
+vertex names: there are at most \(6B\) box ranks per variable, and
+the stage and block coordinates are bounded in terms of \(k\).
+Let \(C=C(q,k)\) be the length of this list.
+
+The only wires that change clause go to the cyclic successor.
+Lean checks this using row positions, since repeated clauses need
+not be distinct. In the folded order of groups, the two homes of a
+wire are at most six positions apart: at most two from the first
+home to its clause group, two to the next group and two to the other
+home. Numbering the actual vertices consecutively gives bandwidth at
+most \(7C\). Every edge between homes is compulsory. Thus a connected
+difference of allowed factors stays in one home and has at most
+\(3C\) edges by cubicity. These bounds apply to the relabelled graph
+and to arbitrary legal moves, not just lifted ones.
+
+\paragraph{Executable construction.}
+A separate Lean implementation tabulates the repeated clauses, groups
+both passes by variable and finds inverse indices by finite searches.
+It writes five lists: vertices, edges, the two factors and the supplied
+tour. Relabelling preserves all legal states and moves, not just the
+printed factors. For fixed \(H,k\), Lean bounds the number of records
+and each numeric field by \(O(n)\). It checks a self-delimiting binary
+encoding with unary numeric fields, its exact decoding, and
+\(O(n^2)\) output bits and charged work. This implementation charges
+record operations, array accesses and scan steps, including the searches
+and quadratic duplicate removal.
+
+\paragraph{Decision procedure.}
+On any well-formed graph table the deterministic search enumerates
+midpoints, roots and cuts by successive inclusion or exclusion.
+Roots cover the graph precisely when every set containing them and
+closed under selected edges contains all vertices. A second cut test
+checks connectivity of the difference. For \(R\) records in the vertex,
+edge and two endpoint lists, Lean proves that the interpreter returns
+the correct answer with at most \(96(R+1)^3\) charged cells, including
+address lists and pending calls. In particular, running the solver on
+the encoded output answers the original word question.
+
+\paragraph{Fixed word graph.}
+Lean proves the source hardness statement in the following form.
+One finite digraph works for every binary language decided by a
+polynomial-space deterministic two-stack machine. A polynomially
+clocked transducer emits paired letters of two legal words whose
+reachability is equivalent to acceptance. The digraph encodes a
+fixed interpreter; the simulated program is part of the word.
+Symmetric two-letter rewrites preserve eventual acceptance even
+when followed backwards. Alternating data and gate sites then
+encode the rewrites by single-letter changes. Every legal walk
+between encodings projects to a derivation, without assuming that
+intermediate gates are in their initial settings.
+
+\paragraph{Machine bounds.}
+The final theorems use the same deterministic two-stack model for
+the source languages, reductions and decision procedure. Each step
+consults a finite state and the two top symbols or empty-stack marks.
+It can push one symbol, pop or stay on each stack. Input bits start
+on the right. The compiled graph programs use just the two bits and
+a separator. Lean translates branches and loops to finite control,
+counting the tests and bounding the sum of the stack lengths at every
+step, including saved data and scratch space.
+
+The reduction simulates the paired-letter transducer on the raw
+input, then computes the five lists and their encoding. Scans recover
+the exact order of occurrences and their inverse indices. Each scan
+body has its own program and bound; the size of the accumulator is
+bounded on every prefix. The reduction halts in polynomially many
+transitions with the left stack empty and precisely the encoded
+graph instance on the right.
+
+The decider rejects malformed packets, trailing bits and invalid
+graph tables. On a well-formed table it answers reachability without
+testing the extra promises. It represents recursive calls by a list
+of pending tasks and a stack of answer bits, replacing each input
+address by its actual record. One program handles a task at any
+depth. The bound on live tasks, together with the polynomial space
+for a single pass, bounds the whole computation, not its duration.
+Parsing and validation are included. The quadratic work and cubic
+storage estimates above are \emph{not} asserted as machine exponents.
+
+Thus \texttt{graph\_complete} proves completeness under polynomial-time
+binary many-one reductions in this model. Both yes and no outputs
+satisfy all promises of Theorem~\ref{thm:hard}. In fact,
+\texttt{promise\_complete} proves completeness for every polynomial-space
+language agreeing on the promised inputs, whatever its other answers.
+
+\paragraph{Machine-model boundary.}
+The formal \(\PSPACE\) theorem is for binary languages decided
+by deterministic two-stack machines and polynomial-time many-one
+reductions in the same model. The equivalence with the usual
+Turing-machine formulation is a paper argument, not a Lean theorem.
+Two work tapes with heads at the stack tops implement the stacks.
+Conversely, store a tape to the left of its head on one stack,
+nearest cell first, and the scanned cell and remaining right part
+on the other. Empty ends supply blanks. A head move transfers a
+cell using boundedly many stack operations, and only the input and
+visited interval need storage. These simulations preserve polynomial
+space and polynomial time. The marker reduction, general bypass
+family, sharp move bound and bandwidth for the exponential ladder,
+and approximation hardness remain paper arguments. The labelled
+comparisons below do not prove general equivalence of the Python
+and Lean constructions.
+
+\paragraph{Finite checks.}
+Lean checks the cable and padding blocks, the 20-vertex subcubic
+unit-clause graph and a 176-vertex witness for
+Proposition~\ref{prop:bypass} with \(t=s=1\). The build compares
+the two labelled examples with the Python constructor. The separate
+Python audit below is not a premise of the proofs.
+
+\begin{itemize}
+\item For the unit clause \((x)\), recursion over perfect matchings
+of the actual 40-vertex graph gives 6,304 factors and 1,024 tours.
+All 523,776 unordered tour pairs were checked by symmetric difference;
+the 7,680 adjacencies agree with \(\powbox{K_4}{5}\).
+\item Enumerating all factors on the unmodified subcubic graphs at
+\(h=1,2\) gives 64 and 1,024 factors, respectively. The tour graphs
+are paths on 11 and 27 vertices.
+\item Direct cycle counts for 1,174 assignments check
+\eqref{eq:count}. For all binary relations on two symbols and all
+legal ordered word pairs of lengths 1 through 3, 316 queries compare
+word and guarded Boolean distances.
+\item Eleven edge-based searches keep one terminal path per
+\(D\)-block, leaving the options and any cubes free. This normalization
+uses Lemma~\ref{lem:wire}; these are not exhaustive searches of the
+unmodified graphs. They include two nearest-tour searches for
+Corollary~\ref{cor:any} and two checks at \(t=2\) in
+Corollary~\ref{cor:gap}.
+\item Retaining also one inactive six-cycle per block in a 120-vertex
+example gives 601 factors and 19,364 exchanges. We check the completion
+bound and the subcube adjacency condition on this restricted set.
+For Proposition~\ref{prop:bypass} we check the three physical exchanges
+for \(1\le t\le4\), \(1\le s\le 2t\).
+\item The weighted selector identity in Theorem~\ref{thm:gap} was
+checked on 8,736 ordered pairs of solutions over all four-clause
+multisets of signed clauses using each of three variables once per
+clause. Raw searches on three subcubic guarded equalities give peaks
+3, 5 and 7.
+\item For \(1\le h\le6\) Boolean breadth-first search and edge-by-edge
+checks of the lifted tours give lengths \(10,26,58,122,250,506\).
+For the largest example the graph has 3,440 vertices. Optimality in
+the full exchange graph follows from the representation theorem, not
+from checking a witness path.
+\end{itemize}
+
+The construction makes essential use of two-edge cuts. It gives no
+hardness assertion for planar or 3-connected graphs, and no separation
+of complexity classes. A targeted comparison of move models is not a
+literature-priority determination.
+
+\paragraph{AI disclosure.}
+GitHub Copilot assisted materially in developing the construction and
+proofs, writing the Lean and Python checks, searching the literature
+and drafting this manuscript. ChatGPT assisted in reviewing the
+proofs and literature, independently rebuilding the Lean supplement,
+and revising the presentation. This is an unrefereed preprint for
+independent human review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ceilings}
+A. Bondarionok. Component ceilings in alternating-cycle reconfiguration:
+hardness at distance two and exact linear detours.
+\href{https://github.com/alluckyone/Results/tree/96149761d46cc45768e693a83fe19d24df11d86b/Papers/Component-Ceilings}{Preprint, version 1}, 2026.
+
+\bibitem{gkmp}
+P. Gopalan, P. G. Kolaitis, E. N. Maneva and C. H. Papadimitriou.
+The connectivity of Boolean satisfiability: computational and structural
+dichotomies. \emph{SIAM J. Comput.} 38 (2009), 2330--2355.
+\href{https://doi.org/10.1137/07070440X}{doi:10.1137/07070440X}.
+
+\bibitem{gkmrw}
+V. Guruswami, Karthik C. S., P. Manurangsi, X. Ren and K. Wu.
+On inapproximability of reconfiguration problems: PSPACE-hardness
+and some tight NP-hardness results.
+\href{https://arxiv.org/abs/2312.17140}{arXiv:2312.17140}, 2023.
+
+\bibitem{ho}
+S. Hirahara and N. Ohsaka. Probabilistically checkable reconfiguration
+proofs and inapproximability of reconfiguration problems.
+\href{https://arxiv.org/abs/2401.00474}{arXiv:2401.00474}, 2024.
+
+\bibitem{ito}
+T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto.
+Shortest reconfiguration of perfect matchings via alternating cycles.
+\emph{SIAM J. Discrete Math.} 36 (2022), 1102--1123.
+\href{https://doi.org/10.1137/20M1364370}{doi:10.1137/20M1364370}.
+
+\bibitem{ohsaka}
+N. Ohsaka. Gap preserving reductions between reconfiguration problems.
+\href{https://arxiv.org/abs/2212.04207}{arXiv:2212.04207}, 2022.
+
+\bibitem{takaoka}
+A. Takaoka. Complexity of Hamiltonian cycle reconfiguration.
+\emph{Algorithms} 11(9) (2018), article 140.
+\href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+
+\bibitem{thomason}
+A. G. Thomason. Hamiltonian cycles and uniquely edge colourable graphs.
+\emph{Ann. Discrete Math.} 3 (1978), 259--268.
+\href{https://doi.org/10.1016/S0167-5060(08)70511-9}{doi:10.1016/S0167-5060(08)70511-9}.
+
+\bibitem{wrochna}
+M. Wrochna. Reconfiguration in bounded bandwidth and tree-depth.
+\emph{J. Comput. System Sci.} 93 (2018), 1--10.
+\href{https://doi.org/10.1016/j.jcss.2017.11.003}{doi:10.1016/j.jcss.2017.11.003}.
+See \href{https://arxiv.org/abs/1405.0847}{arXiv:1405.0847},
+Theorem~3.1 (\(H\)-Word Reachability).
+\end{thebibliography}
+\end{document}
