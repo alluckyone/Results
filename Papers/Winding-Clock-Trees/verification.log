@@ -1,0 +1,16 @@
+Mixed: 34 systems, 1271 states, 35028 pairs, 9128 unreachable
+Exact length sets and packings: 34 mixed systems, 3 wrapped cubes (dimensions 4-6), C6 x K4 x K4
+Groups: 120 signed matrices through 6 x 7, 3003 optimal profiles including trivial
+Minimum sizes: 32489 ordered rotor trees through 7 vertices, 10 groups
+Free 1: 27 matchings, 12 tours, 12 exchanges, factors (), 0 unreachable pairs, period 12, short/total rank 0/1
+Free 2: 243 matchings, 48 tours, 66 exchanges, factors (), 0 unreachable pairs, period 30, short/total rank 18/19
+Free 3: 2187 matchings, 192 tours, 336 exchanges, factors (), 0 unreachable pairs, period 66, short/total rank 144/145
+Facing 1: 243 matchings, 48 tours, 60 exchanges, factors (2,), 576 unreachable pairs, period 18, short/total rank 12/14
+Facing 2: 19683 matchings, 768 tours, 1536 exchanges, factors (4,), 221184 unreachable pairs, period 48, short/total rank 768/772
+Two independent bits: 19683 matchings, 768 tours, 1584 exchanges, factors (2, 2), 221184 unreachable pairs, period 33, short/total rank 816/820
+Reversed branch: 19683 matchings, 768 tours, 1680 exchanges, factors (2,), 147456 unreachable pairs, period 60, short/total rank 912/914
+Expanded branch: 402 vertices, 78 moves including all 48 cables
+Longest (flat, winding), free/facing for m=1,2,3: [(26, 36), (52, 66), (52, 78), (104, 144), (78, 138), (156, 252)]
+circle-5.json: 502 vertices, 282 distinct tours, lengths [(6, 64), (8, 128), (12, 60), (14, 30)], antipodes at 0/141, shortcut 32 + 470
+512 rotors: antipodal distance 60335135684741686948083112491926307573657146192665770199756026496747938135330961395608434341751065424605143361839187228841892472653759564758951420527378429
+1024 facing rotors: 2^512 components, unreachable pair; neither route expanded
