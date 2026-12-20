@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},
+  pdftitle={Chain bags in concept lattices: a six-by-six obstruction and small-side classification}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\I}{\mathcal I}
+\newcommand{\calF}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\title{Chain bags in concept lattices:\\a six-by-six obstruction and small-side classification}
+\author{Aliaksei Bondarionok}
+\date{20 December 2026 \quad Unrefereed preprint, v1}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the cover graph of a concept lattice be made chordal by adding
+only comparable pairs? Chordal bipartiteness of the incidence graph
+is necessary but not sufficient. A six-by-six matrix forces four
+diagonals which themselves form a square with no permitted diagonal.
+We give a computer-assisted classification with one side of size at
+most six and the other side arbitrary. Lean verifies the displayed obstruction directly from its incidence matrix.
+\end{abstract}
+
+\section{The question and the first obstruction}
+
+Let \(A\) be an \(m\times n\) binary matrix with column set \(U\) and rows
+\(R_i\subseteq U\). Write \(\I(A)\) for the intersections of subfamilies
+of the rows, ordered by inclusion; the empty intersection is \(U\).
+This is the intent order, dual to the concept order by extents. Write
+\(H\) for its undirected cover graph, \(C\) for its comparability graph
+and \(G\) for the bipartite incidence graph of \(A\). All graphs are simple.
+We ask whether there is a chordal graph \(D\) on the intents with
+\[
+                     H\subseteq D\subseteq C.                 \tag{1}
+\]
+Equivalently, \(H\) has a tree decomposition with chains as bags:
+each vertex occurs on a nonempty connected subtree, the endpoints
+of each edge occur together, and each bag is totally ordered.
+Indeed the intersection graph of these occurrence subtrees is chordal,
+and conversely any chordal graph has such a subtree model~\cite{gavril}.
+For (1) the subtrees meeting at any node give a chain.
+
+A bipartite graph is \emph{chordal bipartite} if it has no induced
+cycle of length at least six. Berry and Sigayret~\cite[Characterization
+8]{berry} relate this property to \emph{dismantlability} of the concept
+lattice. This does not settle (1): deleting a doubly irreducible
+element need not retain the fill edge required by its elimination.
+
+Define \(w(A)\) as the minimum, over tree decompositions of \(H\), of
+the largest antichain size in any bag. In particular \(w(A)=1\) means
+(1). The width is measured in the intent order, not by independence
+in \(H\). A submatrix always means deletion of rows and columns, up to
+independent permutations, without changing entries.
+
+\begin{theorem}\label{main}
+If \(w(A)=1\), then \(G\) is chordal bipartite. If \(G\) is chordal
+bipartite and \(\min(m,n)\le6\), then \(w(A)=1\) unless \(A\) contains
+\[
+ W=\begin{pmatrix}
+ 1&1&1&0&1&0\\
+ 1&1&0&1&0&1\\
+ 1&0&1&0&0&0\\
+ 1&0&0&1&0&0\\
+ 0&1&0&0&1&0\\
+ 0&1&0&0&0&1
+ \end{pmatrix};
+ \qquad\text{in that case } w(A)=2.
+\]
+The small-side sufficiency assertion uses finite computation.
+\end{theorem}
+
+\paragraph{A direct check of \(W\).}
+Identify a set with its binary mask, first column the low bit.
+The rows are \(23,43,5,9,18,34\). Each of the last four columns has
+two neighbors, one of which is a row of degree two. A cycle through
+such a column must use the other column of that row; it also meets
+the other neighbor, giving a chord if the cycle is longer than four.
+Two columns alone cannot support a longer cycle.
+
+The intents are
+\[
+             0,1,2,3,5,9,18,23,34,43,63 .
+\]
+For each of
+\[
+ (a,b,d)=(1,23,5),\ (2,23,18),\ (2,43,34),\ (1,43,9)
+\]
+there are covers \(a\prec 3\prec b\) and \(a\prec d\prec b\).
+As \(3\) and \(d\) are incomparable, the square forces the edge
+\(ab\) in (1). The four forced edges give the square
+\(1,23,2,43,1\), but both diagonals are forbidden. This argument
+does not depend on a choice of elimination order.
+
+\section{Taking submatrices}
+
+\begin{lemma}\label{hered}
+If \(B\) is a submatrix of \(A\), then \(w(B)\le w(A)\).
+\end{lemma}
+\begin{proof}
+For row deletion the remaining intents form a meet-closed subset
+\(Q\) of \(P=\I(A)\) containing the top. Map \(s\in P\) to the least
+\(f(s)\in Q\) above it, the intersection of all such upper bounds.
+The map is increasing and fixes \(Q\). Apply \(f\) to every bag.
+An antichain of images lifts to an antichain of representatives.
+For each \(b\in Q\), every \(s\) in its fiber is joined to \(b\)
+by a saturated chain in that fiber, since \(s\le b\) and
+\(f(s)=f(b)=b\). Thus the union of occurrence subtrees in the fiber
+is connected. For \(a\prec_Q b\), a saturated chain in \(P\) from
+\(a\) to \(b\) maps entirely into \(\{a,b\}\); some cover maps to
+the required edge. This proves the claim for rows, including any
+new covers that deletion creates.
+
+Transposing reverses the intent order: send an intent to the set of
+rows containing it, with inverse given by intersection. Neither
+the cover graph nor antichains change, so column deletion follows.
+\end{proof}
+
+If \(G\) has an induced cycle of length \(2k\), \(k\ge3\), take the
+submatrix on it. Its rows are the adjacent pairs on a cyclic order
+of \(k\) columns. In the lattice the \(k\) singletons and \(k\) pairs
+induce exactly a \(2k\)-cycle in \emph{both} the cover graph and the
+comparability graph. Thus (1) fails on this submatrix. Lemma~\ref{hered}
+proves necessity in Theorem~\ref{main}.
+
+\section{A finite proof for an unbounded number of rows}
+
+We use the nest-point theorem for \(\beta\)-acyclic hypergraphs
+(\cite[Section 3, in particular Theorem 3.9]{brault}). In matrix terms,
+if \(G\) is chordal bipartite and there is a column, some column \(v\)
+belongs to a chain of rows: all rows containing \(v\) are nested.
+Indeed a cycle obtainable by restricting rows and columns to successive
+pairs is exactly an induced incidence cycle of length at least six,
+the forbidden pattern for \(\beta\)-acyclicity. Empty columns are
+automatic nest points; empty and repeated rows are immaterial here.
+
+There is also a useful width bound. The intents containing a nest
+point \(v\) form a chain (including the top). The remaining intents
+are intents after deleting \(v\), and any cover between them remains
+a cover there: if an intermediate projected intent appeared, intersect
+its original lift with the old upper endpoint to obtain that same
+intermediate intent before projection. Restrict the smaller decomposition
+to these remaining vertices and add the chain to every bag. Thus
+\[
+                      w(A)\le w(A-v)+1.                        \tag{2}
+\]
+
+For \(n\) columns generate a list \(\calF_n\) of families of distinct
+rows as follows. Begin with just the family \(\{\varnothing\}\) at
+\(n=0\). Given \(B\in\calF_{n-1}\) and a maximal inclusion chain
+\(L\) \emph{in \(B\)}, output
+\[
+                   B\ \cup\ \{b\cup\{n\}:b\in L\}.             \tag{3}
+\]
+Every output contains the empty and full rows. It is chordal bipartite
+by induction: a long induced cycle could not use the last column, and
+projecting that column away only repeats old rows. Conversely, up to
+permuting columns, every chordal bipartite row family on \(n\) columns
+is a subset of some output. Take a nest point last, embed the projected
+rows in \(B\) by induction, and extend the chain of projections of
+rows using the nest point to a maximal chain there. This proves
+containment, not merely a test on matrices with a bounded row count.
+Duplicate rows do not change the lattice.
+
+\paragraph{Finite certificates.}
+The program \texttt{audit.py} enumerates (3) by following all upward
+covers from the empty row. At six columns it checks containment of
+each of the 180 distinct row sets obtained by permuting the columns
+of \(W\). The counts refer to the fixed recursive order, not to orbits.
+\[
+\begin{array}{c|rrrrrrr}
+n&0&1&2&3&4&5&6\\ \hline
+\text{outputs}&1&1&1&2&8&64&1024\\
+\text{containing }W&0&0&0&0&0&0&32\\
+\text{positive certificates}&1&1&1&2&8&64&1184
+\end{array}
+\]
+Every output without \(W\) gets a chain-bag certificate. Each of the
+32 remaining outputs contains a unique such row set; deleting any one
+of its six witness rows gives a certificate, accounting for
+\(992+32\cdot6=1184\). Any subfamily avoiding \(W\) misses at least one
+of these rows. Lemma~\ref{hered} therefore settles every subfamily.
+If \(W\) occurs the forced squares give the lower bound two, and (2)
+with the five-column result gives the upper bound two. Transposition preserves \(W\) up to independent row and column
+permutations; the checker tests this directly.
+This completes Theorem~\ref{main}.
+
+The checker obtains intents as fixed points of row-intersection closure
+on all \(2^n\) masks. A greedy fill order merely proposes bags.
+It checks vertex and cover coverage, that each bag is a chain, and
+that each bag except the last meets the union of later bags in a subset
+of one later bag. Attaching bags as leaves in reverse order proves
+running intersection. No failure of a greedy algorithm is used as
+evidence. The independent census solver also tests (1) on all the
+outputs and on all 4,095 proper submatrices of \(W\).
+
+\paragraph{Scope.}
+\texttt{Obstruction.lean} verifies the absence of induced incidence
+cycles of length at least six in \(W\), its actual intents and the
+impossibility even of satisfying the four-cycle chord condition in (1).
+The general arguments are paper proofs, not formalizations. The small-side
+classification additionally relies on the finite checks above. The classification makes no claim outside the stated size range.
+The manuscript and supporting checks were prepared with substantial AI
+assistance. This v1 is unrefereed; no priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{berry} A. Berry and A. Sigayret.
+\emph{Dismantlable Lattices in the Mirror}. ICFCA 2013, LNAI 7880,
+44--59. \href{https://doi.org/10.1007/978-3-642-38317-5_3}{doi:10.1007/978-3-642-38317-5\_3}.
+\bibitem{brault} J. Brault-Baron.
+\emph{Hypergraph Acyclicity Revisited}. ACM Computing Surveys 49(3),
+Article 54. \href{https://doi.org/10.1145/2983573}{doi:10.1145/2983573}.
+\bibitem{gavril} F. Gavril.
+\emph{The intersection graphs of subtrees in trees are exactly the chordal
+graphs}. Journal of Combinatorial Theory B 16 (1974), 47--56.
+\href{https://doi.org/10.1016/0095-8956(74)90094-X}{doi:10.1016/0095-8956(74)90094-X}.
+\end{thebibliography}
+\end{document}

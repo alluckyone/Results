@@ -1,0 +1,9 @@
+6x6: chordal bipartite, no sandwich; 4095 proper submatrices positive
+distinct labelled six-column row patterns: 180
+n=0: 1 extensions, 0 negative, 1 bag certificates
+n=1: 1 extensions, 0 negative, 1 bag certificates
+n=2: 1 extensions, 0 negative, 1 bag certificates
+n=3: 2 extensions, 0 negative, 2 bag certificates
+n=4: 8 extensions, 0 negative, 8 bag certificates
+n=5: 64 extensions, 0 negative, 64 bag certificates
+n=6: 1024 extensions, 32 negative, 1184 bag certificates

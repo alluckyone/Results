@@ -1,0 +1,3 @@
+'ChainBags.chordalBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.panel' depends on axioms: [propext]
+'ChainBags.obstruction' depends on axioms: [propext, Quot.sound]
