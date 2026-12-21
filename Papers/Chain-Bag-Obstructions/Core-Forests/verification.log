@@ -1,0 +1,4 @@
+5x5 in-domain row multisets: [('chain bags', 140407), ('peripheral hole', 13250), ('side cycle', 4447)]
+3+3 forest shapes, all link sets: [('chain bags', 2520), ('crossing cuts', 525), ('quotient cycle', 643), ('shared hull edge', 920)]
+seeded forest pairs with repeated links allowed: [('chain bags', 867), ('crossing cuts', 259), ('quotient cycle', 54), ('shared hull edge', 220)]
+8x8 path: chordal bipartite, negative, 16 single deletions positive

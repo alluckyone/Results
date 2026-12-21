@@ -1,0 +1,4 @@
+'CoreForests.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreForests.restriction' does not depend on any axioms
+'CoreForests.linkSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreForests.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
