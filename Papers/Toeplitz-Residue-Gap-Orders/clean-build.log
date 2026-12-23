@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== DoubleOrder ==
+'TwoJump.jump_one_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.two_three_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.not_hamiltonian_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.not_hamiltonian_double_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+== JumpThree ==
+'TwoJump.gap_three_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.gap_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Residues ==
+'TwoJump.not_hamiltonian_of_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.residue_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ResidueFamiliesGeneral ==
+'TwoJump.residue_family_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.residue_family_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.residue_family_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Windows ==
+'TwoJump.not_hamiltonian_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.window_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ClassGapsGeneral ==
+'TwoJump.class_gap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.class_gap_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.class_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.class_gap_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+== TwoFactors ==
+'TwoJump.two_factor_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.no_two_factor_double' depends on axioms: [propext, Quot.sound]
+'TwoJump.two_factor_double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.gap_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ClassTwoFactors ==
+'TwoJump.two_factor_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoJump.class_gap_order' depends on axioms: [propext, Classical.choice, Quot.sound]

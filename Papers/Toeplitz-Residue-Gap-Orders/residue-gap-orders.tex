@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Residue-Class Gap Orders in Two-Jump Toeplitz Graphs\\
+\large A Lean-verified family of spanning cycle covers without Hamiltonian cycles}
+\author{Aliaksei Bondarionok}
+\date{23 December 2026 --- Unrefereed preprint, v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For positive coprime integers $a,b$ with $b>2a$ and
+$2\le r=b\bmod 2a\le 2a-2$, the undirected finite distance graph
+$T_{3b+r}(a,b)$ has a spanning $2$-factor but no Hamiltonian cycle.
+We give an explicit residue-window obstruction and a cycle-cover
+construction, and a Lean 4.19 formal proof of both conclusions with
+all parameters quantified. The statement concerns ordinary differences,
+not circular distance; it is not a classification of all exceptional orders.
+\end{abstract}
+
+\section{Statement and setting}
+For $0<a<b<n$ let $T_n(a,b)$ have vertex set
+$\{0,\ldots,n-1\}$ and an edge $xy$ exactly when
+$|x-y|\in\{a,b\}$. A $2$-factor is a spanning simple subgraph
+of degree two at every vertex. Call $n$ a \emph{gap order} for $(a,b)$
+when such a factor exists but a Hamiltonian cycle does not.
+The Hamiltonicity of finite distance graphs has been studied by
+van Dal et al.~\cite{vdal}, Heuberger~\cite{heuberger}, and
+L\"owenstein, Rautenbach and Sot\'ak~\cite{lrs}.
+The last work establishes eventual Hamiltonicity under the appropriate
+parity restriction for coprime jump pairs. White, Guy and Scheidler~\cite{wgs} study the equivalent difference-necklace enumeration and its recurrence relations. Beluhov~\cite{beluhov} considers projection graphs with the same adjacency rule; Liu~\cite{liu} reports a formalized result on the least order with two distinct tours. Our order lies strictly beyond $2(a+b)$ and asks a different question: the existence of a disconnected spanning cycle cover in the absence of any tour. Here the contribution is
+an explicit family of finite exceptional orders, with kernel-checked
+existence and obstruction. We do not claim that no special case of
+this family is known, or priority for general residue or degree arguments.
+
+\begin{theorem}\label{thm:gap}
+Let $a,b$ be positive integers, $b>2a$, $\gcd(a,b)=1$, and
+$2\le r=b\bmod 2a\le 2a-2$. Then $T_{3b+r}(a,b)$ has a spanning
+$2$-factor and is not Hamiltonian.
+\end{theorem}
+The assumptions imply $a\ge3$ and $r\ne a$.
+For instance $T_{26}(3,8)$ and $T_{58}(5,17)$ satisfy the theorem.
+The theorem supplies one gap order in every admissible residue class;
+it neither decides the excluded classes $r=1,2a-1$, nor lists other
+gap orders for the same pair.
+
+\section{A residue-window obstruction}
+Write $b=2am+r$ with $m\ge1$, put $L=a+b$ and $n=3b+r=2L+s$,
+where $s=b+r-2a$. Thus $0<s<L$.
+A residue in $[0,L)$ occurs three times among the graph vertices
+if it is below $s$, and twice otherwise. Call the latter residues high.
+
+\begin{lemma}\label{lem:window}
+Suppose $W=(w_0,\ldots,w_{\ell-1})$ is an odd-length sequence of
+at least three distinct residues, with $\ell<L$ and
+$w_{i+1}=w_i+a\pmod L$. If the number of high residues at even
+positions minus the number at odd positions is at least $3$,
+then $T_n(a,b)$ is not Hamiltonian.
+\end{lemma}
+\begin{proof}
+Let $P$ be the vertices whose residues occupy odd positions of $W$,
+and $M$ those occupying even positions. Every graph neighbour of a
+vertex in $P$ belongs to $M$: modulo $L$, either jump in either
+direction changes the residue by $\pm a$. Since a low residue
+occurs three times and a high one twice, $|P|-|M|=H_e-H_o-3$.
+If a Hamiltonian cycle existed, the two edges at each vertex in $P$
+would require $2|P|$ incidences in $M$. As $|P|\ge |M|$, this forces
+equality and exhausts all incidences of $M$ on the cycle, leaving
+no cycle edge from $P\cup M$ to its complement.
+But $P$ is nonempty, and a residue outside the window has a
+representative in the graph since $n>L$. This is a contradiction.
+\end{proof}
+
+To construct $W$, partition the residues into $a$ columns indexed
+by $x<a$, with entries $x,x+a,\ldots<L$. Put
+$\rho=b\bmod a$ and $\tau(x)=(x-\rho)\bmod a$.
+The top of column $x$ is $L-a+\tau(x)$; the next residue
+in the $+a$ ordering is the bottom of column $\tau(x)$.
+Coprimality makes the column order a single cycle.
+If $r<a$, the column lengths are $2m+2$ for $x<r$ and
+$2m+1$ otherwise; its high entries are the top two, plus the third
+when $\tau(x)\ge r$.
+If $r>a$, write $d=r-a$. The lengths are $2m+3$ for $x<d$
+and $2m+2$ otherwise; its high entries are the top one, plus
+the second when $\tau(x)\ge d$.
+These formulas follow by taking the largest $x+ja<L$ and comparing
+the last three entries with $s=L-3a+r$.
+In either case the parity of the number of high entries equals
+the parity of the length of the next column.
+
+We choose successive columns $x_0,\ldots,x_{K+1}$ with $x_0$ and
+$x_{K+1}$ even in length and $x_1,\ldots,x_K$ odd in length,
+where $K$ is odd. Form $W$ starting at the top entry of the column
+preceding $x_0$, then take all of columns $x_0,\ldots,x_{K-1}$,
+then column $x_K$ through its first high entry.
+The initial high entry contributes $+1$ to $H_e-H_o$.
+An even-length run of high entries contributes zero; an odd-length
+run contributes $+1$ or $-1$ according to the parity of its starting
+place. For the full columns, write $e_j$ for the length parity of
+$x_j$. Their high runs have parity $e_{j+1}$, and when odd start
+at parity $e_0+\cdots+e_j$. Hence their contributions alternate
+$+1,-1,\ldots,+1$ and sum to $1$. The first high entry of the final
+column occurs at even position (its position parity is
+$1+\sum_{j=0}^K e_j-e_{K+1}\equiv0\pmod2$).
+It contributes $+1$ and makes the window odd in length.
+Consequently $H_e-H_o=3$.
+
+The required column runs exist as follows.
+\begin{itemize}
+\item If $r<a$, choose $0\le x_0<r$ with
+$\lfloor(x_0+a)/r\rfloor$ even. The endpoints $0,r-1$
+give consecutive quotient values because $r\nmid a$.
+Then $x_j=x_0+a-jr$ is at least $r$ for
+$1\le j\le K=\lfloor(x_0+a)/r\rfloor-1$, and
+$x_{K+1}<r$. The value $K$ is positive and odd.
+\item If $r>a$, set $d=r-a$ and $\delta=a-d\ge2$.
+Choose $x_1<\min(d,\delta)$, $x_0=x_1+d$.
+The successive odd columns are $x_1,x_1+\delta,\ldots<d$,
+so $K=\lceil(d-x_1)/\delta\rceil$.
+If $d<\delta$ take $x_1=0$. Otherwise the choices $0,\delta-1$
+give consecutive values of $K$ because $\delta\nmid d$.
+Take the odd one. The next column is even.
+\end{itemize}
+In both cases $K+2\le a$ by $r\ge2$, respectively $\delta\ge2$,
+so the predecessor and columns through $x_K$ are distinct. The
+window omits at least one entry of its first column and has length
+less than $L$. Lemma~\ref{lem:window} proves non-Hamiltonicity.
+
+\section{Spanning cycle cover}
+Write a graph vertex as $(i,c)$ meaning $ib+c$, $0\le c<b$.
+Rows $0,1,2$ are full; row $3$ consists of $c<r$.
+For each $0\le u<a$ form the ladder of columns
+$c_0<c_1<\cdots<c_{k-1}<b$, congruent to $u$ modulo $a$.
+Horizontal steps have length $a$ and vertical steps length $b$.
+When $r<a$, ladders $u<r$ have $k=2m+1$ and one row-$3$ vertex;
+others have $k=2m$ and none.
+When $r>a$ with $d=r-a$, ladders $u<d$ have $k=2m+2$
+and two row-$3$ vertices; others have $k=2m+1$ and one.
+The following lists describe cycles (return to the first vertex).
+
+\paragraph{Odd $k$.} Start at $(0,c_{k-1})$ and move left
+along row $0$ to $(0,c_0)$, then to $(1,c_0)$.
+For $j=1,\ldots,k-1$ use the pair $(1,c_j),(2,c_j)$ for odd $j$
+and $(2,c_j),(1,c_j)$ for even $j$. Close on the top rung.
+Only the vertices $(2,c_0),(3,c_0)$ of this ladder are missed.
+
+\paragraph{Even $k$, no row-$3$ vertices.}
+Traverse row $0$ in decreasing column order; then for
+$j=0,\ldots,k-1$ use $(1,c_j),(2,c_j)$ for even $j$
+and $(2,c_j),(1,c_j)$ for odd $j$. Close on the top rung.
+
+\paragraph{Even $k$, two row-$3$ vertices.}
+Start with
+\[
+ (0,c_0),(1,c_0),(2,c_0),(3,c_0),(3,c_1),(2,c_1),(1,c_1).
+\]
+For $j=2,\ldots,k-1$ use the pairs of the preceding paragraph.
+Traverse row $0$ from $c_{k-1}$ down to $c_1$, then close.
+In all three lists the top rung between rows $1$ and $2$ is present;
+in the odd case the top column differs from $c_0$.
+
+For every odd ladder $u$, insert its two missing vertices
+$2b+u,3b+u$ by replacing the rung between $(1,t)$ and $(2,t)$,
+where $t=b-a+u$, with the path
+\[
+ b+t\ \longrightarrow\ 2b+u\ \longrightarrow\ 3b+u
+ \ \longrightarrow\ 2b+t.
+\]
+The jumps are $a,b,a$. Every $t\in[b-a,b)$ is the top of one
+ladder, and different $u$ give different replaced rungs.
+All inserted vertices were absent from the disjoint initial cycles.
+The resulting cycles cover all vertices exactly once. Together
+with the preceding obstruction this proves Theorem~\ref{thm:gap}.
+
+\section{Formal proof and reproduction}
+The accompanying Lean source uses finite vertices represented
+by natural numbers. The predicate \texttt{Hamiltonian} requires a
+nonrepeating list with exactly the labels below $n$, including the
+closing edge; \texttt{Adj} is ordinary addition by either jump in
+either direction. The predicate \texttt{TwoFactor} uses Boolean
+indicators of $a$- and $b$-edge starts, bounded endpoints, and the
+sum of the four possible incident edge indicators equal to two
+at every vertex. In the theorem's parameter range the jumps are
+positive and distinct, so each indicator is a different undirected
+edge and the predicate is exactly a spanning simple $2$-factor.
+
+The final theorem is \texttt{TwoJump.class\_gap\_order} in
+\texttt{ClassTwoFactors.lean}. Its hypotheses are $2a<b$,
+$2\le b\bmod 2a$, $b\bmod 2a+2\le2a$, and $\gcd(a,b)=1$.
+It proves the conjunction of the two graph predicates for all such
+natural-number parameters, not only concrete instances.
+\texttt{ClassGapsGeneral.lean} proves the obstruction using a
+residue-window theorem and explicitly indexed windows; the 2-factor
+proof evaluates the edge indicators by row, ladder type and parity.
+No empirical assumption about the graph is needed.
+
+The supplement includes the eight source modules, a clean Lean 4.19.0
+build transcript, a build script, and the Python implementation of the
+window and cycle construction. The latter checks 1,984 parameter
+choices ($a\le30$, $m\le4$) and equality of its selected edges with
+the Lean indicator definitions. The computational checks corroborate
+the constructions; the uniform theorem is verified by Lean.
+
+\paragraph{Disclosure and limits.}
+This unrefereed work and its formal proof were prepared with substantial
+AI assistance, including Claude and ChatGPT. The source, verification
+log and formal statement are supplied to permit independent reproduction.
+This is a theorem about a specified family, not a solution to general
+Hamiltonicity or a determination of every possible gap order.
+
+\begin{thebibliography}{9}
+\bibitem{vdal} R.~van Dal, G.~Tijssen, Z.~Tuza, J.~A.~A.~van der Veen,
+ C.~Zamfirescu and T.~Zamfirescu,
+ Hamiltonian properties of Toeplitz graphs,
+ \emph{Discrete Mathematics} 159 (1996), 69--81.
+ \href{https://doi.org/10.1016/0012-365X(95)00111-9}{DOI: 10.1016/0012-365X(95)00111-9}.
+\bibitem{heuberger} C.~Heuberger, On hamiltonian Toeplitz graphs,
+ \emph{Discrete Mathematics} 245 (2002), 107--125.
+ \href{https://doi.org/10.1016/S0012-365X(01)00136-4}{DOI: 10.1016/S0012-365X(01)00136-4}.
+\bibitem{lrs} C.~L\"owenstein, D.~Rautenbach and R.~Sot\'ak,
+ On Hamiltonian paths and cycles in sufficiently large distance graphs,
+ \emph{Discrete Mathematics \& Theoretical Computer Science} (2014).
+ \href{https://dmtcs.episciences.org/articles/1261/download}{Article}.
+\bibitem{wgs} E.~P.~White, R.~K.~Guy and R.~Scheidler, Difference necklaces,
+ \emph{Journal of Integer Sequences} 25 (2022), Article 22.5.3.
+ \href{https://cs.uwaterloo.ca/journals/JIS/VOL25/White/white2.html}{Article}.
+\bibitem{beluhov} N.~Beluhov, Leaper tours, \emph{Advances in Combinatorics} (2022), 4.
+ \href{https://doi.org/10.19086/aic.2022.4}{DOI: 10.19086/aic.2022.4}.
+\bibitem{liu} Y.~Liu, Beluhov's Conjecture 2 on leaper projection graphs,
+ Hexagon preprint 2612.02596v2 (2026), not peer reviewed.
+ \href{https://hexagonmath.org/2612.02596v2}{Preprint}.
+\end{thebibliography}
+\end{document}

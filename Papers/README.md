@@ -7,3 +7,4 @@
 - [Exponential detours in Hamiltonian cycle reconfiguration](Hamiltonian-Exchange-Universality/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, Lean verification of exact distances and specified-target PSPACE-completeness in a two-stack model, and runnable checks.
 - [Exponential cycles in minimum bases of Hamiltonian exchange graphs](Winding-Clock-Trees/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, Lean verification of the two graph families, and runnable checks.
 - [Chain bags in concept lattices: a six-by-six obstruction and small-side classification](Chain-Bag-Obstructions/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, Lean verification of the witness, and reproducible small-side certificates. [v2 addendum: complete high-degree cores](Chain-Bag-Obstructions/Core-Forests/core-forests.pdf).
+- [Residue-Class Gap Orders in Two-Jump Toeplitz Graphs](Toeplitz-Residue-Gap-Orders/), Aliaksei Bondarionok. Preprint, PDF, LaTeX, end-to-end Lean proof, and runnable checks.

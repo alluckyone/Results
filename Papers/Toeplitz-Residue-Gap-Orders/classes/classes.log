@@ -1,0 +1,14 @@
+Theorem 40: n = 3b + r, b = 2am + r, 2 <= r <= 2a-2, gcd(a, r) = 1
+a <= 30, m <= 4: 1984 cases; every window is a tight residue certificate and every 2-factor is valid and equals the edge sets of ClassTwoFactors.lean
+examples (a, b, n, |window|):
+  T_26(3,8): window of 7 residues, 3 cycles
+  T_34(3,10): window of 9 residues, 3 cycles
+  T_36(4,11): window of 7 residues, 4 cycles
+  T_38(5,12): window of 7 residues, 5 cycles
+  T_42(5,13): window of 7 residues, 5 cycles
+  T_58(5,17): window of 9 residues, 5 cycles
+  T_62(5,18): window of 9 residues, 5 cycles
+  T_92(7,30): window of 21 residues, 7 cycles
+  T_132(7,40): window of 27 residues, 7 cycles
+  T_74(11,24): window of 19 residues, 11 cycles
+  T_146(11,42): window of 29 residues, 11 cycles
