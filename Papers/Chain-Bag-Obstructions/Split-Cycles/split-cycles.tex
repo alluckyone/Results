@@ -1,0 +1,499 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Exponentially many minimal chain-bag obstructions that pass a separator test},
+  pdfauthor={Aliaksei Bondarionok},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Exponentially many minimal chain-bag obstructions that pass a
+separator test}
+\author{Aliaksei Bondarionok}
+\date{24 December 2026 --- Unrefereed addendum, v1}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+For binary incidence matrices, a chain-bag decomposition of the
+concept-lattice cover graph is equivalent to a chordal completion by
+comparable pairs only. We construct a two-shore split-cycle family of
+chordal-bipartite matrices of width exactly two, each deletion-minimal
+for failure of chain bags. At order \(n\), up to separate row and column
+permutations, the number in this family is asymptotic to
+\(\lambda^n/(2n)\), where \(\lambda>1\) satisfies
+\(\lambda^5=(\lambda+1)^2\). For every member of this family at order
+\(n\ge11\), all incomparable intent pairs have a maximal-chain
+separator, even when the test is applied to every submatrix. The
+construction and asymptotic are mathematical proofs; a seven-by-seven
+witness and auxiliary rooted-subtree lemmas are checked in Lean.
+
+\section{Background and scope}\label{background-and-scope}
+
+In {[}1{]}, a six-by-six chordal-bipartite matrix was shown to have no
+chain-bag decomposition. We extend that construction by independently
+splitting vertices on either shore of an underlying cycle.
+Chordal-bipartiteness is a property of the incidence graph, not its
+lattice cover graph; the established characterization of chordal
+bipartite relations by dismantlability of concept lattices {[}2{]} does
+not constrain the fill edges required for a chain-bag tree
+decomposition. The equivalence of chordal graphs and subtree
+intersection graphs is classical {[}3{]}: given a chain-bag
+decomposition, the occurrence subtrees define a chordal supergraph of
+the cover graph with only comparable-pair edges; conversely the subtrees
+of such a chordal completion yield the chain bags. Our results concern
+the specific cover/comparability sandwich and the strength of a natural
+necessary separator test, not dismantlability or the general
+chordal-sandwich problem. No priority or complexity separation is
+claimed.
+
+A separator for incomparable intents \(a,b\) is a maximal chain whose
+removal, retaining \(a,b\) if present, disconnects them in the
+undirected cover graph. A chain-bag decomposition implies the existence
+of such a separator. Indeed the occurrence subtrees of incomparable
+endpoints are disjoint. Cut a tree edge on the unique path joining these
+subtrees. The intents occurring on both sides of the cut are a chain,
+since each occurs in both bags incident to that edge. Any cover-graph
+path between the endpoints must meet this chain: a cover has a bag
+containing both endpoints. Extend the separating chain to a maximal
+chain and retain the two tested endpoints. It still separates them.
+
+\section{A small witness}\label{a-small-witness}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{1001000}
+\NormalTok{1000100}
+\NormalTok{1110100}
+\NormalTok{0100010}
+\NormalTok{1110010}
+\NormalTok{0100001}
+\NormalTok{1101001}
+\end{Highlighting}
+\end{Shaded}
+
+An intent is an intersection of rows, including the full column set for
+the empty intersection. Order intents by inclusion. A chain-bag
+decomposition is a tree decomposition of the undirected cover graph in
+which every bag is a chain. More generally \(w\) minimizes the largest
+antichain size in any bag. We use submatrix monotonicity
+\(w(B)\le w(A)\) and invariance of \(w\) under transposition. Here is a
+proof for completeness. After deleting rows the new intents form a
+meet-closed subposet containing the top. Sending each old intent to its
+least new upper bound is monotone, fixes the surviving intents, and has
+cover-connected fibers (use a saturated chain to that least upper
+bound). Each new cover is the image of an old cover along a saturated
+chain. Applying the map bagwise preserves connected occurrence sets,
+cover coverage and cannot increase antichain size. Transposition
+reverses the intent order by the extent-intent bijection, so column
+deletion follows as well.
+
+Read the first column as the low bit. The high rows are 23, 39 and 75.
+No other row can lie on an induced cycle of length at least six: one of
+its two columns has just one other neighbour, a high row containing both
+columns. On the high rows alone the column supports of size at least two
+are nested, again excluding such a cycle.
+
+The thirteen intents are \(0,1,2,3,7,9,17,23,34,39,66,75,127\). Consider
+these four connected blocks of the cover graph:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+First shore & Second shore \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\{1,9,17\}\) & \(\{75\}\) \\
+\(\{2,34,66\}\) & \(\{7,23,39\}\) \\
+\end{longtable}
+
+Each first-shore block has a cover to each second-shore block. Within
+either shore, elements in different blocks are incomparable. In a
+chain-bag decomposition the union of occurrences of each block would be
+a subtree, meeting both opposite subtrees and disjoint from the other
+subtree on its shore. This is impossible: root the tree and take the
+subtree with deepest top node. Every intersecting subtree with a top no
+deeper contains that node, so its two neighbours would meet. Unlike the
+six-by-six obstruction in {[}1{]}, this argument does not need to find
+forced square diagonals.
+
+\section{Splitting both shores}\label{splitting-both-shores}
+
+\textbf{Construction.} Let \(F=(X,Y;E)\) be a finite simple bipartite
+graph without isolates, with at least two vertices on each shore. Mark
+any vertices of degree at least two as split. Each unsplit vertex has
+one port for all its edges; each split vertex has a separate port for
+each incident edge. Write \(p_e,q_e\) for the ports of \(e=xy\) at
+\(x,y\).
+
+The columns are the set \(P\) of all \(X\)-ports, a tag \(t_e\) for each
+edge and a bridge column \(c_y\) for each split \(y\). The rows are:
+
+\begin{itemize}
+\tightlist
+\item
+  \(H_q\) for each \(Y\)-port at \(y\): all of \(P\), all \(t_e\) with
+  \(q_e=q\), and \(c_y\) if \(y\) is split;
+\item
+  \(S_e=\{p_e,t_e\}\) for each edge;
+\item
+  \(B_x\) for each split \(x\): exactly its set of ports.
+\end{itemize}
+
+Transposition exchanges the shores, interchanges the roles of \(S_e\)
+and \(t_e\), and exchanges split rows and bridge columns. With no splits
+this is the original encoding. The displayed witness uses a four-cycle
+with just one split \(y\): column three is its bridge, and rows 23 and
+39 are its two high rows.
+
+\textbf{Incidence is chordal bipartite.} A long induced cycle cannot use
+a tag: the two neighbours of \(t_e\) are \(S_e,H_{q_e}\), and the latter
+also contains the other column of \(S_e\). Discard tags and now pendant
+private rows. Each port in \(B_x\) has no other split row, so a cycle
+through \(B_x\) would have to continue through a high row containing
+both of its cycle ports, a chord for length at least six. The dual
+argument excludes bridge columns. What remains is complete bipartite.
+
+\section{Width is unchanged by any choices of
+splits}\label{width-is-unchanged-by-any-choices-of-splits}
+
+\textbf{Theorem (paper proof).} Let \(b(F)\) be the minimum over tree
+decompositions of \(F\) of the maximum of \(|D\cap X|,|D\cap Y|\) over
+bags \(D\). The split matrix has \(w=b(F)\).
+
+Write \(L_x\) for the set of ports at \(x\) (a singleton if unsplit),
+and \(R_y\) for \(P\cup\{c_y\}\) if split and the unique \(H_q\) at
+\(y\) otherwise. Write \(U\) for all columns. With equal consecutive
+elements collapsed, the complete list of covers consists of successive
+pairs in
+
+\[
+\varnothing < \{p_e\} \le L_x < P < R_y \le H_{q_e} < U,
+\qquad \{p_e\} < S_e < H_{q_e} \qquad(e=xy).
+\]
+
+Indeed high rows at different vertices intersect in \(P\); two distinct
+ones at the same split vertex intersect in \(R_y\). Intersecting a
+private row with any other row leaves it unchanged, a singleton port or
+the empty set. Each singleton is obtained by intersecting its private
+row with \(P\). Split rows are disjoint and contained in \(P\). These
+sets are closed under intersection, and inclusion among them gives the
+listed covers. The hypotheses on the shores ensure that \(P\), the two
+extremes and the two levels of vertex representatives are distinct.
+
+For the upper bound replace \(x,y\) in a decomposition of \(F\) by
+\(L_x,R_y\) and add \(\varnothing,P,U\) everywhere. For each edge
+\(e=xy\) attach to a bag witnessing it the first displayed chain as a
+leaf, then attach the second chain to the first. Every port used for
+more than one edge already coincides with its vertex representative.
+Thus occurrences are connected and all covers witnessed. In old bags the
+two levels are mutually comparable across levels, so the charge is
+unchanged; new bags are chains.
+
+Conversely discard \(\varnothing,P,U\). Map the singleton ports at
+\(x\), \(L_x\) and its incident private rows to \(x\), and \(R_y\) and
+its high rows to \(y\). Each fibre is connected by covers. The cover
+from \(S_e\) to \(H_{q_e}\) witnesses \(xy\). Representatives of
+different vertices on the same shore are incomparable, so the resulting
+decomposition of \(F\) has charge at most the original bag width. This
+proves equality.
+
+In particular forests give chain bags (use vertex and edge bags on their
+subdivisions, joining components arbitrarily). A cycle has charge
+exactly two: charge one contradicts the deepest-top argument above
+applied to the cycle vertices, while a fan triangulation gives bags
+consisting of one fixed vertex and two consecutive vertices of the
+remaining path.
+
+\section{Why every single deletion
+suffices}\label{why-every-single-deletion-suffices}
+
+\textbf{Theorem (paper proof).} Split any subset of a \(2k\)-cycle,
+\(k\ge2\). The matrix is deletion-minimal of order \(3k+s\) on each
+side, where \(s\) is the number split. Each split adds one row and one
+column. It remains to show that deleting any row gives a submatrix of a
+split forest encoding. Transposition then handles columns.
+
+\begin{itemize}
+\tightlist
+\item
+  Delete \(B_x\): replace the split vertex \(x\) by two unsplit leaves,
+  one per incidence. This gives a path and exactly the desired matrix.
+\item
+  Delete \(S_e\) or a high row \(H_q\): in the latter case choose any
+  edge \(e\) at port \(q\). Cut \(e=xy\) into \(f=xy'\) and \(g=x'y\)
+  with new unsplit leaves \(x',y'\). The old degrees and port
+  assignments persist, with \(f\) taking the old port at \(x\) and \(g\)
+  the old port at \(y\). The result is a path. In its encoding always
+  remove the new base column at \(x'\) and the new high row at \(y'\).
+  To omit \(S_e\), remove \(S_f,S_g,t_f\); the surviving \(t_g\) is
+  exactly the old tag on the high side. To omit \(H_q\), remove
+  \(H_q,S_g,t_g\); the surviving \(S_f,t_f\) are the old private row and
+  tag. This also works when the deleted high row served both incident
+  edges, or when a bridge column now has only one entry.
+\end{itemize}
+
+The width theorem and submatrix monotonicity finish the proof. In
+particular the orders \(3k,\ldots,5k\) cover every integer from six on.
+
+\section{Counting distinct matrices}\label{counting-distinct-matrices}
+
+\textbf{Theorem (paper proof).} The decorated cycle can be recovered up
+to shore-preserving isomorphism. Indeed, precisely the base columns and
+high rows have degree greater than two: each has degree the size of the
+opposite port set plus two. Among degree-two rows the ones with both
+entries in the base columns are exactly split rows. They pair ports;
+unpaired ports are singleton vertices. Dually recover the groups of high
+rows. Each remaining degree-two row gives an edge: read its unique base
+port, then follow its tag to the unique high row. This recovers both
+shores, the edges and the split marks. Conversely an isomorphism
+respecting shores and marks permutes rows and columns. In particular
+different underlying cycle lengths cannot coincide even if the matrices
+have the same order.
+
+For fixed \(k\), these are binary words on \(2k\) alternating positions
+modulo even rotations and reflections preserving the two shores, a group
+of order \(2k\). Give each pair of positions weight \(z^3\) and each
+split an extra factor \(z\). Put \(A(z)=z^3(1+z)^2\). By orbit counting,
+the identity contributions over all \(k\ge2\) have series
+
+\[
+\sum_{k\ge2}\frac{A(z)^k}{2k}
+=-\tfrac12\log(1-A(z))-\tfrac12 A(z).
+\]
+
+Every nonidentity rotation has at most \(k\) position orbits; every
+reflection has at most two fixed positions and hence at most \(k+1\)
+orbits. Thus at order \(n\) all nonidentity contributions together are
+at most \(\sum_{2\le k\le n/3}2^{k+1}=O(2^{n/3})\), even ignoring split
+counts. The unique positive root \(\rho\) of \(A(\rho)=1\) is simple. No
+root of \(1-A\) has smaller modulus, and equality in the triangle
+inequality forces the phases of \(z^3,z^4,z^5\) all to be zero, so no
+other root has the same modulus. Factoring the polynomial over its roots
+\(\alpha\) with multiplicity, the log term contributes
+\(\sum_\alpha\alpha^{-n}/(2n)\) for \(n>0\). Since \(A(2^{-1/3})>1\),
+\(\lambda=1/\rho>2^{1/3}\), so both error sources are exponentially
+smaller than the leading term claimed above. This counts the split
+family only; a complete forbidden-submatrix list remains open.
+
+\section{Pairwise chain separators}\label{pairwise-chain-separators}
+
+For any split pattern on \(C_{2k}\), let \(s_X,s_Y\) count split
+vertices on the two shores. The complete cover list above shows that
+deleting the bottom \(\varnothing\), the common port set \(P\), and the
+top \(U\) from the cover graph leaves one cycle, of length \[
+4k+2s_X+2s_Y.
+\] At an unsplit vertex its one port is also its representative;
+splitting it replaces that node by two ports and a representative,
+adding two cycle vertices. The maximal chains are exactly the \(2k\)
+private chains \(\varnothing<\{p_e\}<S_e<H_{q_e}<U\), and the chains
+through \(P\), one for each X-port and Y-port pair. Thus their total is
+\[
+2k+(k+s_X)(k+s_Y)
+\] in agreement with the exact finite audit.
+
+\textbf{Theorem (paper proof).} For every \(k\ge3\), every split pattern
+on \(C_{2k}\) has a \(P\)-chain separator for each incomparable pair.
+
+Let \(\Gamma\) be the cover graph after deleting \(\varnothing,P,U\). It
+is the cycle described above. Its X-side vertices are the ports and the
+representatives \(L_x\); its Y-side vertices are the representatives
+\(R_y\) and the high rows \(H_q\). The other vertices are the private
+rows \(S_e\). A \(P\)-chain selected by an X-port \(p_e\) and a Y-port
+\(q_f\) deletes the corresponding X segment \(\{\{p_e\},L_x\}\) and Y
+segment \(\{R_y,H_{q_f}\}\), with coincident elements counted once when
+a vertex is unsplit. Every X-side or Y-side vertex lies in a segment
+selectable from that side, and the two choices are independent.
+
+Take incomparable \(a,b\in\Gamma\), and consider the two open arcs
+between them. Each arc contains an X-side or Y-side vertex: an arc with
+none would either be a single cover edge or the two-edge path
+\(\{p_e\},S_e,H_{q_e}\), whose endpoints are comparable through \(P\).
+Because each arc has at least one side vertex, failure to find opposite-
+shore vertices on different arcs would mean both arcs contain vertices
+from only one and the same shore. Then every vertex group on the
+opposite shore would have to contain one of the two endpoints,
+impossible for \(k\ge3\). Choose the independent X- and Y-segments
+meeting these opposite arcs and combine them into one maximal chain
+through \(P\). It deletes an internal vertex from each arc; if a segment
+also contains a tested endpoint, retaining that endpoint still leaves
+the internal vertex deleted. The endpoints are retained, and
+\(\varnothing,P,U\) are deleted, so the two arcs are both broken and
+\(a,b\) are disconnected.
+
+The only incomparable pairs involving \(P\) are \(P,S_e\). Select the
+chain using the two ports of \(e\); it deletes both cover-neighbours of
+\(S_e\), leaving \(S_e\) isolated while retaining \(P\). The extremes
+\(\varnothing,U\) are comparable with every intent. This proves the
+claim. In particular, the one-split-per-shore family has separators for
+every \(k\ge2\): the theorem covers \(k\ge3\), and the exact \(C_4\)
+audit covers its sole relative placement.
+
+The exhaustive finite census finds failures in 5 of the 9 \(C_4\)
+orbits, with six incomparable pairs lacking separators. These are
+exactly the \(C_4\) patterns with no split on at least one shore.
+Equivalently, the exact finite classification at \(C_4\) is: every
+incomparable pair has a separator if and only if \(s_X,s_Y>0\). Four
+orbits pass and five fail; all six failing pairs lack even a \(P\)-chain
+separator. The audit checks all nine shore-preserving orbits and asserts
+this boundary. This is a finite computation, not a Lean theorem. The
+finite audit agrees with the theorem above on the checked sizes; it is
+not used in the proof.
+
+Combined with the width and deletion-minimality proofs above, the
+theorem gives infinitely many minimal obstructions that nevertheless
+pass the pairwise chain-separator test on every submatrix. For every
+\(k\ge3\), the full split-cycle matrix has width two and every
+incomparable pair has a separator by the theorem. Every proper submatrix
+has chain bags by deletion-minimality, so it has separators by the
+general necessary condition. Thus the test remains insufficient even
+when applied to all submatrices, in infinitely many sizes. More
+precisely, for every matrix order \(n\ge11\), all \(N_n\) members of the
+split-cycle family counted above have \(k\ge3\): the \(k=2\)
+construction has order at most ten. Consequently all
+\(N_n\sim\lambda^n/(2n)\) members at each such order pass the test on
+every submatrix.
+
+\section{Verification and
+limitations}\label{verification-and-limitations}
+
+The accompanying Lean 4.19.0 source \texttt{SplitCycles.lean} verifies
+the deepest-top obstruction for a finite list of rooted subtrees, the
+displayed seven-by-seven matrix's chordal bipartite incidence, exact
+intents, four connected blocks and impossibility of a suitable
+occurrence model. The model specifies ancestor transitivity, order of
+ancestors by depth and path closure; ordinary rooted trees satisfy these
+assumptions. \texttt{Separator.lean} verifies the abstract necessary
+separator implication for the rooted occurrence model. The ordinary-tree
+bridge, general split construction, all-size width and deletion proofs,
+orbit counting and asymptotic, and all-size separator sufficiency for
+this family are mathematical proofs, not end-to-end Lean theorems.
+
+The exact matrix audit independently checks all 16,383 proper
+submatrices of the seven-by-seven example and all 14 one-deletion bag
+certificates. It checks 80 labeled split patterns on four- and
+six-cycles, including 1,792 single deletions, and compares orbit counts
+through cycle length 14. The separate exhaustive separator audit checks
+the precise four-cycle boundary and corroborates the general theorem
+through cycle length 16, and the exactly-one-split-per-shore cases
+through cycle length 40. These computations do not substitute for the
+uniform arguments. The code and verification logs accompany this
+addendum. The manuscript and artifacts were prepared with substantial AI
+assistance; the work is unrefereed.
+
+\section{References}\label{references}
+
+{[}1{]} A. Bondarionok. \emph{Chain bags in concept lattices: a
+six-by-six obstruction and small-side classification}. Unrefereed
+preprint, 2026.
+\href{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-Obstructions}{Source
+and PDF}.
+
+{[}2{]} A. Berry and A. Sigayret. \emph{Dismantlable Lattices in the
+Mirror}. ICFCA 2013, LNAI 7880, 44--59.
+\href{https://doi.org/10.1007/978-3-642-38317-5_3}{doi:10.1007/978-3-642-38317-5\_3}.
+
+{[}3{]} F. Gavril. \emph{The intersection graphs of subtrees in trees
+are exactly the chordal graphs}. Journal of Combinatorial Theory B 16
+(1974), 47--56.
+\href{https://doi.org/10.1016/0095-8956(74)90094-X}{doi:10.1016/0095-8956(74)90094-X}.
+
+\end{document}

@@ -1,0 +1,7 @@
+7x7: chordal bipartite; 14 bag certificates; 16383 proper submatrices positive
+C4: 16 negative; 256 single deletions positive; shapes by split count: [1, 2, 3, 2, 1]
+C6: 64 negative; 1536 single deletions positive; shapes by split count: [1, 2, 4, 6, 4, 2, 1]
+C8: 51 shapes; orbit counts only
+C10: 136 shapes; orbit counts only
+C12: 414 shapes; orbit counts only
+C14: 1300 shapes; orbit counts only

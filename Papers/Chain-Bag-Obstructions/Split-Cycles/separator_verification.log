@@ -1,0 +1,28 @@
+C4: 9 orbits; intents 11..19; maximal chains 117; incomparable pairs 402; orbits with failures 5; pairs without separators 6; pairs without a P-chain separator 6; pairs with a separator 396
+  first failure: word (0, 0, 0, 0); incomparable pair (1, 2)
+C6: 20 orbits; intents 15..27; maximal chains 525; incomparable pairs 2184; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 2184
+C8: 51 orbits; intents 19..35; maximal chains 2244; incomparable pairs 10268; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 10268
+C10: 136 orbits; intents 23..43; maximal chains 9010; incomparable pairs 43680; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 43680
+C12: 414 orbits; intents 27..51; maximal chains 38502; incomparable pairs 194156; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 194156
+C14: 1300 orbits; intents 31..59; maximal chains 161525; incomparable pairs 838040; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 838040
+C16: 4371 orbits; intents 35..67; maximal chains 699360; incomparable pairs 3708632; orbits with failures 0; pairs without separators 0; pairs without a P-chain separator 0; pairs with a separator 3708632
+Exactly one split on each shore, in every relative placement:
+C4: 1 relative placements; 15 intent instances; 13 maximal chains; 42 incomparable pairs; 0 pairs without separators
+C6: 2 relative placements; 38 intent instances; 44 maximal chains; 170 incomparable pairs; 0 pairs without separators
+C8: 2 relative placements; 46 intent instances; 66 maximal chains; 284 incomparable pairs; 0 pairs without separators
+C10: 3 relative placements; 81 intent instances; 138 maximal chains; 639 incomparable pairs; 0 pairs without separators
+C12: 3 relative placements; 93 intent instances; 183 maximal chains; 894 incomparable pairs; 0 pairs without separators
+C14: 4 relative placements; 140 intent instances; 312 maximal chains; 1588 incomparable pairs; 0 pairs without separators
+C16: 4 relative placements; 156 intent instances; 388 maximal chains; 2040 incomparable pairs; 0 pairs without separators
+C18: 5 relative placements; 215 intent instances; 590 maximal chains; 3185 incomparable pairs; 0 pairs without separators
+C20: 5 relative placements; 235 intent instances; 705 maximal chains; 3890 incomparable pairs; 0 pairs without separators
+C22: 6 relative placements; 306 intent instances; 996 maximal chains; 5598 incomparable pairs; 0 pairs without separators
+C24: 6 relative placements; 330 intent instances; 1158 maximal chains; 6612 incomparable pairs; 0 pairs without separators
+C26: 7 relative placements; 413 intent instances; 1554 maximal chains; 8995 incomparable pairs; 0 pairs without separators
+C28: 7 relative placements; 441 intent instances; 1771 maximal chains; 10374 incomparable pairs; 0 pairs without separators
+C30: 8 relative placements; 536 intent instances; 2288 maximal chains; 13544 incomparable pairs; 0 pairs without separators
+C32: 8 relative placements; 568 intent instances; 2568 maximal chains; 15344 incomparable pairs; 0 pairs without separators
+C34: 9 relative placements; 675 intent instances; 3222 maximal chains; 19413 incomparable pairs; 0 pairs without separators
+C36: 9 relative placements; 711 intent instances; 3573 maximal chains; 21690 incomparable pairs; 0 pairs without separators
+C38: 10 relative placements; 830 intent instances; 4380 maximal chains; 26770 incomparable pairs; 0 pairs without separators
+C40: 10 relative placements; 870 intent instances; 4810 maximal chains; 29580 incomparable pairs; 0 pairs without separators

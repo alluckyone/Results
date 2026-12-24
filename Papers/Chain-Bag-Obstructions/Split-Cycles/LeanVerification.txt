@@ -1,0 +1,5 @@
+'SplitCycles.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitCycles.chordalBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitCycles.panel' depends on axioms: [propext]
+'SplitCycles.certificate' depends on axioms: [propext, Quot.sound]
+'SplitCycles.noChainBags' depends on axioms: [propext, Classical.choice, Quot.sound]
