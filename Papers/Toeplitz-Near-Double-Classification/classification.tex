@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Hamiltonicity and Spanning Cycle Covers for the Two-Jump Toeplitz Family $(a,2a-1)$}
+\author{Aliaksei Bondarionok}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every integer $a\ge4$ and every positive order $n$, we classify the finite ordinary-difference Toeplitz graph $T_n(a,2a-1)$ as Hamiltonian, admitting a spanning $2$-factor but no Hamiltonian cycle, or admitting no spanning $2$-factor. The classification is uniform in $a$ and gives sharp eventual Hamiltonicity thresholds on eligible orders. The proof reduces a residue-column representation to a finite exact connectivity transfer, with a certified repeated state-set reduction to 507 words. Independent implementations in JavaScript and Lean 4 reproduce the finite computation; the coordinate translation and arithmetic reduction are also proved in Lean. The full connectivity-transfer correctness argument is a mathematical proof, not an end-to-end kernel-checked theorem. A separate construction and lower bound give the exact minimum number of cycles in every non-Hamiltonian gap order. In particular these minima are unbounded.
+\end{abstract}
+
+\section{Definitions and results}
+
+For positive integers $a<b$ and $n$, let $T_n(a,b)$ have vertex set $\{0,\ldots,n-1\}$ and edges $\{v,w\}$ exactly when $|v-w|\in\{a,b\}$. Differences are ordinary, not circular. A spanning $2$-factor is an undirected simple spanning subgraph of degree exactly two at each vertex, thus a disjoint union of cycles; it is Hamiltonian exactly when it has one component. Call an order a \emph{gap} if the graph has a spanning $2$-factor but no Hamiltonian cycle.
+
+\begin{theorem}\label{thm:class}
+Let $a\ge4$, $b=2a-1$, and $L=a+b=3a-1$. For $n\ge1$, $T_n(a,b)$ is Hamiltonian if and only if at least one of the following holds:
+\begin{enumerate}
+\item $n=L$;
+\item $a$ is odd, $n$ is even, $n>3b$, and $n\ne3b+c$ for any odd $c$ with $5\le c\le a-2$;
+\item $a$ is even and either $n\ge4b$, $n\in\{3b+1,3b+3\}$, or $n=3b+c$ for an even $c$ with $a\le c<b$.
+\end{enumerate}
+The gap orders are exactly $n=3b+c$ with $c$ odd and
+\[
+5\le c\le
+\begin{cases}
+a-2,&a\text{ odd},\\
+2a-3,&a\text{ even}.
+\end{cases}
+\]
+Every other non-Hamiltonian positive order has no spanning $2$-factor.
+\end{theorem}
+
+\begin{corollary}
+The smallest threshold from which every order is Hamiltonian for even $a$ is $4b-1$. For odd $a$ the smallest \emph{even} threshold from which every even order is Hamiltonian is $28$ at $a=5$, and $7a-3$ for $a\ge7$. No odd order is Hamiltonian when $a$ is odd.
+\end{corollary}
+\begin{proof}
+Read off the last excluded eligible order in Theorem~\ref{thm:class}. For even $a$, the last gap has $c=2a-3$, hence order $4b-2$. For odd $a\ge7$, the last gap has $c=a-2$, hence order $7a-5$. For $a=5$ there is no gap and the final excluded even order is $26$.
+\end{proof}
+
+\begin{theorem}\label{thm:min}
+For any gap order of Theorem~\ref{thm:class}, the minimum number of components in a spanning $2$-factor is
+\[
+ m(a,c)=
+ \begin{cases}
+ (c-1)/2,&a\text{ odd},\\
+ \min\{(c-1)/2,(2a-c+1)/2\},&a\text{ even}.
+ \end{cases}
+\]
+For example $T_{376}(54,107)$ requires at least $27$ cycles, and this bound is attained. The minima are unbounded as $a$ varies.
+\end{theorem}
+
+\paragraph{Prior work and scope.}
+The classical study of two-stripe Toeplitz graphs includes van Dal et al.~\cite{vand}, Heuberger~\cite{heu}, and the eventual existence theorems of L\"owenstein, Rautenbach and Sot\'ak~\cite{lrs}. In particular the last work proves eventual Hamiltonicity of every coprime two-jump distance graph on the parity-eligible orders; eventual existence in our subfamily is not new. Heuberger's congruence-class discussion concerns a different route to this eventual question. White, Guy and Scheidler~\cite{white} study the same cycles as difference necklaces, provide a gluing lemma and tables for small pairs, and establish transfer-based enumeration results. Neither the transfer technique itself nor the gluing operation is claimed to be new. The contribution here is the exact uniform all-orders trichotomy, sharp thresholds, and sharp cycle-count minima for the specific family $b=2a-1$. No claim is made about the entire congruence family $b\equiv-1\pmod{2a}$, general Hamiltonian-cycle complexity, or $\mathrm{P}$ versus $\mathrm{NP}$.
+
+\section{Residue columns}
+
+Since $\gcd(a,L)=1$, the residues modulo $L$ in successive steps of $a$ form a cycle. More explicitly, in the present family their cyclic order is the triples
+\[
+ (x,x+a,x+2a),\quad x=0,\ldots,a-2,
+ \qquad (a-1,2a-1).
+\]
+This visits each residue exactly once. The wrap (reduction by $L$) occurs exactly on the third seam of each triple and the second seam of the final pair.
+
+For a residue $r$, its column consists of labels $r+pL$ for $p\ge0$ with $r+pL<n$. Put $n=qL+s$, $0\le s<L$. The height is $q+[r<s]$. On a forward seam from residue $r$ to $r'=r+a\pmod L$, an edge between rows $p$ and $p'$ exists precisely if
+\[
+ p'=p\ \text{or}\ p'=p-1\quad(r+a<L),
+ \qquad
+ p'=p\ \text{or}\ p'=p+1\quad(r+a\ge L).
+\]
+Only rows inside the actual columns are allowed. Indeed the forward label difference is either $a$ or $-b$; conversely, both kinds of original edge appear on a forward or backward seam. This is an exact graph isomorphism in the stated coordinates, not a relaxation or an added wrap edge.
+
+If $0<n<L$, vertex $0$ has degree zero when $n\le a-1$, and otherwise vertex $a-1$ has degree at most one. Hence no spanning $2$-factor exists.
+
+Now suppose $L\le n<6b=4L-2$. Then $q\in\{1,2,3\}$. Write $s=ja+t$, $0\le j\le2$, $0\le t<a$, and $u=a-1-t$. Necessarily $t+u\ge3$, and $u\ge1$ if $j=2$. Define triple types $T$ and $U$ whose $i$th heights ($i=0,1,2$) are
+\[
+ h_i(T)=q+[i\le j],\qquad h_i(U)=q+[i<j].
+\]
+The final pair $P$ has heights $q+[0<j]$, $q+[1<j]$. Thus the column word is $T^t U^u P$. The wraps are $001$ on triples and $01$ on the pair, where a bit describes the seam leaving the corresponding column. The first $t$ triples have $x<t$ and the remaining ones have $x\ge t$, proving the word identity for every parameter. For the transfer below we rotate it to $P T^t U^u$.
+
+\section{A finite exact transfer}
+
+We describe the finite certificate, including the exact state semantics. The anchor column is the first column of $P$. Initialize by selecting an arbitrary subset of the edges between the anchor and second column of $P$. Keep the degrees and connectivity partition of all vertices in these two columns. The initial retired-component count is zero. A state consists of these data on the anchor and current column, and a count of components that no longer meet either column, capped at two. Partitions are represented canonically by assigning labels in order of first occurrence.
+
+At a forward step, introduce the next column and enumerate \emph{all} subsets of seam edges. Retain only choices for which every vertex of the current column has degree exactly two after adding the new edges. Obtain the new partition by merging blocks along selected edges, preserving all previously known connections. Forget the old current column and increment the retired-component count for each block that disappears. The anchor is not forgotten. At the final seam to the anchor, enumerate all edge subsets for which both remaining columns reach degree two, merge their blocks, and count surviving blocks. A completed selection is a spanning $2$-factor; it is Hamiltonian precisely if the retired count is zero and the final partition has one block. Since a retired component has no edge to a future column or the anchor, capping this count at two does not affect either verdict.
+
+The transfer is exact in both directions by induction on the processed seams. Every partial edge selection induces its computed state, and every accepted transition extends the partial selection by actual available edges. Forgotten vertices have their complete degree and a disappearing component can never later reappear. Thus two partial selections with identical state have the same possible completions and the same Hamiltonian-versus-factor verdict. Because there are at most four rows per column and the two retained columns are distinct, the state space is finite independently of $a$.
+
+\paragraph{Finite certificate.}
+For each $(q,j)$, let $S_0$ be the initialized set of states and let $F,G$ apply one $T,U$ triple respectively. Include the height of the current column in the state of each set. A triple is processed by introducing its first column through a wrap seam, then introducing its other two through nonwrap seams. The final seam is a wrap to the anchor. Direct exact state-set comparisons certify
+\[
+ F^6(S_0)=F^8(S_0),\qquad
+ G^6(F^t(S_0))=G^8(F^t(S_0))\quad(0\le t<8).
+\]
+Both sets in each equality have the same current-column height. These are equalities of the full canonical state sets, not just their sizes or verdicts. Therefore iteration from exponent six has period two; every exponent $x$ may be replaced by $x$ for $x<6$, or $6+(x\bmod2)$ otherwise. This replacement preserves the validity restrictions and all tests in Table~\ref{tab:rules}. The finite certificate evaluates all $t,u\in\{0,\ldots,7\}$ with $t+u\ge3$ and $u>0$ for $j=2$. There are 507 such words across the nine cases. Full source in the supplement computes all state sets and compares them without relying on precomputed verdicts.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Case & Hamiltonian & Gap (otherwise no factor)\\
+\midrule
+$q=1$ & $j=0,\ t=0$ & never\\
+$(q,j)=(2,0)$ & $t=0$ or $t=2$ or $u=0$ & $t\ge4$ even, $u\ge1$\\
+$(q,j)=(2,1)$ & $t$ odd or $u=1$ & $t$ even, $u\ge3$ odd\\
+$(q,j)=(3,1)$ & $t$ odd or $u$ odd & never\\
+$(2,2),(3,0),(3,2)$ & $t$ even or $u$ even & never\\
+\bottomrule
+\end{tabular}
+\caption{Exact verdicts for the column words.}
+\label{tab:rules}
+\end{table}
+
+Two independently executed programs, one in JavaScript and one written in Lean 4, both reproduce the table and the period equalities. The maximum number of states in any checked terminal set is 2217. The per-case word counts are 58 for $j=0,1$ and 53 for $j=2$. The reduction to a finite table, and not the bounded graph samples, is what makes the proof uniform.
+
+\section{Classification at every order}
+
+Substitute $n=qL+ja+t$ and $a=t+u+1$ into Table~\ref{tab:rules}. For example, when $q=2,j=0$, we have $n=3b+t+1$. Its gap condition is $t\ge4$ even and $u\ge1$, yielding odd $c=t+1\ge5$ with $c\le a-1$; when $a$ is odd the upper bound sharpens to $a-2$ by parity. When $q=2,j=1$, the gap condition is $t$ even and $u$ odd, $u\ge3$, which forces even $a$ and gives $c=a+1+t$ with $a+1\le c\le 2a-3$. These two ranges combine as in Theorem~\ref{thm:class}. The other entries are the listed Hamiltonian conditions by the same substitution. The companion Lean theorem \texttt{table\_to\_claim} checks every arithmetic branch, without bounding $a$, $t$, or $u$.
+
+For larger orders, use the gluing result of White, Guy and Scheidler~\cite[Lemma 2.3]{white}: two difference necklaces with jumps $a,b$ and $a\ge2$ can be spliced into one of summed order. In our special case this follows directly from the forced edge $\{0,a\}$ in the second tour and $\{m-b,m-b+a\}$ in the first tour of order $m$ (the latter endpoint is $m-a+1$ and has only the two available neighbors in the graph). Remove both edges after translating the second tour by $m$ and join the two pairs at distance $b$. The result is a single cycle.
+
+By the table, $L$ is Hamiltonian and every parity-eligible order in $[4b,4b+L)$ is Hamiltonian. This interval is below $6b$. When $a$ is even there is no parity restriction, and adding $L$ covers every order beyond the window. When $a$ is odd, both jumps are odd, so every cycle in a spanning factor is even and odd orders admit no factor; $L$ is even, so addition of $L$ covers every even order beyond the window. Together with the finite-order classification this proves Theorem~\ref{thm:class}.
+
+\section{Sharp minimum component counts}
+
+We give an elementary argument for Theorem~\ref{thm:min} on the gap orders already identified. Write $c-1=ja+t$ and $u=a-1-t$. For $j=0$ the word of heights is
+\[
+ (322)^t(222)^u22,\qquad t\ge4\text{ even},\quad u\ge1;
+\]
+for $j=1$ it is
+\[
+ (332)^t(322)^u32,\qquad t\ge0\text{ even},\quad u\ge3\text{ odd}.
+\]
+Here a digit is a column height, and wraps remain $001$ and $01$. The second case occurs only for even $a$.
+
+Let $x_i$ count selected edges across seam $i$, and $h_i$ be its source height. Since the factor is degree two,
+\[
+ x_{i-1}+x_i=2h_i.
+\]
+Write $z$ for the final seam count (entering the first triple or pair). If $a$ is even, the cyclic word length $3a-1$ is odd, so the system has at most one solution: the difference of two solutions alternates sign around an odd cycle. The constructions below show a solution with $z=2$.
+
+If $a$ is odd, only the first word occurs, with $u$ even and at least two. The first $322$ triple has first seam count $6-z$, at most four, hence $z\ge2$. After the even number of $322$ triples, the first $222$ triple has counts $(4-z,z,4-z)$; its middle seam has capacity three, so $z\le3$. If $z=3$, two consecutive $222$ triples have counts $(1,3,1)$ and $(3,1,3)$. The full middle nonwrap seam of the first triple gives incoming degrees $(2,1)$ at its last column. The outgoing wrap singleton must therefore leave row 1 and enter row 1 of the following height-two column. But the full outgoing nonwrap seam from that following column requires incoming degrees $(1,0)$, a contradiction. Thus $z=2$ in every factor.
+
+The seam counts consequently alternate $(4,0,4)$ and $(2,2,2)$ on successive $322$ triples. They are $(2,2,2)$ on $222$ triples and $(4,2,2)$ on the prefix $332$ triples. Both final pairs have counts $(2,2)$. Hence there are exactly $t/2$ empty seams in the first word or $(u+1)/2$ in the second. Removing those seams separates nonempty consecutive intervals of columns. Each interval must have at least one cycle in any spanning factor, giving the lower bound.
+
+\paragraph{Attainment.}
+The following explicit local edge templates provide factors meeting the lower bound. In Table~\ref{tab:templates}, a string such as $21$ means the edge from row $2$ of a column to row $1$ of its successor. The digit strings in the two boundary-degree columns specify incoming degrees at the starting and ending columns, respectively. Each block includes its outgoing seam into the first column of the following block. The last seam in each block wraps; all others do not.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llllll}
+\toprule
+Block & Heights (incl. next) & In & Out & Seams (in order)\\
+\midrule
+$A$ & 3223 & 101 & 121 & $00,10,11,21\mid\varnothing\mid00,01,11,12$\\
+$B$ & 3223 & 121 & 101 & $00,21\mid00,11\mid00,12$\\
+$B'$ & 3222 & 121 & 11 & $00,21\mid00,11\mid00,11$\\
+$C$ & 2222 & 11 & 11 & $00,11\mid00,11\mid00,11$\\
+$D$ & 3323 & 110 & 110 & $00,11,21,22\mid00,21\mid00,11$\\
+$D'$ & 3323 & 110 & 101 & $00,11,21,22\mid00,21\mid00,12$\\
+$P_{22}$ & 223 & 11 & 101 & $00,11\mid00,12$\\
+$P_{32d}$ & 323 & 121 & 110 & $00,21\mid00,11$\\
+$P_{32a}$ & 323 & 121 & 101 & $00,21\mid00,12$\\
+\bottomrule
+\end{tabular}
+\caption{Nine finite local templates for attaining the minimum.}
+\label{tab:templates}
+\end{table}
+
+For $j=0$, use $(AB)^{t/2-1} AB' C^uP_{22}$. For $j=1,t>0$, use $D^{t-1}D'(AB)^{(u-1)/2}AP_{32d}$; for $j=1,t=0$, use $(AB)^{(u-1)/2}AP_{32a}$. Every adjacent pair has matching boundary degree data, including the last-to-first seam. Each template gives degree two to interior vertices, contributes exactly the needed degree on the starting column and the listed degree on the ending column, and uses only permitted row pairs. Direct inspection of the finite edge lists gives two disjoint paths in each template: for $A$ one path joins the two available endpoints of the starting boundary and another joins the two of the ending boundary; for every other template each path joins a starting endpoint to an ending endpoint. Vertices with no residual degree on a boundary are already saturated by the neighboring template. Therefore each interval between empty seams consists of two rails joined at both ends, giving one cycle. The lower bounds are attained. Since $t=c-1$ for $j=0$ and $u=2a-c$ for $j=1$, the formula follows. Choosing even $a\ge6$ and $c=a+1$ gives minimum $a/2$, proving unboundedness.
+
+\section{Reproducibility and verification scope}
+
+The supplement contains a standalone JavaScript exact transfer, a separately implemented Lean 4.19 executable transfer, the Lean proof files, and small construction checks. Both transfers cover all 507 reduced words with exact set equality. The JavaScript test additionally compares the table and closed formulas at 1,124,711 parameter choices and the literal residue transfer at 836 graph orders. The local path templates and the literal construction were also independently checked on 6,049 gap orders ($a\le130$), with 3,642,770 selected edges and no failed degree, adjacency or component tests. Those bounded checks are corroboration rather than the proofs of the infinite claims.
+
+The Lean proof files use the ordinary-difference adjacency predicate and the exact degree-two predicate from the earlier verification library (included here). In particular, \texttt{edge\_seams} proves both directions of the adjacency translation; \texttt{coord\_roundtrip}, \texttt{coord\_inverse}, \texttt{height}, \texttt{threshold} and the residue successor results prove the coordinate and height claims. \texttt{belowL\_no\_factor} handles positive small orders, \texttt{table\_to\_claim} handles all arithmetic branches, and \texttt{two\_orbit\_reduction} proves the generic periodic reduction from explicit state-set equalities. The checks of the concrete finite transfer are executable computations, not kernel-checked proofs of its semantic correctness. The transfer induction, gluing and the minimum-component construction are paper proofs; the full theorem is not advertised as end-to-end Lean formalized. No claim relies on a custom axiom, proof placeholder or a bounded enumeration alone.
+
+This is an unrefereed preprint. AI-assisted mathematical exploration, implementation, drafting, and verification were used.
+
+\begin{thebibliography}{9}
+\bibitem{vand} R. van Dal, G. Tijssen, Z. Tuza, J. A. A. van der Veen, C. Zamfirescu, and T. Zamfirescu, Hamiltonian properties of Toeplitz graphs, \emph{Discrete Math.} 159 (1996), 69--81. \href{https://doi.org/10.1016/0012-365X(95)00111-9}{DOI}.
+\bibitem{heu} C. Heuberger, On Hamiltonian Toeplitz graphs, \emph{Discrete Math.} 245 (2002), 107--125. \href{https://doi.org/10.1016/S0012-365X(01)00136-4}{DOI}.
+\bibitem{lrs} C. L\"owenstein, D. Rautenbach, and R. Sot\'ak, On Hamiltonian paths and cycles in sufficiently large distance graphs, \emph{Discrete Mathematics \& Theoretical Computer Science} 16:1 (2014), 7--30. \href{https://doi.org/10.46298/dmtcs.1261}{DOI}.
+\bibitem{white} E. White, R. K. Guy, and R. Scheidler, Difference necklaces, \emph{J. Integer Sequences} 25 (2022), Article 22.5.3. \href{https://arxiv.org/abs/2006.15250}{arXiv:2006.15250}.
+\end{thebibliography}
+\end{document}

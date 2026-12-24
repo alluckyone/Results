@@ -1,0 +1,10 @@
+q=1, j=0: t period 6/2 and all u periods 6/2; 58 verdicts, max states 1
+q=1, j=1: t period 6/2 and all u periods 6/2; 58 verdicts, max states 2
+q=1, j=2: t period 6/2 and all u periods 6/2; 53 verdicts, max states 8
+q=2, j=0: t period 6/2 and all u periods 6/2; 58 verdicts, max states 17
+q=2, j=1: t period 6/2 and all u periods 6/2; 58 verdicts, max states 74
+q=2, j=2: t period 6/2 and all u periods 6/2; 53 verdicts, max states 133
+q=3, j=0: t period 6/2 and all u periods 6/2; 58 verdicts, max states 369
+q=3, j=1: t period 6/2 and all u periods 6/2; 58 verdicts, max states 1252
+q=3, j=2: t period 6/2 and all u periods 6/2; 53 verdicts, max states 2217
+All 507 reduced words checked.
