@@ -1,0 +1,38 @@
+'ChainBags.NPCompleteness.clique_common_bag' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.peo_chordal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.peo_subear_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.hasTreeBagDecomp_iff_hasPEOSandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.hasPEOSandwich_imp_hasChordalSandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.chordalBipartite_of_gammaFree' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.proper_intent_card_le_row_weight' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.intent_chain_length_le_row_weight_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.nodup_small_subsets_le_sumChooseLe' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.sat123_iff_sat3_padFormula' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.sat3Indexed_iff_nae3Sat_toNAE' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.nae3Sat_iff_betweenness_toBetweenness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.dL_ultrametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.dL_four_quartets_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.betweenness_iff_tcg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.exists_cover_walk' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.meetSemilattice_matrixChainBags_iff' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.phatLe_isPoset' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.phatInf_spec' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.coloredGraph_tcg_iff_phat_posetChainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.phatMatrix_gammaFree' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.phatMatrix_chordalBipartite' depends on axioms: [propext, Quot.sound]
+'ChainBags.NPCompleteness.coloredGraph_tcg_iff_phatMatrix_chainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.NPCompleteness.sat3Indexed_iff_matrixChainBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.sat3_iff_matrixChainBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.NPCompleteness.sat123_iff_matrixChainBags' depends on axioms: [propext, Classical.choice, Quot.sound]

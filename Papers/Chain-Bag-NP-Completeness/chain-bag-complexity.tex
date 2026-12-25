@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CB}{\textsc{Chain-Bags}}
+\newcommand{\TCG}{\textsc{TCG}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\sep}{\mathsf{s}}
+\newcommand{\vertx}{\mathsf{v}}
+\newcommand{\capx}{\mathsf{e}}
+\title{NP-Completeness of Chain-Bag Recognition\protect\\ on Totally Balanced Matrices}
+\author{Aliaksei Bondarionok}
+\date{25 December 2026 \quad (unrefereed preprint, version 1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a binary matrix, consider the lattice of all intersections of its rows, including the empty intersection, ordered by inclusion. We ask whether its undirected cover graph has a tree decomposition in which each bag is a chain of the lattice. We prove NP-completeness even for square matrices equipped with a $\Gamma$-free ordering, hence even on chordal bipartite incidence graphs. The reduction lifts a properly vertex-colored graph to a lattice with separator elements and edge elements, and uses the lattice's principal ideals as rows. The construction has $k+1+|V|+|E|$ lattice elements for $k$ colors and height at most $2k+1$. It transfers hardness for every level $\mathrm{W}[t]$, $t\ge1$, to the height parameter. We also give XP bounds by height and maximum row weight. The accompanying Lean 4.19 development checks the reduction equivalences, including a separate reduction from Boolean 3-SAT, and the chordal bipartite property; complexity bounds are mathematical arguments.
+\end{abstract}
+
+\section{Problem and context}
+Let $A$ be an $m\times n$ binary matrix; identify each row with its support in $[n]$. Its intents are the intersections of arbitrary sets of rows, with $[n]$ the intersection of no rows. Write $P=\mathcal I(A)$ for this lattice, $H(P)$ for its undirected Hasse cover graph, and $C(P)$ for the graph joining distinct comparable elements. A chain-bag decomposition is a finite tree decomposition of $H(P)$ in which each bag is a chain of $P$. In particular, each vertex occurs in a nonempty connected subtree, and each cover edge has both endpoints in some bag.
+
+A chordal graph has no induced cycle of length at least four. A bipartite graph is chordal bipartite if it has no induced cycle of length at least six. A matrix is $\Gamma$-free in given row and column orders if it contains no ordered submatrix $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. The totally balanced matrices are precisely the matrices admitting such orders, equivalently matrices with chordal bipartite incidence graphs \cite{hks,berry}. 
+
+The general graph sandwich framework is classical \cite{gks}; the chordal sandwich problem asks whether a required edge set can be extended to a chordal graph using only permitted edges. Our restriction is that the required and permitted graphs are respectively the cover and comparability graphs of \emph{one} intent lattice of a chordal bipartite matrix. Chordal bipartite contexts have dismantlable concept lattices \cite{berry}, but dismantlability is not the chain-bag condition. Neither general chordal sandwich hardness nor dismantlability alone establishes the restricted complexity considered here.
+
+\begin{lemma}\label{lem:sandwich}
+A finite poset $P$ admits a chain-bag decomposition if and only if a chordal graph $D$ satisfies
+\[
+             H(P)\subseteq D\subseteq C(P).
+\]
+\end{lemma}
+\begin{proof}
+Make two vertices adjacent when their occurrence subtrees intersect. The resulting subtree intersection graph is chordal \cite{gavril}; it contains the cover graph and has only comparable edges. Conversely, a chordal graph has a tree decomposition into cliques (a clique tree, componentwise if disconnected). Its bags are chains when all its edges are comparable. The same equivalence applies to tree decompositions with properly colored bags and chordal completions using only edges between different colors.
+\end{proof}
+
+\section{A polynomial reduction}
+The source problem is triangulating colored graphs (\TCG): given a proper coloring $c:V\to\{0,\dots,k-1\}$ of a simple graph $G=(V,E)$, decide whether there exists a chordal supergraph on $V$ still properly colored by $c$. This is NP-complete, and its parameterization by the number of colors is hard for every $\mathrm{W}[t]$, $t\ge1$ \cite{bfhww}. We may relabel to remove unused colors.
+
+\subsection{The lattice lift}
+Orient each edge $uv$ from lower to higher color. Define a set $P_G$ consisting of separators $\sep_i$ ($0\le i\le k$), vertex elements $\vertx_u$ ($u\in V$), and edge elements $\capx_{uv}$ ($uv\in E$, oriented as above). Its size is $q=k+1+|V|+|E|$. Assign levels $L,U$ and optional endpoints $a,b$ by
+\[
+\begin{array}{c|cccc}
+x&L(x)&U(x)&a(x)&b(x)\\\hline
+\sep_i&i&i&-&-\\
+\vertx_u&c(u)&c(u)+1&u&u\\
+\capx_{uv}&c(u)&c(v)+1&u&v
+\end{array}
+\]
+A dash denotes no endpoint. Define $x\le y$ if
+\begin{equation}\label{eq:order}
+ U(x)\le L(y),\quad\text{or }b(x)=a(y)\text{ is a vertex},\quad
+ \text{or } x=y\text{ is an edge element}.
+\end{equation}
+The three clauses are disjoined. In particular, $\vertx_u<\capx_{uv}<\vertx_v$, even if the colors are not consecutive.
+
+\begin{lemma}\label{lem:lattice}
+The relation \eqref{eq:order} is a lattice order with top $\sep_k$ and bottom $\sep_0$. Its height (maximum number of elements of a chain) is at most $2k+1$.
+\end{lemma}
+\begin{proof}
+Reflexivity follows from the separator, vertex and edge clauses respectively. Define a rank bound $\rho(\sep_i)=2i$, $\rho(\vertx_u)=2c(u)+1$, $\rho(\capx_{uv})=2c(u)+2$. Strict comparisons under any clause increase $\rho$: for the first clause use $2L(x)\le\rho(x)\le2U(x)$, with strict inequalities for nonseparators; for the second, use the strictly increasing colors of oriented edges. Thus antisymmetry holds. For transitivity, equality cases are immediate. Two level comparisons compose as $U(x)\le L(y)\le U(y)\le L(z)$. In an endpoint comparison $x\le y$ at vertex $w$, $U(x)=c(w)+1$, $L(y)=c(w)$; combining with a level comparison on either side gives a level comparison, since nonseparator levels differ by at least one. Two endpoint comparisons compose by the same endpoint when the middle element is a vertex; when it is an edge, its endpoints have increasing colors, yielding a level comparison. The extrema follow from the levels. All ranks lie between $0$ and $2k$.
+
+For a meet of comparable elements take the smaller. For incomparable $x,y$, the common lower bounds that use the level clause on both sides are below $\sep_{\min(L(x),L(y))}$. Every remaining common lower bound is below $\vertx_{a(x)}$ or $\vertx_{a(y)}$, provided the indicated endpoint exists and its vertex element is itself a common lower bound. Indeed, an endpoint comparison factors through that vertex. Two distinct indicated vertex elements cannot both be common lower bounds: each would then need its color strictly less than the other's color, by \eqref{eq:order}. If one such element exists, its color is the smaller lower level (or both levels coincide and the endpoints agree), so it also dominates the displayed separator. Otherwise the separator is the meet. A finite meet-semilattice with top is a lattice, by taking the meet of common upper bounds.
+\end{proof}
+When all colors occur, taking one vertex of each color interleaved with the separators gives height exactly $2k+1$. The order need not be graded.
+
+\subsection{A restricted sandwich}
+\begin{lemma}\label{lem:lift}
+$G$ has a properly colored chordal completion if and only if $H(P_G)$ has a chordal completion contained in $C(P_G)$.
+\end{lemma}
+\begin{proof}
+For the forward implication let $D_G$ be such a completion. On $P_G$, add all comparable edges incident to separators, the edges of $D_G$ between vertex elements, and the two endpoint edges incident to each edge element. These are comparable edges. Every cover with two nonseparator endpoints must come from an endpoint match: a strict level comparison of nonseparators factors through a separator, and an endpoint match of two edge elements factors through a vertex element. Thus all cover edges are present.
+
+Eliminate all edge elements first, then the vertex elements in a perfect elimination order of $D_G$, then the separators in any order. For $\capx_{uv}$ its remaining neighbors are its two endpoints and the comparable separators. The endpoints are adjacent, and each such separator lies below both endpoints or above both; those separators form a clique joined to both. For a vertex element, the surviving vertex neighbors form a clique by the chosen order; every separator is comparable with every vertex element, and the separators form a clique. The order is therefore perfect.
+
+For the converse let $D$ be a chordal sandwich. The induced graph on vertex elements is chordal and properly colored, since distinct same-color vertices are incomparable. For every oriented edge $uv$, both $\vertx_u<\capx_{uv}$ and $\capx_{uv}<\vertx_v$ are covers. To see this from \eqref{eq:order}, an intervening separator is precluded by the endpoint levels; an intervening nonseparator would need an endpoint match at $u$ or $v$, or a level comparison, which cannot fit strictly between the corresponding vertex and the edge element. There is also a saturated cover path from $\vertx_u$ through $\sep_{c(u)+1},\dots,\sep_{c(v)}$ to $\vertx_v$: where a separator gap has vertices of that color, replace its step by two covers via one such vertex (or just use the cover itself when the color is vacant). Every internal vertex of this path is incomparable to $\capx_{uv}$ by \eqref{eq:order}. If the edge $\vertx_u\vertx_v$ were absent in $D$, a shortest path in the induced graph on the alternate path's vertices would have length at least two, and with $\capx_{uv}$ would give an induced cycle of length at least four. This contradicts chordality. Thus the induced graph contains $G$.
+\end{proof}
+
+\subsection{The incidence matrix}
+Let $A_G[r,x]=1$ exactly when $x\le r$ in $P_G$. Each row is a principal ideal. Because intersections of principal ideals are principal ideals of meets (and the empty intersection is the ideal of the top), the intent lattice of $A_G$ is isomorphic to $P_G$: the map $r\mapsto\downarrow r$ is injective and preserves and reflects inclusion. The output is an explicit $q\times q$ matrix.
+
+\begin{lemma}\label{lem:gamma}
+Order rows by increasing $L(r)$, and columns by decreasing $U(x)$, using any fixed distinct element indices to break ties. Then $A_G$ is $\Gamma$-free.
+\end{lemma}
+\begin{proof}
+Suppose $r_1,r_2$ and $x_1,x_2$ are in the specified orders and $x_1\le r_1$, $x_2\le r_1$, $x_1\le r_2$. Thus $L(r_1)\le L(r_2)$ and $U(x_1)\ge U(x_2)$. We show $x_2\le r_2$. If $U(x_2)\le L(r_1)$, the first clause gives the conclusion. Otherwise $x_2\le r_1$ is exceptional.
+
+If $x_2=r_1$ is an edge element, every distinct element below it has strictly smaller upper level: the level clause is bounded by its lower level, and an endpoint match has upper level $c(a(r_1))+1<U(r_1)$. This contradicts $U(x_1)\ge U(x_2)$ and $x_1\ne x_2$. In the remaining case $b(x_2)=a(r_1)=w$ and $U(x_2)=c(w)+1$. If $L(r_2)\ge c(w)+1$ we are done. Otherwise $L(r_2)=L(r_1)=c(w)$. The comparisons $x_1\le r_i$ cannot be level comparisons. Neither can be an edge equality: an edge with lower level $c(w)$ has strictly larger upper level than $c(w)+1$, and cannot be below a distinct row of that lower level. Hence both match the same vertex $b(x_1)=a(r_1)=a(r_2)=w$. It follows that $b(x_2)=a(r_2)$ as required.
+
+For completeness, an induced incidence cycle of length at least six would contradict $\Gamma$-freeness: use its earliest row, the earlier and later of its two cycle columns, and the other cycle row adjacent to the earlier column. The fourth entry is zero on the induced cycle. Thus the constructed matrix is chordal bipartite.
+\end{proof}
+
+\begin{theorem}\label{thm:np}
+$\CB$ is NP-complete on chordal bipartite binary matrices, even on square matrices supplied in a $\Gamma$-free ordering.
+\end{theorem}
+\begin{proof}
+The construction in Lemmas \ref{lem:lattice}--\ref{lem:gamma} gives the equivalence from \TCG{} by Lemma \ref{lem:sandwich}; $q=k+1+|V|+|E|$ after relabeling colors. The order test is elementary, and writing $q^2$ entries takes polynomial time.
+
+For NP membership, a classical characterization supplies a polynomial-time $\Gamma$-free ordering for chordal bipartite inputs \cite{hks}. Here is a direct polynomial bound on their number of intents. For a nonempty proper intent $I$, let $j$ be its earliest column in such an ordering. A nonempty collection of generating rows all contains $j$. Among rows containing $j$, the suffix supports on columns $j,j+1,\dots,n$ are nested increasingly by row order, since the forbidden pattern would violate nesting. The intersection of the chosen suffix supports equals the smallest chosen suffix. Since $I$ has nothing before $j$, it is exactly this suffix. Each incidence entry $(r,j)$ therefore generates at most one candidate; the full and empty intents may be added separately. Consequently
+\[
+                |\mathcal I(A)|\le |E(B(A))|+2,
+\]
+where $B(A)$ is the incidence graph. One can enumerate candidates and test closure by intersection of all rows containing the candidate, including the empty intersection convention. Compute cover and comparability edges by inclusion tests. A proposed chordal sandwich with a perfect elimination order is polynomial in this size and verifiable in polynomial time. This proves membership, including for the ordered subclass.
+\end{proof}
+
+\section{Parameterized consequences}
+\begin{corollary}
+For each integer $t\ge1$, $\CB$ on chordal bipartite matrices is $\mathrm W[t]$-hard when parameterized by intent-lattice height $h$.
+\end{corollary}
+\begin{proof}
+The parameterized hardness of \TCG{} by its number $k$ of colors is established in \cite{bfhww} (the conference/technical-report treatment also gives the proper-coloring reduction). Our construction is polynomial and has $h\le2k+1$ by Lemma \ref{lem:lattice}. It is thus a parameterized reduction. This conclusion is about height, not row weight.
+\end{proof}
+\begin{theorem}
+On chordal bipartite inputs, $\CB$ belongs to XP parameterized by $h$ or by maximum row weight $r$.
+\end{theorem}
+\begin{proof}
+Write $N=|P|$. There are at most $\sum_{j=0}^h\binom Nj=N^{O(h)}$ possible chain bags. For a chain $S$ and a connected component $K$ of $H(P)-S$ with $N_{H(P)}(K)=S$, consider feasibility of a decomposition of $H(P)[S\cup K]$ with a distinguished bag containing $S$. For a nonempty $K$, choose a chain $X$ with $S\subseteq X\subseteq S\cup K$ and $X\cap K\ne\varnothing$. For each component $K'$ of $H(P)[K\setminus X]$ require feasibility with boundary $S'=N_{H(P)}(K')\subseteq X$. Such a $K'$ is a component of $H(P)-S'$. The base of the recurrence is an empty component. The smaller components give a terminating dynamic program.
+
+For necessity, the bags meeting a connected $K$ form a connected subtree. Its nearest bag to a distinguished bag containing $S$ also contains every $s\in S$, since each $s$ has a neighbor in $K$ and occurrence subtrees are connected. This yields $X$; restrict the original decomposition to each $S'\cup K'$, with the chosen bag as distinguished bag. For sufficiency, attach the distinguished bags of the feasible subproblems to $X$. The tree decomposition conditions follow by the boundary equality. Start with $S=\varnothing$ and each component of the cover graph. All states and choices can be enumerated in $N^{O(h)}$ time with polynomial overhead, so the polynomial intent bound proves XP in $h$.
+
+If each row has weight at most $r$, each proper intent has size at most $r$ and $N\le1+\sum_{j=0}^r\binom nj$; moreover a chain contains at most $r+1$ proper intents and possibly the top, so $h\le r+2$. The same algorithm has time polynomial in the input size for fixed $r$, bounded by $(m+n+2)^{O((r+1)^2)}$ in general.
+\end{proof}
+
+\section{Machine verification and limits}
+The accompanying \texttt{NPCompleteness.lean} uses Lean 4.19.0 and only \texttt{Std}. It represents graphs by symmetric irreflexive Boolean adjacency on finite labeled sets, contexts by finite Boolean matrices, and intents by actual row intersections. The predicate \texttt{MatrixChainBags} quantifies over finite rooted bag trees, requires a nonempty connected occurrence subtree for every actual intent, covers every actual directed Hasse edge, and requires comparability of every pair of actual intents in a bag. Nonintent entries may be discarded; rooting a finite ordinary decomposition does not change the property.
+
+The machine-checked statements include:
+\begin{itemize}
+\item \texttt{hasTreeBagDecomp\_iff\_hasPEOSandwich} and the implication from perfect elimination orders to chordality;
+\item \texttt{phatLe\_isPoset}, \texttt{phatInf\_spec}, and \texttt{meetSemilattice\_matrixChainBags\_iff};
+\item \texttt{coloredGraph\_tcg\_iff\_phatMatrix\_chainBags},\\ \texttt{phatMatrix\_gammaFree}, and \texttt{phatMatrix\_chordalBipartite};
+\item \texttt{sat3\_iff\_matrixChainBags} and\\ \texttt{sat123\_iff\_matrixChainBags}: the separate formal reduction from exact or at-most-three-literal CNF satisfiability, through NAE-SAT, betweenness and colored graphs, all the way to the intrinsic matrix predicate, with the two incidence properties.
+\end{itemize}
+The exact row key in Lean is $L(r)(q+1)+\operatorname{idx}(r)$ and the column key is $(k-U(x))(q+1)+\operatorname{idx}(x)$. Its edge enumeration and separator/vertex/edge encoding are explicit. A fresh clean compilation with warnings as errors reproduced all 26 axiom reports, using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No admitted results or native computation axioms occur. The independent rerun of the Python audit reproduced all five deterministic stages; a separately implemented JavaScript test also reproduced the exact sandwich equivalence for all 7,108 properly colored labeled four-vertex graphs with four available colors, including 36 negative cases, and all 363,768 strict rank comparisons. These finite tests are supplementary, not substitutes for uniform proofs.
+
+The classical PEO converse, polynomial-time size analysis, NP membership, parameterized hardness transfer and XP algorithm in this article are mathematical arguments, not end-to-end machine formalizations of complexity classes. The additional SAT-chain equivalence is kernel-checked as a mathematical statement about finite objects, not as a formal theorem in a Turing machine complexity library. The result is NP-completeness of the specific recognition problem, not a resolution of P versus NP. We make no claim of priority beyond the precise restricted theorem and its verification artifacts.
+
+\paragraph{Disclosure.} This research, formalization, independent computational review and manuscript preparation used substantial AI assistance. This preprint is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{bfhww} H. L. Bodlaender, M. R. Fellows, M. T. Hallett, H. T. Wareham, and T. J. Warnow, The hardness of perfect phylogeny, feasible register assignment and other problems on thin colored graphs, \emph{Theoretical Computer Science} 244 (2000), 167--188. \href{https://doi.org/10.1016/S0304-3975(98)00342-9}{doi:10.1016/S0304-3975(98)00342-9}. See also \href{https://ics-archive.science.uu.nl/research/techreps/repo/CS-1995/1995-36.pdf}{1995 technical report}, Theorem 8 and Corollary 9.
+\bibitem{gks} M. C. Golumbic, H. Kaplan, and R. Shamir, Graph sandwich problems, \emph{Journal of Algorithms} 19 (1995), 449--473. \href{https://doi.org/10.1006/jagm.1995.1047}{doi:10.1006/jagm.1995.1047}.
+\bibitem{hks} A. J. Hoffman, A. W. J. Kolen, and M. Sakarovitch, Totally-balanced and greedy matrices, \emph{SIAM Journal on Algebraic and Discrete Methods} 6 (1985), 721--730. \href{https://doi.org/10.1137/0606070}{doi:10.1137/0606070}.
+\bibitem{berry} A. Berry and A. Sigayret, Dismantlable lattices in the mirror, \emph{International Conference on Formal Concept Analysis} (2013), \href{https://sigayret.fr/rch/publis/13icfca.pdf}{author manuscript}.
+\bibitem{gavril} F. Gavril, The intersection graphs of subtrees in trees are exactly the chordal graphs, \emph{Journal of Combinatorial Theory, Series B} 16 (1974), 47--56.
+\end{thebibliography}
+\end{document}

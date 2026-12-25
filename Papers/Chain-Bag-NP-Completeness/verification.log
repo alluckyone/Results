@@ -1,0 +1,7 @@
+=== Chain-Bag Obstructions: NP-Completeness & Parameterized Dichotomy Audit ===
+[Stage 1] PEO/Sandwich & XP bounds: 4-vertex pairs=729 (YES=726), context cross-checks=250 (YES=137), 4x4 Gamma-free=16927, random shuffled Gamma-free=200, XP checks=65836 (0 mismatches)
+[Stage 2] Clauses & Betweenness: Clause123=80 (SAT=60, UNSAT=20), Exact3SAT=80 (SAT=76, UNSAT=4), NAE->Btw=50 (SAT=39, UNSAT=11) (0 mismatches)
+[Stage 3] Ultrametric & Betweenness<->TCG: ultrametric checks=4000, 4-quartet premise hits=2, Betweenness instances=40 (SAT=27, UNSAT=13) (0 mismatches)
+[Stage 4] P_hat(G) lattice & Gamma-free matrix: graphs=50 (TCG-YES=36, TCG-NO=14), direct ../audit.py sandwich cross-checks=16 (0 mismatches)
+[Stage 5] End-to-end matrices: Quartet->Matrix=3, Btw->Matrix=6, 3-SAT/Clause123->Matrix=6 (SAT3-0cl:106x106, SAT3-1cl:1542x1542, UNSAT3-2cl:3630x3630, SAT123-0cl:165x165, SAT123-3lit:1740x1740, UNSAT123-3lit:4232x4232) (0 mismatches)
+=== ALL 5 STAGES PASSED (0 mismatches) ===
