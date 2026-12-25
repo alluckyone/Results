@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Path-Cycle Chain-Bag Obstructions:\\Exact Enumeration and All-Size Chain Separators}
+\author{Aliaksei Bondarionok}
+\date{25 December 2026 \quad (unrefereed addendum, version 1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the complete-high-degree-core and split-cycle studies of chain bags in concept lattices. We give an all-size Lean verification of the concrete path-cycle matrices, their chordal bipartiteness, their exact intent lattices and cover edges, the failure of chain-bag decomposability, and the exact pairwise chain-separator criterion for arbitrary nonnegative side-run lengths. Burnside enumeration of the constructed matrices up to independent row and column permutations gives a growth rate governed by the plastic constant $\psi$, $\psi^3=\psi+1$: the number at square order $n$ is asymptotic to $\psi^{2n}/(2n)$. Except for a linearly growing subfamily, these obstructions pass the pairwise chain-separator test. Enumeration, minimality and asymptotic claims are mathematical arguments, distinct from the formalized theorems.
+\end{abstract}
+
+\section{Construction}
+An intent of a binary matrix is an intersection of rows, with the full column set $U$ the intersection of no rows. We use the undirected cover graph of this lattice ordered by inclusion. A chain bag is a set of mutually comparable intents. A chain-bag decomposition is a tree decomposition with such bags; a chain separator of $A,B$ is a chain avoiding $A,B$ and meeting every cover-graph path between them. We say the pairwise test passes if every incomparable pair has a chain separator.
+
+The earlier complete-core addendum \cite{core} characterizes obstructions in the class where every row of degree at least three meets every column of degree at least three. Its chordal bipartite minimal obstructions are path cycles. The subsequent split-cycle addendum \cite{split} addresses the special case of run lengths zero or one. The present note allows arbitrary lengths and includes uniform machine-checked results, as well as a closed enumeration. The general dismantlability of chordal bipartite concept lattices \cite{berry} is a different property from chain-bag decomposability.
+
+Fix $k\ge2$ and two $k$-tuples of nonnegative integers $\ell=(\ell_i)$ and $m=(m_i)$, with indices modulo $k$. Let $L_X=\sum_i\ell_i$ and $L_Y=\sum_i m_i$. Make $k$ base-port paths $X_i$ of length $\ell_i$ and $k$ high-row-port paths $Y_i$ of length $m_i$. The endpoints of a zero-length path coincide. Make two cross links for each $i$: the last port of $X_i$ to the first of $Y_i$, and the last of $Y_i$ to the first of $X_{i+1}$. Denote the set of base ports by $X$.
+
+Construct a binary context with columns consisting of the base ports, one bridge column for each $Y$-side edge, and one tag column for each cross link. Rows are as follows:
+\begin{itemize}
+\item one side row per $X$-side edge, containing its two base ports;
+\item one private row per cross link $e$, containing its base port and the tag of $e$;
+\item one high row per $Y$-port, containing every base port, its incident bridge columns and the tags of its incident cross links.
+\end{itemize}
+The two shores have equal size $n=3k+L_X+L_Y$. The high rows and base columns form a complete high-degree core.
+
+\section{The uniform formal theorem}
+\begin{theorem}\label{thm:all}
+For every $k\ge2$ and every $\ell,m\in\mathbb N^k$, the above incidence graph is chordal bipartite and its intent cover graph admits no chain-bag decomposition. The pairwise chain-separator test passes precisely when
+\[
+                   k\ge3\quad\text{or}\quad
+                   (k=2,\ L_X>0,\ L_Y>0).
+\]
+\end{theorem}
+The accompanying Lean 4.19 source proves these statements on the concrete incidence function \texttt{inc}, with the rooted-tree form of a decomposition. For an ordinary finite tree decomposition, root its tree arbitrarily; the occurrence subtree of each intent has a unique shallowest node, with all occurrence nodes below it. The rooted model applies. For separators, the actual formal predicate excludes both endpoints, imposes pairwise comparability, and hits every path in the actual cover graph. Restricting any such separator to actual intents preserves these properties.
+
+The exact intent family, which is verified in Lean, consists of $\varnothing,U,X$, the $k+L_X$ base-port singletons, the $L_X$ side rows, the $2k$ private rows, the $L_Y$ sets $X\cup\{b\}$ for bridge columns $b$, and the $k+L_Y$ high rows. All are distinct. Removing $\varnothing,X,U$ from the cover graph leaves one cycle of length $4k+2L_X+2L_Y$: along each $X_i$ it alternates port singletons and side rows, then crosses via a private row to the next $Y_i$, along which it alternates high rows and bridge sets. The reverse cross link leads to the next base-port path. This follows from the exact cover relation \texttt{intentCover\_eval\_iff}. In particular the lattice has $4k+3+2L_X+2L_Y$ elements.
+
+The separator proof splits according to the two arcs between incomparable endpoints on this cycle. Every open arc contains an $X$-side or $Y$-side intent; an arc with no such intent is a single edge or a private-row two-edge path with comparable endpoints. If each shore contains at least three side intents, opposite shores can be chosen on opposite arcs, giving a separator using a maximal chain through $X$. Pairs involving $X$ are exactly pairs with a private-row intent and can be separated by its two endpoint intents. In the exceptional case $k=2,L_X=0$, the two base singletons have two internal arcs whose sets of intents are pairwise incomparable across arcs. No chain can meet both. The dual statement holds when $L_Y=0$. These arguments are implemented in the formal proof, including the exact exceptional boundary. The separate \texttt{SplitSeparator.lean} file confirms the all-size zero/one-length specialization directly.
+
+Counting maximal chains in this explicit lattice gives
+\[
+            2k+\left(\sum_{i=0}^{k-1}\max(1,2\ell_i)\right)
+                   \left(\sum_{i=0}^{k-1}\max(1,2m_i)\right).
+\]
+Indeed, the $2k$ private-row chains avoid $X$, and a chain through $X$ chooses a maximal segment from each shore. A zero-length side path contributes one segment; a positive length $d$ contributes two for each side edge, corresponding to its two incident ports. This count is a paper deduction from the exact cover description.
+
+\section{Reconstruction and enumeration}
+We count matrices up to independent permutations of rows and columns, without identifying transpose. Let $D_k$ denote the group of the $2k$ symmetries of the alternating cyclic word of length $2k$ that preserve the two shores (even rotations and reflections preserving parity of positions).
+
+\begin{proposition}
+Two matrices in the construction are equivalent under independent row and column permutations exactly when their cyclic words $(\ell_0,m_0,\ldots,\ell_{k-1},m_{k-1})$ are equivalent under $D_k$.
+\end{proposition}
+\begin{proof}
+Every base column has degree $k+L_Y+2\ge4$, where the additional two incidences arise from side edges or links at the corresponding port. Dually each high row has degree $k+L_X+2\ge4$. Every other row or column has degree two. Thus the core is intrinsically determined. A degree-two row supported entirely on the base identifies a side edge, and the other degree-two rows are the private link rows whose tag identifies the high endpoint. Dually the degree-two columns supported entirely on high rows recover bridge edges. Contract the recovered side paths on each shore to recover the alternating cycle and its run lengths. Any equivalence therefore induces a shore-preserving symmetry of this cycle. Conversely, such a symmetry lifts to permutations of ports, side edges, links and tags, reversing internal path coordinates as needed. These permutations preserve all incidences.
+\end{proof}
+
+Let $M(n,k)$ be the number of equivalence classes with fixed $k$ and order $n$. For $N=n-3k\ge0$, Burnside's lemma gives
+\begin{align*}
+M(n,k)=\frac1{2k}\Bigg[&
+\sum_{d\mid\gcd(k,N)}\varphi(d)
+ \binom{N/d+2k/d-1}{2k/d-1}\\
+&+ k\sum_{j=0}^{\lfloor N/2\rfloor}(N-2j+1)
+ \binom{j+k-2}{k-2}\Bigg],
+\end{align*}
+where $\varphi$ is Euler's totient. Otherwise set $M(n,k)=0$. The rotation of order $d$ has $2k/d$ orbits of size $d$, requiring $d\mid N$ and giving the first term by weak compositions. Each of the $k$ reflections fixes two positions and pairs the remaining $2k-2$; choosing total $j$ on the paired positions leaves $N-2j$ distributed across two singletons. This gives the second term. Summing over $k\ge2$ yields $M_n=\sum_k M(n,k)$.
+
+By the minimal-obstruction classification in \cite{core}, this also counts the chordal bipartite deletion-minimal obstructions of this order in the complete high-degree-core class. The classification and deletion-minimality are paper proofs from that addendum, not formalized here. Even incidence holes are excluded from this count.
+
+\begin{theorem}
+Let $\psi>1$ be the plastic constant, the real root of $\psi^3=\psi+1$. Then
+\[
+ M_n=\frac{\psi^{2n}}{2n}
+       +\frac{\psi^7}{2(2\psi+3)}\psi^n
+       +O\left(\frac{\psi^n}{n}\right).
+\]
+\end{theorem}
+\begin{proof}
+For one consecutive pair of run lengths let $B(z)=z^3/(1-z)^2$. The identity and reflection contributions to the generating function are, respectively,
+\begin{align*}
+ I(z)&=\sum_{k\ge2}\frac{B(z)^k}{2k}
+     =-\tfrac12\log(1-2z+z^2-z^3)+\log(1-z)-\tfrac12 B(z),\\
+ R(z)&=\sum_{k\ge2}\frac{z^{3k}}{2(1-z)^2(1-z^2)^{k-1}}
+     =\frac{z^6}{2(1-z)^2(1-z^2-z^3)}.
+\end{align*}
+The unique real root of $1-2z+z^2-z^3$ is $\rho=\psi^{-2}$. This follows by substitution using $\psi^3=\psi+1$; uniqueness follows from the strictly negative derivative. Its conjugate roots have modulus $\psi>1$ by the product of roots. Thus $I(z)$ contributes $\rho^{-n}/(2n)$ plus at most polynomially growing terms. In $R(z)$ the simple pole at $z_0=\psi^{-1}$ is the only pole inside the unit disk. Its coefficient of $(1-z/z_0)^{-1}$ is
+\[
+ \frac{z_0^6}{2(1-z_0)^2(2z_0^2+3z_0^3)}
+ = \frac{\psi^7}{2(2\psi+3)},
+\]
+since $1-\psi^{-1}=\psi^{-5}$. Half-turns contribute $-\frac14\log(1-B(z^2))$, with dominant logarithmic singularities at $\pm\psi^{-1}$, hence $O(\psi^n/n)$. Rotations of order $d\ge3$ contribute sums of positive multiples of $-\log(1-B(z^d))$; these converge absolutely and locally uniformly on $|z|<\psi^{-2/3}$ because $B(z^d)$ decays geometrically for large $d$. Their coefficients are exponentially smaller than $\psi^n/n$ by Cauchy's estimate on any circle with radius strictly between $\psi^{-1}$ and $\psi^{-2/3}$. This proves the expansion.
+\end{proof}
+
+\section{Obstructions that pass the test}
+By Theorem \ref{thm:all}, failing orbits all have $k=2$ and one unsplit shore. At $n=6$ both shores are unsplit and there is one failing orbit. For $n\ge7$, exactly one shore is unsplit; the two nonnegative lengths on the other shore sum to $n-6$ and are identified up to interchange. The shores themselves are not identified. Therefore there are exactly
+\[
+                        2\left\lfloor\frac{n-4}{2}\right\rfloor
+\]
+failing orbits at $n\ge7$. The number passing is $M_n$ minus this expression, asymptotically $\psi^{2n}/(2n)$. By the earlier deletion-minimality result, every proper submatrix of a path-cycle obstruction has chain bags and hence passes the necessary separator test. The passing path-cycle family thus passes even the test on every submatrix. No claim is made about all obstructions outside the complete-core class.
+
+For illustration,
+\[
+\begin{array}{c|rrrrrrrrr}
+n&6&7&8&9&10&11&12&13&14\\\hline
+M_n&1&2&5&9&16&26&45&70&115\\
+\text{pass}&0&0&1&5&10&20&37&62&105
+\end{array}
+\]
+At $n=20,30,50$ the total counts are $2083$, $357185$, and $16306630578$. The growth base $\psi^2\approx1.754878$ is greater than that of the zero/one-length family, whose base $\lambda\approx1.425300$ satisfies $\lambda^5=(\lambda+1)^2$.
+
+\section{Reproducibility and scope}
+The independently rebuilt \texttt{PathCycles.lean} proves transpose duality, exact square dimension, chordal bipartiteness, exact intent and cover representation, rooted chain-bag impossibility, and the uniform separator equivalence for all admissible lengths. All 11 axiom reports match the original transcript, with only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. 
+
+The separate \texttt{SplitSeparator.lean} adds eight standard-axiom reports. Both build with Lean 4.19.0 using Std and warnings as errors, without admitted results.
+
+The deterministic Python audit reproduces the original output: 1,002 labeled words and 289 orbits at orders 6--14; 7,294 positive single deletions; 39,223 incomparable pairs, with direct BFS cross-checks through order 10; and reflection generating-function checks through order 50. These are finite checks, not a proof of the asymptotic statement. Matrix reconstruction, maximal-chain enumeration, Burnside counts, asymptotics, deletion-minimality and the unrestricted ordinary-tree bridge are paper arguments. No unrestricted classification or P versus NP resolution is asserted.
+
+\paragraph{Disclosure.} Substantial AI assistance was used in this research, machine formalization, independent review and manuscript preparation. This is an unrefereed addendum.
+
+\begin{thebibliography}{9}
+\bibitem{core} A. Bondarionok, Chain bags with a complete high-degree core, unrefereed addendum, 2026. \href{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-Obstructions/Core-Forests}{Preprint and verification artifacts}.
+\bibitem{split} A. Bondarionok, Exponentially many minimal chain-bag obstructions that pass a separator test, unrefereed addendum, 2026. \href{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-Obstructions/Split-Cycles}{Preprint and verification artifacts}.
+\bibitem{berry} A. Berry and A. Sigayret, Dismantlable lattices in the mirror, International Conference on Formal Concept Analysis, 2013. \href{https://sigayret.fr/rch/publis/13icfca.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}
