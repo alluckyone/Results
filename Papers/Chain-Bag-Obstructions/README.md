@@ -10,6 +10,12 @@ The 6×6 incidence matrix in the paper is chordal bipartite but its concept-latt
 
 The addendum identifies all deletion-minimal obstructions in a restricted class of incidence matrices with no size bound: every row of degree at least three meets every column of degree at least three. It gives a polynomial recognition test and an 8×8 minimal obstruction. The full classification is a paper proof; Lean checks abstract tree refinement lemmas. The original v1 manuscript and artifacts below are unchanged.
 
+## Star leaf-core addendum (December 26, 2026)
+
+[Read the addendum (PDF)](Star-Leaf-Cores/star-leaf-cores.pdf) · [LaTeX](Star-Leaf-Cores/star-leaf-cores.tex) · [Verification](Star-Leaf-Cores/README.md)
+
+A structural Lean proof replaces the positive small-side calculation for chordal-bipartite contexts with smaller side at most five. The addendum proves a width-preserving star leaf-core reduction, the exact six-leaf obstruction threshold on pure stars, and the general upper bound max(1, min(m,n) − 4). The full smaller-side-six classification in the original manuscript remains computer-assisted.
+
 ## Reproduce v1
 
 Use Python 3.12 and the official Lean 4.19.0 release. No external Python packages or Mathlib installation are needed.

@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},pdftitle={Star Leaf Cores and Small-Side Bounds for Chain Bags in Concept Lattices}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Star Leaf Cores and Small-Side Bounds for Chain Bags in Concept Lattices}
+\author{Aliaksei Bondarionok}
+\date{December 26, 2026 \quad (unrefereed addendum, v1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a structural, machine-checked proof that a chordal-bipartite
+binary context whose smaller side has at most five vertices admits
+a tree decomposition of its intent-lattice cover graph into chain bags.
+More generally its antichain bag-width is at most
+$\max(1,\min(m,n)-4)$, with equality at a known $6\times6$ obstruction.
+For contexts convex on an ordinary star $K_{1,d}$, we prove an exact
+width-preserving reduction to the leaf core, and show that the least
+number of leaves allowing a chordal-bipartite obstruction is six.
+The accompanying Lean 4.19.0 development contains the proofs for
+arbitrary finite dimensions, not just a finite census.
+\end{abstract}
+\section{Definitions and scope}
+For a Boolean matrix $A$ with $m$ rows and $n$ columns, let
+$\mathcal I(A)$ be the family of intersections of its row supports
+(including the full column set, the intersection of the empty family).
+Order it by inclusion. Its Hasse graph has one vertex per intent
+and an undirected edge for every cover relation.
+A tree decomposition has a bag of intents at each node, covers every
+vertex and edge, and the nodes containing any one intent are nonempty
+and connected. Let $w(A)$ be the minimum, over such decompositions,
+of the maximum size of an antichain in any bag. Thus $w(A)=1$ is
+exactly the chain-bag property. Transposition preserves $w$ because
+intent and extent lattices are order-dual.
+Chordal bipartiteness refers to the \emph{incidence graph} of $A$,
+not its Hasse graph: there is no induced cycle of length $2k$ for $k\ge3$.
+The rows are convex on a column host tree when every nonempty row
+support is connected in that tree. Empty rows are allowed.
+
+The earlier preprint~\cite{base} supplies the obstruction and
+computer-assisted small-side result. This addendum does not formalize the full
+classification of minimal obstructions with smaller side six. Our contribution here is a
+structural proof, a quantitative bound and a sharp result for pure
+stars. We do not assert priority for the classical totally balanced
+matrix characterizations or for the existence of subtree hosts; those
+are closely related to hypergraph acyclicity~\cite{fagin}. We use the
+classical ordering theorem~\cite{anstee,hoffman,lubiw}, with its
+proof mechanized in the companion development. No claim about
+$\mathrm P$ versus $\mathrm{NP}$ is made.
+
+\section{A width-preserving reduction}
+\begin{theorem}[Star leaf-core equivalence]\label{thm:core}
+Suppose the rows of $A$ are convex on the star with hub $h$ and
+$d$ leaves. Let $B$ be the matrix on the leaves obtained by restricting
+each hub-containing row to the leaves and replacing every
+hub-avoiding row by the all-one row on the leaves.
+Then $w(A)=w(B)$. Moreover, $A$ is chordal bipartite if and only if $B$ is.
+\end{theorem}
+\begin{proof}
+The all-one rows do not change any row intersection. The intents
+containing $h$ are precisely $\{h\}\cup X$ for $X\in\mathcal I(B)$,
+including the top. They form an induced subposet whose covers are
+also covers in $\mathcal I(A)$: an intermediate element between two
+hub-containing intents must contain $h$. Restricting any decomposition
+to these vertices gives $w(B)\le w(A)$.
+
+Conversely, a hub-avoiding row has at most one leaf. Consequently every
+hub-free intent is either empty or a singleton. Start with a decomposition
+of the hub-containing intents. If the empty intent exists, include it in
+every bag; this does not increase antichain size. If a singleton $\{j\}$
+is an intent, the hub-containing intents above it have a unique least one,
+the intersection of all hub-containing intents containing $j$.
+Attach a new leaf bag consisting of the singleton, this least
+hub-containing intent, and the empty intent if present, to an existing
+bag containing that least intent. The new bag is a chain. Every Hasse
+edge involving the empty intent or a singleton is now covered, and
+the connected occurrence of each intent is preserved. This proves
+$w(A)\le w(B)$ even when there are no hub-containing rows.
+
+Any row on an induced incidence cycle of length at least six contains
+at least two selected vertices and hence contains the hub. The hub
+cannot be a selected column on the cycle, because it would be adjacent
+to every selected row, including at least three. So every such cycle
+survives in the leaf core. Conversely, an induced cycle of length at
+least six in the core cannot use a replaced all-one row, and it remains
+induced on its selected rows and leaf columns in $A$.
+\end{proof}
+
+\section{Small-side theorem}
+We describe the structural ingredients, all proved in the accompanying
+Lean development. No enumeration of larger sides enters the argument.
+
+\begin{lemma}[Host tree]\label{lem:host}
+A chordal-bipartite context with at least one column admits a column
+host tree on which every row is convex.
+\end{lemma}
+\begin{proof}
+The classical doubly lexical theorem allows a permutation in which
+the ordered submatrix $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$
+is forbidden. Number columns increasingly; root a tree at the last
+column. For a nonlast column $j$, find the first row containing $j$
+and a column strictly to its right. Set the parent of $j$ to the first
+such column to its right in that row, or to the last column if
+there is no such row. Parents strictly increase, hence define a tree.
+For any row $r$ and any nonmaximal $j$ in its support, the chosen row
+has index at most $r$. If it is $r$, the parent belongs to $r$.
+If it precedes $r$, the absence of the forbidden ordered submatrix
+forces the parent to belong to $r$. Every vertex in the support thus
+has a path within it to its maximum. The permutation can be undone.
+\end{proof}
+
+\begin{lemma}[Three-leaf input]\label{lem:three}
+If a context admits a column host tree with at most three leaves, then
+it has chain bags if and only if it is chordal bipartite.
+\end{lemma}
+\noindent
+This is the structural three-leaf theorem proved in the included
+\texttt{ThreeLeafTrees.lean}. For paths its proof uses the
+two-coordinate order of intervals. For three-leaf trees it decomposes
+the tree into three arms at the hub, identifies the forbidden hub
+crown with an induced $C_6$, and constructs a comparable-pair
+elimination ordering in the absence of that crown. The formal proof,
+including the host-tree classification and equivalence with the
+chordal-sandwich predicate, is supplied rather than assumed as an
+extra axiom.
+
+\begin{theorem}[Five-column/row universality]\label{thm:five}
+For every finite chordal-bipartite $m\times n$ matrix with
+$\min(m,n)\le5$, one has $w(A)=1$.
+\end{theorem}
+\begin{proof}
+By transposition it suffices to treat $n\le5$. For $n=0$ there
+is only one intent. Otherwise Lemma~\ref{lem:host} gives a host tree
+with $n$ vertices. If it has at most three leaves use
+Lemma~\ref{lem:three}. The only remaining possibility for $n\le5$ is
+a four-leaf star on five vertices: a tree with four leaves and
+five vertices has exactly one nonleaf vertex, which is adjacent
+to all leaves. Its chordal-bipartite leaf core has four columns,
+already covered by the at-most-three-leaf case. Apply
+Theorem~\ref{thm:core}.
+\end{proof}
+
+\begin{lemma}[Nest-point reinsertion]\label{lem:nest}
+If the supports of the rows containing column $j$ are totally ordered
+by inclusion, and $A'$ deletes $j$, then $w(A)\le w(A')+1$.
+\end{lemma}
+\begin{proof}
+The intents containing $j$ are a chain, because they are intersections
+of rows from a nested family, together with the top. Project intents
+by deleting $j$. This is onto the intent lattice of $A'$ and
+restricts to an order embedding on the intents avoiding $j$.
+A cover between two $j$-avoiding intents projects to a cover:
+if a projected intermediate intent $Z'$ existed, take any lift $Z$
+and intersect it with the upper endpoint. This yields a strictly
+intermediate $j$-avoiding intent.
+Lift the decomposition of $A'$ by retaining in each bag all
+$j$-avoiding intents whose projections are in that bag, and then
+adjoin all $j$-containing intents to every bag. The latter form
+one chain. The cover property follows from the projection argument
+for edges avoiding $j$, and is immediate for edges incident to the
+adjoined chain. Occurrences remain connected; antichain size increases
+by at most one.
+\end{proof}
+
+\begin{theorem}[Quantitative bound]\label{thm:bound}
+For every chordal-bipartite matrix $A$,
+\[
+w(A)\le\max\{1,\min(m,n)-4\}.
+\]
+\end{theorem}
+\begin{proof}
+By the same classical forbidden ordered submatrix characterization,
+the first column in a suitable ordering is a nest point: for two rows
+containing it, the earlier row's support is included in the later
+row's support. Column deletion preserves chordal bipartiteness.
+Use Theorem~\ref{thm:five} for the base and repeatedly apply
+Lemma~\ref{lem:nest} from the smaller side. Equality is attained
+at smaller-side size six, as below. This is not a claim of equality
+at each larger size.
+\end{proof}
+
+\section{The exact pure-star threshold}
+\begin{theorem}\label{thm:star}
+If $A$ is chordal bipartite and row- or column-convex on $K_{1,d}$,
+then $w(A)\le\max(1,d-4)$. In particular it has chain bags for
+$d\le5$. There is a chordal-bipartite $7\times7$ context convex
+on $K_{1,6}$ on both sides and of exact width two.
+\end{theorem}
+\begin{proof}
+The upper bound follows by applying Theorem~\ref{thm:bound} to
+the leaf core in Theorem~\ref{thm:core}, or using transpose.
+For the lower example take the known matrix
+\[
+W=\begin{pmatrix}
+1&0&0&1&0&0\\
+0&1&0&1&0&0\\
+0&0&1&0&1&0\\
+1&0&1&1&1&0\\
+0&1&0&1&1&1\\
+0&0&0&0&1&1
+\end{pmatrix}.
+\]
+It is totally balanced in the displayed ordering, with $w(W)=2$
+by the verified witness theorem in \texttt{AntichainWidth.lean}.
+Add an all-one row and an all-one column to $W$ (including their
+intersection). Use these as hubs. Each support is convex in its
+respective star. Each lift preserves width and chordal bipartiteness
+by Theorem~\ref{thm:core} and transpose. Thus the enlarged context
+has width two, and the least star size admitting a failure is six
+leaves. In particular the threshold is not the threshold for
+arbitrary trees with a given number of leaves.
+\end{proof}
+
+\section{Verification and reproducibility}
+The source archive contains the dependency modules and a scoped
+\texttt{DoublyLexicalStars.lean}. With Lean 4.19.0, run
+\texttt{bash verify.sh} and compare its output with
+\texttt{LeanVerification.txt}. The axiom report names the checked statements, including the star
+leaf-core equivalences, five-column and five-row universality,
+the small-side bound and the exact six-leaf boundary.
+These proofs quantify over arbitrary natural dimensions and finite
+rooted decompositions. The numeric all-star upper bound for $d>5$
+is a direct mathematical corollary of the two checked theorems.
+The finite witness uses concrete kernel checks; the five-column
+universality theorem does not enumerate binary contexts.
+The author used substantial AI assistance, including mathematical
+exploration, formalization, verification and writing.
+
+\begin{thebibliography}{9}
+\bibitem{base} A. Bondarionok, \emph{Chain bags in concept lattices: a six-by-six obstruction and
+small-side classification}, unrefereed preprint, 2026.
+\url{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-Obstructions}.
+\bibitem{anstee} R. P. Anstee and M. Farber, Characterizations of totally
+balanced matrices, \emph{Journal of Algorithms} 5 (1984), 215--230.
+\href{https://doi.org/10.1016/0196-6774(84)90028-2}{doi:10.1016/0196-6774(84)90028-2}.
+\bibitem{hoffman} A. J. Hoffman, A. W. J. Kolen and M. Sakarovitch,
+Totally-balanced and greedy matrices, \emph{SIAM Journal on Algebraic
+and Discrete Methods} 6 (1985), 721--730.
+\href{https://doi.org/10.1137/0606070}{doi:10.1137/0606070}.
+\bibitem{lubiw} A. Lubiw, Doubly lexical orderings of matrices,
+\emph{SIAM Journal on Computing} 16 (1987), 854--879.
+\href{https://doi.org/10.1137/0216057}{doi:10.1137/0216057}.
+\bibitem{fagin} R. Fagin, Degrees of acyclicity for hypergraphs and
+relational database schemes, \emph{Journal of the ACM} 30 (1983),
+514--550.
+\end{thebibliography}
+\end{document}

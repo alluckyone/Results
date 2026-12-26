@@ -1,0 +1,30 @@
+'ChainBags.DoublyLexicalStars.exists_doublyLexical_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_iff_exists_gammaFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_exists_bitreeConvex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_exists_colNestPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.starRowConvex_bagWidth_iff_leafCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.starRowConvex_chordalBipartite_iff_leafCore' depends on axioms: [propext, Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_le_five_cols_chainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_le_five_rows_chainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.chordalBipartite_bagWidth_le_min_sub_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.starLeFive_rowTreeConvex_chordalBipartite_chainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.starLeFive_colTreeConvex_chordalBipartite_chainBags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.DoublyLexicalStars.pureStar_six_leaf_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]

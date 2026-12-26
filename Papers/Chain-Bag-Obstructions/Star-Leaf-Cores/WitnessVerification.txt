@@ -1,0 +1,4 @@
+6x6: chordal bipartite; 11 intents; exact width 2
+  width-two elimination order (intent bitmasks): [0, 9, 8, 10, 20, 16, 24, 29, 48, 58, 63]
+7x7: chordal bipartite; 11 intents; exact width 2
+  width-two elimination order (intent bitmasks): [1, 19, 17, 21, 41, 33, 49, 59, 97, 117, 127]
