@@ -16,6 +16,11 @@ The addendum identifies all deletion-minimal obstructions in a restricted class 
 
 A structural Lean proof replaces the positive small-side calculation for chordal-bipartite contexts with smaller side at most five. The addendum proves a width-preserving star leaf-core reduction, the exact six-leaf obstruction threshold on pure stars, and the general upper bound max(1, min(m,n) − 4). The full smaller-side-six classification in the original manuscript remains computer-assisted.
 
+## Related addenda
+
+- [Split-cycles: exponentially many minimal obstructions passing the separator test](Split-Cycles/).
+- [Path-cycles: all-size chain separators and exact enumeration](Core-Forests/Path-Cycles/), extending the split-cycle family to arbitrary nonnegative run lengths.
+
 ## Reproduce v1
 
 Use Python 3.12 and the official Lean 4.19.0 release. No external Python packages or Mathlib installation are needed.
