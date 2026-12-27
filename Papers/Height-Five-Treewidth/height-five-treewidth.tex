@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Treewidth Encodings in Height-Five Concept Lattices of Totally Balanced Matrices},pdfauthor={Aliaksei Bondarionok}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\abw}{\operatorname{abw}}
+\newcommand{\bc}{\operatorname{bc}}
+\title{Exact Treewidth Encodings in Height-Five Concept Lattices\\of Totally Balanced Matrices}
+\author{Aliaksei Bondarionok}
+\date{December 27, 2026\\\small Unrefereed preprint, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a tree decomposition of a concept lattice's Hasse graph, measure each bag by its largest antichain. For every isolate-free simple graph \(G\) with \(n\ge2\) vertices and integer \(w\ge1\), we construct a totally balanced matrix \(M(G,w)\) of intent-lattice height five and exactly \(3+n+3(w+1)|E(G)|\) intents, with explicit caterpillar hosts for both row and column supports. Its antichain bag-width is at most \(w\) precisely when \(\operatorname{tw}(G)\le w-1\). Using \(n\) copies per edge gives an encoding of width exactly \(\operatorname{tw}(G)+1\), and the variable-threshold problem is NP-complete at height five. The threshold equivalence and structural properties are verified in Lean 4.19.0; the latter corollaries are paper deductions.
+\end{abstract}
+
+\section{Definitions and main result}
+A binary matrix \(A\) is viewed as a family of row supports over its columns. Its \emph{intents} are all intersections of row supports, including the empty intersection (the full column set); their order is inclusion. The height is the largest number of elements in a strictly increasing chain. The Hasse graph joins two intents when one covers the other, and is undirected.
+
+For a finite poset \(P\), define \(\abw(P)\) as the minimum, over ordinary tree decompositions of its Hasse graph, of the maximum cardinality of an antichain contained in a bag. Write \(\abw(A)=\abw(P_A)\) for the intent poset. Tree decompositions cover every vertex and edge and the bags containing any particular vertex form a nonempty connected subtree. Chain bags are the case \(\abw(A)=1\), previously studied as a recognition problem on totally balanced matrices \cite{chainbags}. In contrast to the tree-independence number \cite{dallard}, the decomposition here covers the Hasse graph, while bag cost is independence in the comparability graph. These are distinct edge sets. Ordinary treewidth is denoted \(\tw(G)\), with maximum bag cardinality minus one.
+
+A matrix is \(\Gamma\)-free in a row and column ordering if no ordered \(2\times2\) submatrix is
+\(\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\).
+Existence of such an ordering is a classical characterization of total balance \cite{anstee,hoffman}. Row-tree-convexity means that each nonempty row support induces a connected subtree of a specified tree on columns; column-tree-convexity is the transpose condition. We supply both host trees.
+
+\begin{theorem}[Height-five encoding]\label{thm:main}
+Let \(G\) be a finite simple graph with \(n\ge2\) vertices and no isolated vertex, and \(w\ge1\) an integer. There is an explicit matrix \(M(G,w)\) with \(3(w+1)|E(G)|\) rows and \(n+2(w+1)|E(G)|\) columns, satisfying:
+\begin{enumerate}
+\item \(\abw(M(G,w))\le w\) if and only if \(\tw(G)\le w-1\).
+\item \(M\) has an explicit \(\Gamma\)-free ordering and is row- and column-tree-convex on explicit caterpillars.
+\item Its intent lattice has height exactly five and exactly \(3+n+3(w+1)|E(G)|\) distinct intents.
+\end{enumerate}
+\end{theorem}
+
+\section{An encoding of bipartite charge}
+For a bipartite graph \(F=(X,Y,E)\), define \(\bc(F)\) to be the minimum of \(\max_t\max\{|B_t\cap X|,|B_t\cap Y|\}\) over tree decompositions of \(F\). This is a cost of bags, not the treewidth of the encoded lattice's Hasse graph.
+
+Assume \(|X|,|Y|\ge2\) and that \(F\) has no isolated vertices. Define \(A(F)\) on columns \(X\cup\{t_e:e\in E\}\), with a row \(H_y=X\cup\{t_e:e=xy,\ x\in X\}\) for each \(y\in Y\) and a private row \(D_e=\{x,t_e\}\) for each \(e=xy\). All symbols from distinct types are distinct.
+\begin{lemma}\label{lem:encode}
+The matrix \(A(F)\) has height five, \(3+|X|+|Y|+|E|\) intents, an explicit \(\Gamma\)-free ordering, and caterpillar hosts on both sides. Moreover \(\abw(A(F))=\bc(F)\).
+\end{lemma}
+\begin{proof}
+The entire intent list consists of the empty set, the singletons \(S_x=\{x\}\), the set \(X\), the sets \(D_e\), the sets \(H_y\), and the full column set \(U\). Intersecting distinct high rows yields \(X\); intersecting \(X\) with a private row produces a singleton. Since no \(x\) is isolated and \(|X|\ge2\), all singletons and the empty set occur. All listed sets are attainable and are closed under intersection, and lack of isolates and \(|X|,|Y|\ge2\) make them distinct. Ordered by inclusion they have five levels, respectively \(\varnothing\), \(S_x\), \(X\) and \(D_e\), \(H_y\), \(U\). In particular the covers are precisely
+\[
+\varnothing\prec S_x,\quad S_x\prec X,\quad
+S_x\prec D_{xy},\quad D_{xy}\prec H_y,\quad X\prec H_y,\quad H_y\prec U.
+\]
+There is a chain of five, and no longer chain.
+
+Order private rows before high rows, and tag columns before \(X\)-columns, in any order within each type. A private row with two ones has its own tag as the earlier column and its endpoint as the later; any lower row sharing that tag is its high row and contains the endpoint. If the upper row is high, any shared earlier tag is impossible between two distinct high rows, and shared \(X\)-columns are followed only by \(X\)-columns. Thus no \(\Gamma\) occurs. For the column host, put all \(X\) on a path and attach \(t_{xy}\) as a leaf at \(x\). A high row contains the whole path and its own leaves; a private row is one tree edge. Dually put high rows on a path and attach private row \(D_{xy}\) to \(H_y\). The support of a tag column is an edge, and support of any \(x\)-column consists of the high-row path and its incident private leaves. Both hosts are caterpillars.
+
+For the width equivalence, suppose an intent-bag decomposition of width \(w\) is given. In each bag include \(x\in X\) whenever \(S_x\) or an incident private intent is present, and \(y\in Y\) whenever \(H_y\) is present. The bags of \(x\) form the union of the subtree for \(S_x\) and the subtrees for the incident \(D_{xy}\); cover edges ensure every latter subtree meets the former. All vertices therefore have connected nonempty occurrence sets, and the cover \(D_{xy}\prec H_y\) gives an edge bag for \(xy\). The projected \(Y\)-vertices are bounded by the antichain of high intents. For each projected \(x\), choose one representing \(S_x\) or incident \(D_e\). Representatives for different \(x\) are pairwise incomparable, so the number of projected \(X\)-vertices also is at most \(w\). This proves \(\bc(F)\le\abw(A(F))\).
+
+Conversely, take a bipartite charge-\(w\) decomposition. In each original bag put \(\varnothing,X,U\), all \(S_x\) corresponding to its \(X\)-vertices, and all \(H_y\) corresponding to its \(Y\)-vertices. Each of these bags has antichain size at most \(w\): all singleton intents are below all high intents, and \(X\) is comparable with every intent in these bags. For each edge \(xy\) attach one leaf bag \(\{\varnothing,S_x,D_{xy},H_y,U\}\) to an original bag containing both \(x,y\). This leaf is a chain, covers the private-intent covers, and preserves connected occurrence sets. Every other cover edge is present in an original bag. Thus \(\abw(A(F))\le\bc(F)\).
+\end{proof}
+
+\section{Recovering ordinary treewidth}
+For a simple graph \(G\) and integer \(r\ge1\), let \(I_r(G)\) be the bipartite graph with left side \(V(G)\) and \(r\) distinct right vertices per edge \(uv\), each adjacent exactly to \(u\) and \(v\). There are no edges within either side.
+
+\begin{lemma}\label{lem:charge}
+If \(G\) has no isolates and \(n\ge2\), then for every \(w\ge1\)
+\[
+ \bc(I_{w+1}(G))\le w\quad\Longleftrightarrow\quad \tw(G)\le w-1 .
+\]
+\end{lemma}
+\begin{proof}
+Given a tree decomposition of \(G\) with maximum bag size \(w\), keep those bags on the left and, for every right vertex \(y\) of \(I_{w+1}(G)\) corresponding to edge \(uv\), attach a leaf bag \(\{u,v,y\}\) to a bag containing \(u,v\). The resulting charge is at most \(w\) for \(w\ge2\). For \(w=1\) the hypothesis would require an edgeless \(G\), excluded here.
+
+Conversely, suppose \(I_{w+1}(G)\) has a charge-\(w\) decomposition. Fix an edge \(uv\) of \(G\). If the two nonempty occurrence subtrees for \(u\) and \(v\) are disjoint, the unique tree path joining those subtrees contains a fixed node \(z\) through which every connected set meeting both subtrees passes. Each of the \(w+1\) right vertices associated to \(uv\) has a connected occurrence subtree meeting both, because its two incident edges have bags. Hence all \(w+1\) such vertices occur at \(z\), violating the right-side bound \(w\). The endpoint subtrees must intersect. Restrict every bag to the left side; the resulting decomposition covers every original edge and every vertex of \(G\), with bag size at most \(w\). This proves the equivalence.
+\end{proof}
+To prove Theorem~\ref{thm:main}, take \(M(G,w)=A(I_{w+1}(G))\). Both bipartite parts have at least two vertices and are isolate-free. With \(q=(w+1)|E(G)|\), the encoding has \(n\) left vertices, \(q\) right vertices and \(2q\) bipartite edges, so all structural counts follow from Lemma~\ref{lem:encode}; its width equivalence and Lemma~\ref{lem:charge} prove the main result.
+
+\begin{corollary}[One encoding independent of threshold]\label{cor:uniform}
+Let \(G\) satisfy the assumptions above and \(N(G)=A(I_n(G))\). Then
+\[
+                       \abw(N(G))=\tw(G)+1.
+\]
+\end{corollary}
+\begin{proof}
+Write \(k=\tw(G)\ge1\). A decomposition of \(G\) of bag size \(k+1\), with one attached leaf per right vertex, gives charge at most \(k+1\) regardless of how many copies are present. If the charge of \(I_n(G)\) were at most \(k\), retain exactly \(k+1\) copies per edge (possible since \(k\le n-1\)); restricting the bags preserves that charge and yields a decomposition of \(I_{k+1}(G)\). Lemma~\ref{lem:charge} would then give \(\tw(G)\le k-1\), a contradiction. Apply Lemma~\ref{lem:encode}. This corollary is a paper deduction from the formalized threshold equivalence, not a separate Lean theorem.
+\end{proof}
+
+\section{Complexity at height five}
+\begin{corollary}
+Given a matrix whose intent lattice has height exactly five, deciding whether \(\abw(A)\le w\) for an input integer \(w\) is NP-complete, even on matrices with a \(\Gamma\)-free ordering and with both caterpillar hosts supplied.
+\end{corollary}
+\begin{proof}
+NP-hardness follows from classical NP-completeness of deciding \(\tw(G)\le k\) \cite{arnborg}. Isolated vertices can be discarded without changing treewidth of a graph with at least one edge, and trivial instances can be decided separately. We may bound \(k\le n-1\). The construction \(M(G,k+1)\) (or \(N(G)\)) has polynomial size, and produces a Gamma-free order and caterpillar hosts.
+
+For membership in NP, every intent in a height-five lattice is the intersection of at most four row supports: start from the full column set and retain only strict intersection steps, which form a chain. The entire intent family and its cover graph are therefore computable in polynomial time by enumeration, deduplication and inclusion tests. The property of height at most five can itself be tested by enumerating intersections of at most five rows: if the true height exceeds five, a chain from the top with five strict steps can be obtained by intersecting individual row supports, omitting redundant steps. Exact height five then follows by testing longest chains of the enumerated family. The Gamma ordering and supplied hosts can be checked directly.
+
+A certificate is a tree decomposition with at most one more bag than the number of intents. Indeed, contract any tree edge whose smaller bag is contained in its larger bag. Root the remaining tree. Each nonroot bag contains an intent missing from its parent, and these newly introduced intents are distinct because each intent occurs on a connected subtree. All vertex and edge coverage, running intersection, and bag-width constraints are polynomial to verify; a bag can be certified to have antichain size at most \(w\) by a partition into \(w\) chains, using Dilworth's theorem \cite{dilworth}. Thus a polynomial witness suffices.
+\end{proof}
+This is a variable-threshold classical NP-completeness result, not a claim of W-hardness nor NP-hardness for a fixed \(w\) and height five. In fact ordinary graph treewidth is fixed-parameter tractable \cite{bodlaender}; a reduction \emph{from} it cannot by itself establish W-hardness of the target. Earlier work on tree-independence number \cite{dallard} concerns decomposition of a single graph and a different independence-cost definition. Our contribution is the explicit order-theoretic matrix realization, exact counts, and equivalence under the simultaneous structural restrictions, not a new proof of classical graph-treewidth complexity. We do not assert literature priority.
+
+\section{Verification and provenance}
+The accompanying Lean files use Lean 4.19.0 and its standard library. The main formal statements in \texttt{ParameterizedWidth.lean} are
+\begin{center}
+\small\texttt{bipartiteEncode\_isGammaFree}\\
+\texttt{bipartiteEncode\_isBitreeConvex}\\
+\texttt{bipartiteEncode\_exact\_height\_five}\\
+\texttt{bipartiteEncode\_exact\_intent\_list}\\
+\texttt{thickenedIncidence\_bipCharge\_iff\_treewidth}\\
+\texttt{treewidth\_to\_heightFive\_gammaFree\_bagWidth}.
+\end{center}
+The last theorem uses \texttt{GraphTreewidthLe} with a rooted tree decomposition, ordinary undirected simple graph adjacency, and bag cardinality bound \(k+1\); \texttt{MatrixBagWidthLe} uses intent Hasse covers, connected occurrence subtrees, and antichain size under inclusion. These agree with the definitions in this paper. The intent enumeration is duplicate-free and exhaustive, not a count of all row subsets with repetitions. Lean states its count as \(3+n+|E(I_{w+1}(G))|+|Y(I_{w+1}(G))|\); the closed expression in the theorem follows since each right vertex has exactly two incident edges. The caterpillar shape follows immediately from the explicit host definitions (a spine with pendant leaves). The formalized equivalence is for every \(n\ge2\), isolate-free graph, and \(w\ge1\), not a bounded numerical check. The complexity and threshold-independent corollaries are human-readable mathematical deductions and are not formalized as complexity-class statements in Lean.
+
+The included scoped source is derived from the first three sections of the research formalization; unrelated three-leaf and grid results are excluded. Dependency modules are the previously released sources. \texttt{verify.sh} rebuilds them from source with warnings treated as errors and prints the standard axiom audit. The axiom report and a finite sanity check are included.
+
+\noindent\textbf{AI disclosure.} Substantial AI assistance (including GitHub Copilot and OpenAI Dot) was used in research, verification, and preparation. The author is responsible for the claims. This unrefereed work does not resolve P versus NP.
+
+\begin{thebibliography}{9}
+\bibitem{chainbags} A. Bondarionok. NP-completeness of chain-bag recognition on totally balanced matrices. Unrefereed preprint, 25 December 2026. \href{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-NP-Completeness}{Public preprint and artifacts}.
+\bibitem{arnborg} S. Arnborg, D. G. Corneil, A. Proskurowski.
+Complexity of finding embeddings in a \(k\)-tree. \emph{SIAM J. Algebraic Discrete Methods} 8 (1987), 277--284. \href{https://doi.org/10.1137/0608024}{doi:10.1137/0608024}.
+\bibitem{bodlaender} H. L. Bodlaender. A linear-time algorithm for finding tree-decompositions of small treewidth. \emph{SIAM J. Comput.} 25 (1996), 1305--1317. \href{https://doi.org/10.1137/S0097539793251219}{doi:10.1137/S0097539793251219}.
+\bibitem{anstee} R. P. Anstee, M. Farber. Characterizations of totally balanced matrices. \emph{J. Algorithms} 5 (1984), 215--230. \href{https://doi.org/10.1016/0196-6774(84)90028-2}{doi:10.1016/0196-6774(84)90028-2}.
+\bibitem{hoffman} A. J. Hoffman, A. W. J. Kolen, M. Sakarovitch. Totally-balanced and greedy matrices. \emph{SIAM J. Algebraic Discrete Methods} 6 (1985), 721--730. \href{https://doi.org/10.1137/0606070}{doi:10.1137/0606070}.
+\bibitem{dallard} C. Dallard, F. V. Fomin, P. A. Golovach, T. Korhonen, M. Milani\v{c}. Computing tree decompositions with small independence number. \emph{ICALP 2024}, LIPIcs 297, 51:1--51:18. \href{https://doi.org/10.4230/LIPIcs.ICALP.2024.51}{doi:10.4230/LIPIcs.ICALP.2024.51}.
+\bibitem{dilworth} R. P. Dilworth. A decomposition theorem for partially ordered sets. \emph{Ann. of Math.} 51 (1950), 161--166. \href{https://doi.org/10.2307/1969503}{doi:10.2307/1969503}.
+\end{thebibliography}
+\end{document}

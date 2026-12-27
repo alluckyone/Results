@@ -1,0 +1,4 @@
+322 isolate-free bipartite matrices: exact height, intent counts, Gamma-free order, both hosts
+57 small bipartite matrices: independently exact antichain bag-width = bipartite charge
+5 isolate-free simple graphs, 14 exact threshold checks, 5 uniform-copy checks
+PASS (finite checks only)

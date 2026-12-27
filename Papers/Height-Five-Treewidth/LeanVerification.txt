@@ -1,0 +1,16 @@
+'ChainBags.ParameterizedWidth.completeGraph_treewidth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.ParameterizedWidth.apexGraph_treewidth_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.ParameterizedWidth.treeGraph_treewidth_exact_one' depends on axioms: [propext, Quot.sound]
+'ChainBags.ParameterizedWidth.cycleGraph_treewidth_exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.ParameterizedWidth.bipartiteEncode_isGammaFree' depends on axioms: [propext, Quot.sound]
+'ChainBags.ParameterizedWidth.bipartiteEncode_isBitreeConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainBags.ParameterizedWidth.bipartiteEncode_exact_height_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.ParameterizedWidth.bipartiteEncode_exact_intent_list' depends on axioms: [propext, Quot.sound]
+'ChainBags.ParameterizedWidth.thickenedIncidence_bipCharge_iff_treewidth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChainBags.ParameterizedWidth.treewidth_to_heightFive_gammaFree_bagWidth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
