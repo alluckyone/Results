@@ -1,0 +1,12 @@
+Fresh standalone rebuild, 28 December 2026 UTC; Python 3.12.16 and NumPy 2.3.5.
+All four shards completed; 2,048 of 2,048 seam/type components, 1,024 nonempty.
+letter periods {'PH': (5, 1), 'PL': (6, 1), 'TH': (7, 2), 'TL': (4, 2)}
+maximum lap threshold 6 number of laps 140
+orders, Hamiltonian, 2-factor, gap, no 2-factor: 189981 99670 113686 14016 76295
+Full unreduced replay exited 0; both bits matched predicted status at every order.
+TSV SHA256 eefe4943741bcef1761cff2b222554c4d0ec61cde3bc39122349c0ce63a24a3f
+Packed SHA256 10224d0b45b5b00bf065a4b7dec6c2b6a2e9747eadade6e0915d67237c43c60b
+Packed bytes 47496; byte-for-byte match of replay against archived certificate.
+Independent raw-edge audit: all 27 orders of T_n(51,94), n=725..751, matched.
+Lean 4.19.0 fresh Werror builds: 23 standard axiom reports, no sorry or native_decide.
+Scope: finite graph computations and written transfer/twin proof, Lean arithmetic guards only.
