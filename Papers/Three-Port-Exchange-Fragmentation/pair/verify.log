@@ -1,0 +1,28 @@
+shore matching census 30 Counter({2: 14, 3: 8, 1: 8})
+tour masks [('0x162864', 2), ('0x168921', 0), ('0x1a2264', 2), ('0x1a8321', 0), ('0x861862', 1), ('0x8a1262', 1), ('0xa50861', 0), ('0xa90261', 0)]
+tour adjacency [(0, 1), (0, 2), (0, 4), (1, 3), (2, 3), (2, 5), (4, 5), (4, 6), (5, 7), (6, 7)]
+host 18 edges [(0, 6), (0, 9), (0, 11), (1, 4), (1, 5), (1, 13), (2, 6), (2, 7), (2, 10), (3, 8), (3, 13), (4, 11), (4, 14), (5, 8), (5, 9), (6, 7), (7, 10), (8, 12), (9, 12), (10, 11), (13, 14), (15, 16), (15, 17), (16, 17), (3, 15), (12, 16), (14, 17)] seam [24, 25, 26] matchings 32
+pair peaks [1, 1, 1, 1, 1, 1]
+triple peaks {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 2, (1, 2, 0): 1, (2, 0, 1): 2, (2, 1, 0): 1}
+critical peak 2 witness [('0x250c30c', 0), ('0x192c10c', 1), ('0x422c50c', 2)]
+host 6 edges [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5), (0, 3), (1, 4), (2, 5)] seam [6, 7, 8] matchings 4
+pair peaks [1, 1, 1, 1, 1, 1]
+triple peaks {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+critical peak 1 witness [('0x92', 0), ('0x64', 1), ('0x109', 2)]
+equal-order control shore [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 6), (4, 7), (5, 6), (5, 8), (6, 9), (7, 8), (7, 10), (8, 11), (9, 10), (9, 12), (10, 13), (11, 12), (11, 14), (12, 15), (13, 14), (13, 15), (14, 15)]
+equal-order host 18 matchings 17
+equal-order pair peaks [1, 1, 1, 1, 1, 1] triple peaks {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+equal-order critical witness [('0x2492492', 0), ('0x190c30c', 1), ('0x4261861', 2)]
+fixed-label component sizes at ceilings 1,2: [[2, 2], [2], [2]] [[12], [5], [5]]
+length 1 peak-one words 3
+length 2 peak-one words 6
+length 3 peak-one words 10
+length 4 peak-one words 16
+length 5 peak-one words 26
+length 6 peak-one words 42
+length 7 peak-one words 68
+length 8 peak-one words 110
+length 9 peak-one words 178
+length 10 peak-one words 288
+length 11 peak-one words 466
+length 12 peak-one words 754

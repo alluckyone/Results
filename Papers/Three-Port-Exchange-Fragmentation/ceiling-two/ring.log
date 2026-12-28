@@ -1,0 +1,66 @@
+[
+  {
+    "r": 3,
+    "vertices": 90,
+    "total": 64,
+    "isolated": 10,
+    "twoFactorComponentSize": 64,
+    "legalExitHistogram": [
+      10,
+      48,
+      6,
+      0
+    ]
+  },
+  {
+    "r": 5,
+    "vertices": 150,
+    "total": 1024,
+    "isolated": 34,
+    "twoFactorComponentSize": 1024,
+    "legalExitHistogram": [
+      34,
+      430,
+      510,
+      50,
+      0,
+      0
+    ]
+  },
+  {
+    "r": 7,
+    "vertices": 210,
+    "total": 16384,
+    "isolated": 130,
+    "twoFactorComponentSize": 16384,
+    "legalExitHistogram": [
+      130,
+      2604,
+      8176,
+      5012,
+      462,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "r": 9,
+    "vertices": 270,
+    "total": 262144,
+    "isolated": 514,
+    "twoFactorComponentSize": 262144,
+    "legalExitHistogram": [
+      514,
+      13698,
+      77436,
+      117588,
+      48618,
+      4266,
+      24,
+      0,
+      0,
+      0
+    ]
+  }
+]

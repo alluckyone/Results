@@ -1,0 +1,10 @@
+'ThreePortPairMinima.incidences_exact' does not depend on any axioms
+'ThreePortPairMinima.matchingCensus' does not depend on any axioms
+'ThreePortPairMinima.tourCensus' depends on axioms: [propext]
+'ThreePortPairMinima.tourLabels' depends on axioms: [propext]
+'ThreePortPairMinima.tourGraph' depends on axioms: [propext]
+'ThreePortPairMinima.peakTwoWitness' depends on axioms: [propext]
+'ThreePortPairMinima.exactTours' depends on axioms: [propext]
+'ThreePortPairMinima.activeToursAndWitness' depends on axioms: [propext]
+'ThreePortPairMinima.lowCounts' depends on axioms: [propext]
+'ThreePortPairMinima.lowConnected' depends on axioms: [propext]

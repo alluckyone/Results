@@ -1,0 +1,11 @@
+'ThreePortFragmentation.incidences_exact' does not depend on any axioms
+'ThreePortFragmentation.matchingCensus' does not depend on any axioms
+'ThreePortFragmentation.capActive' depends on axioms: [propext]
+'ThreePortFragmentation.tourCensus' depends on axioms: [propext]
+'ThreePortFragmentation.tourLabels' depends on axioms: [propext]
+'ThreePortFragmentation.tourGraph' depends on axioms: [propext]
+'ThreePortFragmentation.lowCounts' depends on axioms: [propext]
+'ThreePortFragmentation.lowConnected' depends on axioms: [propext]
+'ThreePortFragmentation.closedCensus' does not depend on any axioms
+'ThreePortFragmentation.closedTwo' depends on axioms: [propext]
+'ThreePortFragmentation.distinctLabelCosts' depends on axioms: [propext]
