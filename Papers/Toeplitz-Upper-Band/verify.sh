@@ -3,6 +3,8 @@
 # --full rebuilds all decorated maps, verifies their periods, recomputes every
 # representative outcome, and reruns the independent 27-order raw-edge audit.
 set -euo pipefail
+# Assertions are part of the verification; ignore inherited Python optimization.
+unset PYTHONOPTIMIZE
 cd "$(dirname "$0")"
 root="$PWD"
 work="$(mktemp -d)"

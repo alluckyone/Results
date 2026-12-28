@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Assertions are part of the verification; ignore inherited Python optimization.
+unset PYTHONOPTIMIZE
 cd "$(dirname "$0")"
 lean_bin="$(command -v "${LEAN:-lean}")"
 "$lean_bin" --version
