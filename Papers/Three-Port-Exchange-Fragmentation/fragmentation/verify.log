@@ -1,0 +1,10 @@
+local masks [['0x168921', '0x1a8321'], ['0xa50861', '0xa90261'], ['0x861862', '0x8a1262'], ['0x162864', '0x1a2264']] quotient [(0, 3), (1, 2), (2, 3)]
+local ceiling 2 label 0 size 12
+local ceiling 2 label 1 size 5
+local ceiling 2 label 2 size 5
+direct full census 53792 [(1, 288), (2, 2240), (3, 7408), (4, 13200), (5, 14018), (6, 9688), (7, 4844), (8, 1784), (9, 322)]
+physical pairs 41328 edges 624 component sizes Counter({16: 14, 64: 1})
+peak-2 physical routes 16 steps 64
+base vertices 4 host 60 tours 288 quotient components 15
+base vertices 6 host 90 tours 4224 quotient components 63
+base vertices 8 host 120 tours 66048 quotient components 255

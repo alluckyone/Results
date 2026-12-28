@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Three-Port Substitution Quotients and Exponential Component Traps in Hamiltonian Exchange Graphs},pdfauthor={Aliaksei Bondarionok}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\xor}{\mathbin{\triangle}}
+\title{Exact Three-Port Substitution Quotients and Exponential Component Traps in Hamiltonian Exchange Graphs}
+\author{Aliaksei Bondarionok}
+\date{28 December 2026 \\ \small Unrefereed preprint, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study exchanges of spanning $2$-factors in simple cubic graphs,
+where each move changes the edges of one arbitrary alternating cycle,
+and a component ceiling limits the number of cycles in each state.
+A fixed 16-vertex capped cubic graph gives a 3-port replacement
+with an exact quotient at ceiling two for arbitrary cubic bases.
+On $15m$ vertices for even $m\ge4$, the construction gives
+$2^m-1$ Hamiltonian-only exchange components, all mutually reachable
+at ceiling two. On $30r$ vertices for odd $r\ge3$, it gives
+$2^r+2$ isolated quotient vertices over an odd prism's vertical
+matching, each a physical component of $4^r$ two-cycle factors.
+Reaching a Hamiltonian cycle from any such component requires
+ceiling three, and ceiling three suffices. We also exhibit equal-order
+18-vertex hosts with identical pairwise minimum peaks but different
+exact boundary trace languages. The finite local certificates
+are verified in Lean~4.19.0; the universal substitution and
+component-count results are written proofs.
+\end{abstract}
+
+\section{Model and results}
+Let $G$ be a connected simple cubic graph. A state is a spanning
+$2$-factor $F$ of $G$, and $c(F)$ denotes the number of its
+cycles. Its complement $M=E(G)\setminus F$ is a perfect matching.
+Two distinct states are adjacent if their symmetric difference
+is one nonempty cycle. Equivalently $M\xor M'$ is one cycle:
+the symmetric difference of two perfect matchings is a disjoint
+union of alternating cycles. Isolated untouched vertices are
+ignored when speaking of the components of a difference.
+
+For a positive integer $k$, the ceiling-$k$ exchange graph
+$\mathcal E_k(G)$ is the induced exchange graph on the states
+with $c(F)\le k$. The peak of a path includes both endpoints.
+Unrestricted matching exchanges are always connected by switching
+the alternating components in the difference, but restricting the
+factor's component count can destroy this connectivity.
+A component of $\mathcal E_k(G)$ in the following results is
+a connected component of the full physical state graph, not a
+mere set of local labels.
+
+\begin{theorem}[Fragmentation at ceiling one]\label{thm:one}
+For every even $m\ge4$ there is a connected simple cubic graph
+on $15m$ vertices with $4^m+2\cdot2^m$ Hamiltonian cycles.
+Its ceiling-one exchange graph has exactly $2^m-1$ components:
+$2^m-2$ components of size $2^m$ and one of size $4\cdot2^m$.
+Every two Hamiltonian cycles are connected at ceiling two.
+\end{theorem}
+
+\begin{theorem}[Traps at ceiling two]\label{thm:two}
+For every odd $r\ge3$ there is a connected simple cubic graph
+on $30r$ vertices with at least $2^r+2$ connected components
+of $\mathcal E_2(G)$ containing no Hamiltonian cycle.
+Each of these components contains exactly $4^r$ physical
+two-cycle factors. From each such factor the optimum peak
+to the set of Hamiltonian cycles is exactly three.
+The count $2^r+2$ is exact for the specified vertical-matching
+fiber of the construction, not necessarily for the entire graph.
+\end{theorem}
+
+The two results follow from a common 3-port substitution quotient.
+We first give the local graph, the precise language obstruction
+it realizes, and its finite certificate.
+
+\section{A fixed capped shore}\label{sec:local}
+Let $H$ have vertices $0,1,\ldots,15$, with cap $0$ and the following
+ordered edges (indices start at zero):
+\[
+\begin{array}{rrrr}
+(0,4)&(0,13)&(0,15)&(1,7)\\
+(1,10)&(1,12)&(2,5)&(2,6)\\
+(2,14)&(3,7)&(3,8)&(3,11)\\
+(4,9)&(4,14)&(5,12)&(5,15)\\
+(6,9)&(6,10)&(7,8)&(8,11)\\
+(9,13)&(10,13)&(11,12)&(14,15)
+\end{array}
+\]
+Thus $H$ is connected, simple and cubic. The three cap ports are
+$0,1,2$ in this edge ordering. A local state is written as a
+hexadecimal perfect matching mask; bit $i$ specifies whether edge
+$i$ is in the matching. Its capped factor has exactly one
+omitted port, called its label. A local tour is a state whose
+complement is connected.
+
+For exact enumeration, choose the least uncovered vertex and
+recursively pair it with each uncovered neighbor, deleting both.
+The empty set has one matching. This partitions matchings by
+the least vertex's partner, so all matchings are enumerated
+without duplicates. Count connected components on the selected
+edge support, ignoring inactive vertices. This yields exactly
+30 matchings of $H$, of which eight are tours. The complete
+same-label tour components are:
+\[
+\begin{array}{ccl}
+\hline
+\mathrm{class}&\mathrm{label}&\mathrm{hex\ masks}\\
+\hline
+A&0&168921,\ 1a8321\\
+B&0&a50861,\ a90261\\
+C&1&861862,\ 8a1262\\
+D&2&162864,\ 1a2264\\
+\hline
+\end{array}
+\]
+Each consists of two adjacent tours. After contracting these
+same-label edges, the only remaining adjacencies form the path
+\[
+               A\ --\ D\ --\ C\ --\ B.
+\]
+Within each fixed label at ceiling two all the capped states
+are connected; the respective numbers of states are 12, 5, and 5.
+
+Two additional finite checks will be used. First, if no
+port edges of a substituted factor are used, its local matching
+must cover the remaining vertices of $H$ after removing
+$0,4,13,15$. There are exactly two such matchings, masks
+$94310$ and $54910$; in either case the internal complement
+of that matching has exactly two closed cycles.
+
+Second, for a source label $l$ and a target tour class $X$
+of a different label, let $d(l,X)$ be the smallest $c(F)-1$
+over all capped source factors of label $l$ with $c(F)\le2$
+having one exchange to a tour in $X$. The exact table is
+\[
+\begin{array}{c|rrrr}
+l & A & B & C & D\\\hline
+0 & - & - & 0 & 0\\
+1 & 1 & 0 & - & 0\\
+2 & 0 & 1 & 0 & -
+\end{array}
+\tag{1}\label{eq:cost}
+\]
+A dash denotes the same-label case, which is not used in this
+cost function. Every finite value is attained.
+In particular the two unit entries require a capped source state
+having two cycles, not a tour.
+
+All of this local data is checked from the edge list using
+exhaustive integer mask computations. The accompanying Lean
+certificate \texttt{fragmentation/LeanAuditVerified.lean} checks
+the literal incidence list, matching census, exact tour graph,
+fixed-label connectivity, closed matching count and all eight
+minimum costs, using kernel computation. The component algorithm
+repeatedly closes a set of vertices under the selected edge list:
+after $|V|$ passes the closure contains exactly the vertices
+reachable by an edge path, as each pass preserves reachability
+and includes every vertex one step farther away. Counting the
+first active vertex in each not-yet-seen closure counts precisely
+the components of the edge support. This explains the finite
+computation used in the certificate, not a separate Lean theorem
+about abstract graph connectivity.
+
+\section{A boundary language obstruction}
+To see why a single label and pairwise transition minima are not
+enough, delete cap 0 from $H$ and from a copy of $K_4$, and join
+their sorted port neighbors bijectively. This gives a simple
+18-vertex cubic graph, with a specified three-edge cut.
+Use the unique omitted seam edge as the trace label whenever
+exactly two factor edges cross the cut. A trace is the word
+of consecutive distinct labels, suppressing steps that leave
+the label unchanged. We consider traces with Hamiltonian endpoints
+whose labels match the first and last symbols; no individual
+endpoint tour is prescribed and inactive cut visits are forbidden.
+
+\begin{lemma}[Exact trace language]\label{lem:trace}
+There are two equal-order 18-vertex connected simple cubic hosts
+having identical minimum peaks for every ordered one-symbol or
+two-distinct-symbol trace (all equal to one). In one host a reduced
+trace has minimum peak one exactly when it avoids both consecutive
+subwords $102$ and $201$; otherwise its minimum peak is two.
+The other admits all reduced traces at peak one.
+For length $L\ge2$ the first host admits precisely $2F_{L+2}$
+words at peak one, where $F_1=F_2=1$; all
+$3\cdot2^{L-1}$ reduced words are admitted at peak two.
+\end{lemma}
+\begin{proof}
+In the host constructed from $H$ and the triangle $K_4-0$,
+enumeration gives 32 complementary matchings and exactly eight
+tours. Their complete tour adjacency list in the order
+\[
+\begin{split}
+ &(182d124,\ 1835064,\ 194a10c,\ 195204c,\
+   250c30c,\ 251424c,\ 422c50c,\ 423444c)
+\end{split}
+\]
+is
+\[
+ 01,06,17,23,24,35,45,46,57,67,
+\]
+with labels $0,0,0,0,1,1,2,2$.
+The matching masks refer to the renumbered host edge list in
+\texttt{pair/verify.py}. After contracting same-label moves the
+quotient is the path with labels $0,2,1,0$. Every walk on this path
+can be realized using same-label preparation; every physical tour
+path projects to such a walk. Each internal zero must have two
+equal neighboring labels, and this is the only obstruction. The unique neighboring symbol of an endpoint zero selects its correct copy.
+
+At ceiling two the active fixed-label components have sizes
+$12$, $5$, $5$ and are connected. Every pair of distinct labels has
+a tour-to-tour edge somewhere, so preparation within the current
+label and then crossing realizes any prescribed reduced word
+with Hamiltonian endpoints. In particular the two-move trace
+$250c30c\to192c10c\to422c50c$ realizes $102$ at peak two.
+
+For the control replace $H$ by a capped 16-vertex graph obtained
+by six successive triangle expansions in $K_4$, always expanding
+the largest-numbered vertex, so cap 0 is untouched. A triangle
+expansion replaces a vertex of degree three by a triangle,
+attaching its three former neighbors to distinct triangle
+vertices. Each original tour lifts uniquely by the path spanning
+the triangle between its two used ports. For an exchange changing
+the omitted external edge, the two corresponding internal paths
+differ by the path linking the changed ports; if the omitted port
+is the same the entire local path agrees. Therefore each original
+one-cycle exchange lifts to one cycle. The three tours of capped
+$K_4$ realize all pair transitions; their lifts, glued to a fixed
+triangle, realize every reduced word. Direct enumeration checks
+the 18-vertex control's 17 matchings and witnesses of all distinct
+triples at peak one.
+
+Finally for a walk of length $L\ge2$ in the four-vertex path,
+the label word determines the walk uniquely. Let $e_L,i_L$ be the
+number of walks with $L$ vertices ending at a particular end
+or inner vertex. Reflection gives $e_1=i_1=1$,
+$e_{L+1}=i_L$, $i_{L+1}=e_L+i_L$. Thus the total is
+$2(e_L+i_L)=2F_{L+2}$. There are three words at length one
+and $3\cdot 2^{L-1}$ reduced words at larger lengths without
+restriction.
+\end{proof}
+
+\section{An exact ceiling-two quotient}\label{sec:quotient}
+Let $J$ be any connected simple cubic base graph, with at least
+four vertices. Replace each vertex $v$ by a copy of $H-0$ and
+assign its three incident base edges bijectively to the local
+ports $0,1,2$. Join the ports corresponding to each base edge.
+Call the resulting connected simple cubic graph $G(J)$.
+A local labeling need not assign the same label to both ends
+of a base edge. Each replacement has 15 vertices.
+
+\begin{lemma}[Projection and cycle count]\label{lem:projection}
+Every state of $G(J)$ at ceiling two crosses every gadget
+boundary in exactly two edges. More generally, among factors
+crossing each boundary in two edges, there is a bijection
+between physical factors and pairs $(b,(m_v)_v)$, where $b$
+is a base perfect matching and each capped local matching $m_v$
+has the label indicated by the omitted base edge at $v$.
+If $w(b)$ is the number of cycles in the base complement
+and $c(m_v)$ is the number in the capped local complement,
+the physical factor has
+\[
+             w(b)+\sum_v(c(m_v)-1)                 \tag{2}
+\]
+cycles.
+\end{lemma}
+\begin{proof}
+Parity across the three-edge cut gives zero or two selected
+edges. If zero, all three ports are in the complementary
+matching. Section~\ref{sec:local}'s closed-mask calculation
+forces two internal factor cycles. There are also vertices
+outside the gadget and therefore at least one further cycle,
+contradicting ceiling two.
+
+When exactly two seam edges are used, capping the chosen
+local stubs yields a spanning $2$-factor in $H$, whose port
+label omits the third edge. Removing the cap yields one path
+between the two chosen ports and $c(m_v)-1$ closed cycles.
+The omitted seam edges form a perfect matching of $J$.
+Conversely the paths can be glued along its complementary
+base cycles, and internal cycles are unchanged. The construction
+and its inverse prove both the bijection and formula.
+\end{proof}
+
+\begin{lemma}[Physical exchange criterion]\label{lem:exchange}
+For factors with exactly two seam edges at every gadget,
+a move keeping the base matching fixed is possible exactly
+when one gadget changes by a single local exchange.
+A move changing $b$ to $b'$ is possible if and only if:
+$b\xor b'$ is one alternating cycle with vertex set $S$;
+local states outside $S$ are identical; and every vertex
+of $S$ has a one-cycle capped local difference.
+\end{lemma}
+\begin{proof}
+With no seam change the difference is the disjoint union of
+local differences. With a seam change, each changed cut has
+exactly two changed cap edges; its capped difference has one
+cycle containing the cap. Delete the cap to obtain a path
+joining those stubs, leaving any additional closed difference
+cycles intact. The changed base edges are a disjoint union of
+cycles. For each such cycle the local port paths concatenate
+into one physical cycle. All additional closed differences and
+all differences away from changed vertices remain separate.
+Thus the physical difference is one cycle exactly under
+the three stated requirements. The reasoning is valid in
+cyclic bases, not only trees.
+\end{proof}
+
+Contract each connected component within a fixed-base fiber of
+$\mathcal E_2(G(J))$. By (2), when $w(b)=1$ at most one capped
+local factor has two cycles, and the others are tours. Every
+such fiber is connected: first normalize any slack shore to a
+tour, change other shores one at a time through their connected
+fixed-label graphs, and produce any target slack last.
+When $w(b)=2$, all local factors must be tours, and the fixed-base
+components are products of their same-label classes, by
+Lemma~\ref{lem:exchange}. Each product has size $2^{|V(J)|}$.
+
+\begin{theorem}[Exact quotient at ceiling two]\label{thm:quotient}
+The quotient vertices are one vertex per base tour, and, for
+each two-cycle base complement $b$, one vertex $(b,(X_v)_v)$
+per compatible vector of local tour classes. Distinct base
+matchings can have a quotient edge only if their difference is
+one cycle, on vertex set $S$. In that event:
+\begin{enumerate}
+\item Two base-tour vertices are always adjacent.
+\item From a base-tour vertex $b$ to a two-cycle vertex
+$(b',(X_v)_v)$ there is an edge exactly when
+$\sum_{v\in S}d(\mathrm{label}_b(v),X_v)\le1$.
+\item Two two-cycle vertices are adjacent exactly when
+their classes agree outside $S$, and along $S$ every
+pair of classes is adjacent in the local path $A$--$D$--$C$--$B$.
+\end{enumerate}
+Quotient reachability is equivalent to physical reachability
+at ceiling two. A supplied quotient walk of $q$ edges lifts
+between specified endpoints in at most
+$(q+1)11(|V(J)|+1)+q$ physical moves.
+\end{theorem}
+\begin{proof}
+For two tours choose any adjacent local tours of the required
+distinct labels on the changed vertices, and identical tours
+outside. For a tour and a two-cycle node, the latter cannot spend
+slack at any shore. Necessity of the sum condition follows from
+(2), the one-cycle criterion and the minimum local costs
+in (1); for sufficiency independently choose cost-attaining
+witnesses at the changed shores and identical local tours in
+the prescribed classes at all others. The source factor's
+total additional cycles are at most one. For two two-cycle
+nodes, identical masks outside $S$ require equal classes and
+the changed masks must be adjacent local tours. The local path
+contains all such class adjacencies and each is attained.
+This exhausts the cases of (2) and Lemma~\ref{lem:exchange}.
+
+Every contracted fiber is connected, so select compatible
+endpoints for each quotient edge and move within the fibers.
+Their diameters are at most $11(|V(J)|+1)$: the fixed-label
+capped graphs have at most 12 states, and one initial slack
+shore may need revisiting; any final slack is produced last.
+For two-cycle fibers the bound is even smaller, one move per
+coordinate. This proves the lifting bound. It is polynomial
+in the length of the supplied walk, not a bound on shortest
+quotient walks.
+\end{proof}
+
+\section{Exponential fragmentation at ceiling one}
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Let $J_m$ be $K_4$ with $(m-4)/2$ successive triangle expansions.
+The expansion preserves connected simple cubic graphs and gives
+a bijection of their Hamiltonian cycles by the unique path
+through each expanded triangle. Furthermore the three
+complementary perfect matchings of $K_4$ partition its edges;
+this property survives expansion: each external port is omitted
+by a different matching and the corresponding internal matching
+edge is the opposite triangle edge. Thus the three matchings
+$M_0,M_1,M_2$ complementary to the base tours partition the edge
+set, and the difference of any two is the spanning cycle
+complementary to the third.
+
+Substitute $H-0$ at every vertex and label the port of $M_j$ by $j$.
+Hamiltonian factors project to base tours: their cuts must be
+crossed twice and a local internal cycle is impossible.
+Above $M_0$ there are $4^m$ tours and $2^m$ same-base component
+vectors in $\{A,B\}^m$; above each other base tour there are
+$2^m$ tours and a single vector. Every vector is a connected
+fiber of size $2^m$. By Lemma~\ref{lem:exchange} the only
+inter-base quotient edges are
+$A^m$--$D^m$--$C^m$--$B^m$. All mixed vectors are isolated.
+This gives the exact component sizes and counts claimed.
+Theorem~\ref{thm:quotient} makes the three base-tour fibers
+connected to each other at ceiling two, with all tours included.
+For example, normalizing the local components one at a time
+and then crossing the base gives a linear upper bound in $m$;
+the construction asserts exponential fragmentation, not an
+exponential distance lower bound.
+\end{proof}
+
+\section{Exponential traps at ceiling two}
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Take the odd prism $J=C_r\square K_2$ on $2r$ vertices.
+At each vertex label its vertical rung 0, forward ring edge 1,
+and backward ring edge 2. The all-rung base matching $b_0$
+has complement exactly the two ring cycles. Above $b_0$ each
+quotient vertex is an $A/B$ vector over the $2r$ vertices,
+representing $2^{2r}=4^r$ physical factors.
+
+An alternating cycle relative to $b_0$ alternates vertical
+edges and horizontal ring edges. Contract each traversed rung.
+No rung is visited twice, so the contracted cycle in the doubled
+ring is either two parallel edges at adjacent rungs or a cycle
+going around the whole ring. The full ring would have to switch
+layers at every rung, impossible for odd $r$. Hence each
+base matching adjacent to $b_0$ is a toggle along one
+square at consecutive rungs $i,i+1$. Its complement joins the
+two rings after cutting each once, and is a single tour.
+There is no departure from this fiber to a different two-cycle
+base matching in one exchange.
+
+Write $a_i\in\{0,1,2\}$ for the number of $A$ classes at the
+two vertices of rung $i$. The adjacent tour after the square
+toggle uses labels 1 on rung $i$ and 2 on rung $i+1$.
+Theorem~\ref{thm:quotient} and (1) give the required shared slack
+to reach this $b_0$ vector from the adjacent tour fiber as
+\[
+                   d_i=a_i+(2-a_{i+1}).
+\]
+No exit is possible at ceiling two exactly when all $d_i\ge2$,
+equivalently $a_i\ge a_{i+1}$ for every $i$ cyclically.
+Thus all $a_i$ must be equal. At values 0 and 2 there is exactly
+one vector each. At value 1 every rung independently chooses
+which of its two vertices is $A$, giving $2^r$ vectors.
+These $2^r+2$ quotient nodes are isolated in the entire
+ceiling-two quotient, their physical components each have
+$4^r$ factors, and none contain a Hamiltonian cycle. Every
+other vector of that fiber has a quotient edge to a base tour.
+
+At ceiling three hold $b_0$ fixed, change the class at one
+shore through its connected fixed-label low graph and return it
+to a tour before the next change. Formula (2) bounds the peak
+by $2+1=3$. Prepare the classes with $B$ at the two label-1
+vertices and $A$ at the two label-2 vertices for a chosen
+square toggle; the table admits a free transition to the
+adjacent tour. Select the needed representatives within their
+classes. Lemma~\ref{lem:exchange} gives the physical exchange
+to a Hamiltonian cycle. The previously proved isolation
+excludes any peak-two path. This proves the exact optimum.
+The substituted graph has $15\cdot2r=30r$ vertices.
+\end{proof}
+
+\section{Reproduction and comparison with prior work}
+All finite local data and constructed examples have reproducible
+Python/JavaScript checks. An independent fresh replay of the
+60-vertex example enumerates 53,792 physical perfect matchings,
+including 288 tours, checks all 41,328 unordered tour pairs, and
+finds 624 exchange edges and component sizes 14 times 16 and
+once 64. Sixteen physical normalization paths use 64 local
+exchanges in total. Larger examples on 90 and 120 vertices
+check constructed tours and the proved quotient, not every
+physical matching. The ceiling-two quotient was independently
+audited at ring lengths 3, 4 and 5, constructing explicit
+physical endpoints for every accepted distinct-base quotient
+edge and checking the shared-budget table. The odd-ring
+enumeration through $r=9$ confirms the predicted isolated
+counts 10, 34, 130, 514. It does not replace the cyclic proof.
+
+The two Lean~4.19.0 certificates check the finite capped-shore
+and bad-host masks, the complete tour graph, active seam status,
+ceiling-two fixed-label local connectivity, cost table and the
+critical witness. They compile with warnings as errors. The
+21 axiom reports are either axiom-free or use \texttt{propext}
+only. The universal substitution, quotient, infinite families,
+control expansion and language count are written arguments,
+not end-to-end Lean theorems. Positive physical endpoint and
+negative quotient checks are independently reproduced by the
+supplied external programs.
+
+Ito et al.~\cite{ito} study the same unrestricted matching
+exchange, optimizing the number of moves. Their unrestricted
+matching graph is connected by alternating-cycle exchanges;
+our restriction is the cycle count of the complementary
+factor. Takaoka~\cite{takaoka} studies reconfiguration by
+four-edge switches, a different operation. Stroh~\cite{stroh}
+studies bounded-size Hamiltonian switches and reconnecting
+$2$-factors of dense graphs. These models do not give the
+component-count-constrained quotient proved here. Earlier
+preprints of the author include component ceilings and
+winding clock trees~\cite{ceiling,clock}; exponentially many
+tour components in themselves are not the new claim. The
+contribution here is the exact arbitrary-base substitution
+quotient for this fixed gadget, its shared one-unit budget,
+the exact component sizes with a ceiling-one/ceiling-two
+separation, and actual exponential traps at ceiling two that
+need peak three to reach a tour. No shortest-path hardness
+claim follows from a large quotient or a large number of
+components. The family is not asserted bipartite or minimal.
+
+\paragraph{Disclosure.} This is an unrefereed preprint by
+Aliaksei Bondarionok. Substantial AI assistance was used:
+the construction and original proofs were developed in
+hourly ChatGPT research, and the independent proof audit,
+optimized kernel certificates and manuscript were developed
+with OpenAI Dot assistance. The author is responsible for
+the claims. No assertion of literature priority, peer
+review, PSPACE-hardness or resolution of P vs NP is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi,
+and Y. Okamoto, Shortest reconfiguration of perfect matchings via
+alternating cycles, \emph{SIAM Journal on Discrete Mathematics}
+\textbf{36} (2022).
+\href{https://doi.org/10.1137/20M1364370}{doi:10.1137/20M1364370}.
+\bibitem{takaoka} A. Takaoka, Complexity of Hamiltonian cycle
+reconfiguration, \emph{Algorithms} \textbf{11}(9) (2018), 140.
+\href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+\bibitem{stroh} F. J. M. Stroh, \emph{Hamilton cycles and
+algorithms}, thesis, University of Amsterdam (2022), Chapter 4.
+\href{https://pure.uva.nl/ws/files/68922907/Thesis.pdf}{Thesis}.
+\bibitem{ceiling} A. Bondarionok, Component ceilings in
+alternating-cycle reconfiguration, unrefereed preprint (2026).
+\href{https://github.com/alluckyone/Results/tree/main/Papers/Component-Ceilings}{Preprint and files}.
+\bibitem{clock} A. Bondarionok, Exponential cycles in minimum
+bases of Hamiltonian exchange graphs, unrefereed preprint (2026).
+\href{https://github.com/alluckyone/Results/tree/main/Papers/Winding-Clock-Trees}{Preprint and files}.
+\end{thebibliography}
+\endgroup
+\end{document}
