@@ -10,9 +10,10 @@ A separate paper corollary takes n right vertices per input edge once and obtain
 
 ## Reproduction
 
-Lean 4.19.0 (Std only) and Python 3 (standard library):
+From this paper directory, use Bash with Lean 4.19.0 (Std only) and Python 3 (standard library):
 
-```sh
+```bash
+set -eo pipefail
 bash verify.sh | diff -u LeanVerification.txt -
 python3 -I -B check_small.py | diff -u SmallVerification.txt -
 ```
