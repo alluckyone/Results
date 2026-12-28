@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hamiltonicity and Spanning Cycle Covers in an Upper Band of Near-Double Toeplitz Graphs},pdfauthor={Aliaksei Bondarionok}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\T}{T_n(a,b)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Hamiltonicity and Spanning Cycle Covers in an Upper Band of Near-Double Toeplitz Graphs}
+\author{Aliaksei Bondarionok}
+\date{28 December 2026 \\ \small Unrefereed preprint, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the ordinary two-distance graph on $0,\ldots,n-1$ with jumps
+$a,b=2a-e$, we give an exact three-way classification in the band
+$5(a+b)\le n<8b$ when $e\ge7$, $3\nmid e$, $a>2e$, and
+$a\equiv\pm3\pmod{2e}$. Orders with no spanning $2$-factor, orders
+with a spanning $2$-factor but no Hamiltonian cycle, and Hamiltonian
+orders are distinguished by explicit modular and interval conditions.
+The proof uses an exact finite-state column transfer and a uniform
+reduction to bounded representatives. We independently replay
+189,981 representative orders, verify the arithmetic guard
+invariance in Lean~4.19.0, and give a separate raw-edge
+frontier enumeration and witnesses for one complete example band.
+The transfer and its geometric reduction are mathematical arguments
+with exhaustive finite computations, not end-to-end Lean theorems.
+\end{abstract}
+
+\section{The classification}
+For $0<a<b$, the graph $T_n(a,b)$ has vertex set
+$\{0,\ldots,n-1\}$ and an edge $\{x,y\}$ precisely when
+$|x-y|\in\{a,b\}$. Distances do not wrap around the vertex set.
+A spanning $2$-factor is a disjoint union of cycles covering every
+vertex; a Hamiltonian cycle is a connected $2$-factor.
+We distinguish the three statuses no cover, cover only, and
+Hamiltonian. Throughout let
+\[
+ e\ge7,\quad 3\nmid e,\quad a>2e,\quad
+ a\equiv r\pmod{2e},\quad r\in\{-3,3\},\quad b=2a-e.
+\]
+In particular $\gcd(a,b)=1$. Put $L=a+b=3a-e$ and consider only
+$5L\le n<8b$. The length of this band is $a-3e$ if positive; otherwise
+the statement is vacuous. Write
+\[
+ t=n-5L,\qquad N=\frac{a-r}{2e}-1.
+\]
+
+\begin{theorem}[Three-way status]\label{thm:status}
+If $e$ is odd, $T_n(a,b)$ is Hamiltonian for even $n$ and has no
+spanning $2$-factor for odd $n$.
+
+If $e$ is even, set $w=\sgn(r)t\bmod 2e$, in $[0,2e)$.
+Define $M(e,w)$ by Table~\ref{tab:missing}, in which all displayed
+congruences are modulo $6$. For $w>e$ write $z=w-e$.
+The graph has no spanning $2$-factor if and only if $M(e,w)$ holds.
+
+Define $G(e,r,N,t)$ by the existence of an integer $1\le i\le N-1$
+and $y$ with $t=(2i-1)e+y$ satisfying
+\[
+ \left(|y|\le e-5,\quad |y|\equiv3-e\pmod6\right)
+ \quad\mathrm{or}\quad y=\sgn(r)((e-3)\bmod6).
+\]
+The graph has a cover but no Hamiltonian cycle if and only if
+$G$ holds. The predicates $M$ and $G$ are disjoint, and the graph
+is Hamiltonian exactly when neither holds.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c p{.38\linewidth} p{.40\linewidth}}
+\hline
+$e\bmod6$ & $0\le w\le e$ & $e<w<2e$ \\
+\hline
+$2$ & $w\ge3$, $w\equiv3$; or $w\ge8$, $w\equiv2$
+ & $6\le z\le e-8$, $z\equiv0$; or $11\le z\le e-3$, $z\equiv5$ \\[3pt]
+$4$ & $w\ge3$, $w\equiv3$; or $w\ge4$, $w\equiv4$
+ & $6\le z\le e-4$, $z\equiv0$; or $7\le z\le e-3$, $z\equiv1$ \\
+\hline
+\end{tabular}
+\caption{Missing-cover predicate $M$ for even $e$.}
+\label{tab:missing}
+\end{table}
+
+\begin{corollary}[Counts in a nonempty band]\label{cor:counts}
+For even $e$, write $k=\lfloor e/6\rfloor$ and
+$(P,Q)=(2k,2k-2)$ if $e\equiv2\pmod6$, or
+$(P,Q)=(2k+2,2k)$ if $e\equiv4\pmod6$.
+The number of no-cover orders is
+\[
+ (N-1)(P+Q)+
+ \begin{cases}P&r=3,\\Q&r=-3.\end{cases}
+\]
+Exactly half have even order. The number of cover-only orders is
+$(N-1)(2k+1)$, all even; the remaining orders are Hamiltonian.
+\end{corollary}
+
+For example, $(a,b)=(51,94)$ has $e=8$, $r=3$, and band $725\le n\le751$.
+There are no covers at $728,733,744,749$, cover-only orders
+$732,734,738$, and Hamiltonian cycles at the other twenty orders.
+In particular the three even orders $726,728,732$ exhibit all
+three statuses (not a bipartite parity artifact).
+
+\section{Column transfer}\label{sec:transfer}
+We use the residue-column coordinates of distance graphs
+\cite{lrs}. For residue $c$ modulo $L$, the column consists of
+$c+pL$ where $0\le p<h(c)$ and
+$h(c)=6$ if $c<t$, or $5$ otherwise. Read residues in the cyclic order
+$c=ai\bmod L$. Since $b=L-a$ and $\gcd(a,L)=1$, all edges occur
+between consecutive columns. Put $\epsilon=[c+a\ge L]$.
+An edge from level $p$ of column $c$ to level $q$ of the next
+column exists precisely when
+\[
+ q\in\{p+\epsilon,\ p+\epsilon-1\}
+\]
+and both levels are within their columns. This follows by taking
+ordinary differences $+a$ or $-b$ and exhausts the undirected edges.
+
+We explain the exact decision transfer used in the finite check,
+including what is tested at the cyclic seam. Fix any set $B$ of
+seam edges from the final column to the first, subject to the degree
+bound two. For $2$-factor feasibility, a state records each current
+vertex's incoming degree. Choose the outgoing incident edges so
+its total degree is exactly two; discard choices giving a next
+vertex degree greater than two. Initialize with the incoming
+degrees contributed by $B$, and finish by satisfying all final
+degrees using precisely $B$. This gives a bijective enumeration of
+the permitted partial edge selections (states can identify
+selections with the same extension possibilities).
+
+For Hamiltonicity retain also the pairing of open path ends.
+Give each selected seam edge a distinct persistent port. At the
+first column attach the appropriate ports and include both free ends
+of each isolated vertex. When adding edges, join the corresponding
+path ends and reject any closed cycle before final closure. A
+processed vertex has degree two; thus a partial component with
+unfilled degree is a path, including isolated vertices with two
+unfilled ends. Its endpoints, incoming degrees and seam ports
+are all the information necessary for future connections. At the
+end add the chosen seam connections and require a single component.
+These operations give exactly the connected spanning degree-two
+selections. The cut immediately before any lap (defined below)
+is forced to be used: its first column is nonwrapping to the next,
+and its level-zero vertex has at most one outgoing neighbor.
+A spanning $2$-factor must therefore have an incoming seam edge.
+Consequently rejecting a premature cycle cannot discard a Hamiltonian
+cycle lying wholly away from the seam. The transfer handles each
+$B$ independently and takes the disjunction over them.
+
+The implementation \texttt{frontier.py} uses degrees and union--find
+for this path pairing. For verification we determinize the transfer
+by taking subsets of states, with the last column type included.
+Each word gives a function $R$ on all reachable decorated subsets
+and a vector $Q$ giving its result from the permitted initial seeds
+for each preceding column type. A missing seed is marked separately
+from an empty reachable subset. Composition of two words acts as
+$(R_2\circ R_1,R_2\circ Q_1)$. This equality includes seeds, and
+the first height and last column type are fixed under positive powers.
+For a fixed seam set and kind of test, reachability closes under the
+four letter words below; breadth-first enumeration gives the whole
+finite domain. Components can be handled one at a time, since no
+transition changes its seam set or test kind.
+
+\section{A finite representative lemma}\label{sec:twins}
+Write $a=Ae+\kappa$, $t=ue+\tau$ with $0\le\kappa,\tau<e$, and
+$V=A-1-u$. Here $\kappa=3$ or $e-3$. A rotation $x\mapsto x+e\bmod a$
+enumerates the lap points. If $x<a-e$, the residues
+$x,x+a,x+2a$ form a three-column letter $T$; otherwise
+$x,x+a$ form a two-column letter $P$. Each ends with its only
+wrapping step. Starting at $0$, these concatenate the entire
+$a$-step residue traversal: $3a\equiv e\pmod L$ gives the first case,
+and $x+2a\equiv x-a+e\pmod L$ gives the second case.
+After a $P$ the next start lies in $[0,e)$.
+The succession of lap starts is $x_0\mapsto x_0-\kappa\bmod e$.
+Since $t<a-3e$, the $P$ is always low-height $5$; use labels
+$P_H,T_H,T_L$ according to whether the first height is 5 or 6.
+The letter shapes (height, wrap) are
+\[
+ T_L:(6,0),(5,0),(5,1),\quad
+ T_H:(5,0),(5,0),(5,1),\quad P_H:(5,0),(5,1).
+\]
+For completeness the computation also includes $P_L:(6,0),(5,1)$.
+
+Within one lap starting at $x_0$, the points advance by $e$ until
+the final $P$. The word is $T_L^\beta T_H^\gamma P_H$, where
+\[
+ \beta=u+[x_0<\tau],\qquad
+ \gamma=V+[x_0<\kappa]-[x_0<\tau].
+\]
+Thus the word assigned to a lap depends only on the interval containing
+its start in the circle cut at $0,\kappa,\tau$.
+The finite period calculation is shown in Table~\ref{tab:periods}.
+The equality of the decorated maps is checked on all reachable
+subsets and seed vectors, not only at observed inputs.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\hline
+word & preperiod at most & period divides \\
+\hline
+$P_H$ & 5 & 1 \\
+$P_L$ & 6 & 1 \\
+$T_H$ & 7 & 2 \\
+$T_L$ & 4 & 2 \\
+all 140 reduced lap words & 6 & 2 \\
+\hline
+\end{tabular}
+\caption{Exact finite decorated-map identities, as checked by
+\texttt{component\_periods.py}. The four letter periods are tested
+on 2,048 independent seam/type components, 1,024 nonempty.
+The lap check takes $0\le\beta\le6$, $0\le\gamma\le9$ and both $P$ letters.}
+\label{tab:periods}
+\end{table}
+
+\begin{lemma}[Bounded representatives]\label{lem:twin}
+Every admissible order in the band has a representative of the same
+three-way status with $7\le e'\le61$, $a'\equiv r\pmod{2e'}$, and
+$\lfloor a'/(2e')\rfloor\le9$. It is obtained by the following
+arithmetic clipping. Replace $u,V\ge10$ by $8+(u-8)\bmod2$ and
+$8+(V-8)\bmod2$, respectively; keep smaller values.
+Cut $[0,e)$ at the distinct points $0,\kappa,\tau$.
+Replace each arc length $d\ge30$ by $24+(d-24)\bmod6$,
+leaving shorter arcs fixed. Let $e',\kappa',\tau'$ be the new
+length and marked positions; set $A'=u'+V'+1$,
+$a'=A'e'+\kappa'$, $t'=u'e'+\tau'$, $n'=5(3a'-e')+t'$.
+\end{lemma}
+\begin{proof}
+Clipping $u$ changes all $\beta$ by an even amount, starting
+at no less than eight in the shorter word; clipping $V$ changes
+all $\gamma$ by an even amount, starting at no less than seven.
+The letter periods therefore preserve their decorated maps.
+
+For the arcs, the lap starts follow a rotation of step $+3$ or
+$-3$ modulo $e$. For the positive direction, start at $0$.
+The traversal consists of three increasing passes, one per residue
+modulo three: after wrapping, the next start is its previous
+residue minus $e$ modulo three. The order of these passes depends
+only on $e\bmod3$, and all three residues occur. For the negative
+direction, reverse the positive cyclic traversal (or start at $e-1$
+and use three decreasing passes). Because all marked arc endpoints
+and $e$ keep their residues modulo three, reducing an arc by
+a multiple of six reduces each pass's number of points in that arc
+by an even amount and preserves the order of blocks of equal laps.
+Every changed arc has new length at least 24, so each pass retains
+at least eight points of that arc. The lap period identities from
+step six apply; unchanged empty intersections with short arcs cause
+no difficulty. A cyclic rotation of lap boundaries does not affect
+the physical graph verdict. Thus the actual cyclic word and its
+shortened word give the same result by composition of decorated maps.
+
+The distinguished short arc of length three on one side of
+$\kappa$ is unaffected, even if cut by $\tau$. At most two other
+arcs need be considered and each is at most 29 after clipping;
+so $e'\le61$. Clipping preserves $e\bmod6$, hence $3\nmid e'$;
+if any arc changed then $e'\ge24$ and otherwise $e'=e$.
+The parity of $A$ is preserved, so $a'\equiv r\pmod{2e'}$.
+Since $u',V'\le9$, $A'\le19$ and $\lfloor a'/(2e')\rfloor\le9$.
+The strict band bound $t<a-3e$ is equivalent to $V>2$ or
+$V=2$ and $\tau<\kappa$, as follows by substitution. Both conditions
+are preserved. Also $a'>2e'$ since $A'$ is unchanged when small
+and remains at least two when clipped. Finally $n'\ge5L'$ and
+$n'<8b'$ by the preserved band bound.
+\end{proof}
+
+\section{Proof of the classification}
+We prove the predicted statuses invariant under Lemma~\ref{lem:twin}.
+For odd $e$, the two jumps are odd, so odd vertex order cannot
+have a spanning $2$-factor by bipartiteness. The parity of $n$
+is preserved: $L$ is even and $t=ue+\tau$ has unchanged parity.
+
+For even $e$, the signed residue is, for $r=3$,
+$(u\bmod2)e+\tau$. For $r=-3$ and $\tau>0$ it is
+$(1-u\bmod2)e+e-\tau$; when $\tau=0$ it is $(u\bmod2)e$.
+Hence the branch of Table~\ref{tab:missing} is invariant, including
+the endpoints $w=0,e$. Each relevant quantity is $\tau$ or $e-\tau$
+(or $e$ at an endpoint); its residue modulo six is invariant.
+Rewrite guards of the form $z\le e-c$ as $e-z\ge c$.
+All fixed cutoffs are at most eleven. Any sum of marked arcs
+containing a changed arc is at least 24 before and after clipping;
+any other sum is unchanged. Thus all cutoff comparisons, and $M$,
+are invariant.
+
+For $G$, the only possible cluster is $i=\lfloor u/2\rfloor+1$,
+since any permitted $|y|<e$. Here $y=\tau$ for odd $u$ and
+$y=\tau-e$ for even $u$. The cutoff $i\le N-1$ is equivalent to
+$V\ge4$ for $r=3$ (even $A$), or $V\ge3$ for $r=-3$ (odd $A$).
+This remains invariant under clipping $V$. The condition
+$|y|\le e-5$ says that the complementary length is at least five.
+The signed extra point has magnitude either one or five since
+$e\equiv2,4\pmod6$. Its sign is fixed by the parity of $u$ and the
+sign of $r$, and its equality to one of the two arc sums is invariant
+by the same small-cutoff principle. All conditions of $G$ survive
+the clipping. These arithmetic deductions, including the literal
+table-to-guard translation and cluster-coordinate equivalence,
+are verified by \texttt{UpperBandGuards.lean} and
+\texttt{UpperGapGuards.lean} with standard axioms.
+
+It remains to evaluate the finite box $7\le e\le62$, $3\nmid e$,
+$1\le\lfloor a/(2e)\rfloor\le9$, $a\equiv\pm3\pmod{2e}$,
+using the actual words without reducing powers by periods.
+(The one extra boundary $e=62$ is harmless.) The exact computation
+tests both Hamiltonicity and $2$-factor feasibility. It asserts
+equality of both predicted bits for each order, not just the
+number or locations of one kind of failure. The totals are:
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+ & orders & no cover & cover only & Hamiltonian \\
+\hline
+even $e$ &95,063&28,836&14,016&52,211\\
+odd $e$ &94,918&47,459&0&47,459\\
+total &189,981&76,295&14,016&99,670\\
+\hline
+\end{tabular}
+\end{center}
+The finite results prove the assertion on the bounded representatives
+and hence, by Lemma~\ref{lem:twin} and guard invariance, for all
+admissible inputs. This proves Theorem~\ref{thm:status},
+conditional only on the exact finite computations reproduced by the
+accompanying programs.
+
+\begin{proof}[Proof of Corollary~\ref{cor:counts}]
+Count the arithmetic progressions in the first and second halves
+of $M$. They have respective counts $P,Q$ given above, with
+opposite parities paired in each half. The nonempty band has length
+$(N-1)2e+e+r$. Its first $N-1$ full periods each contribute $P+Q$;
+the residual prefix contributes exactly $P$ for $r=3$ since
+the next second-half point has $z\ge6$, and exactly $Q$ for $r=-3$
+by reflection (the first-half endpoint $w=0$ is absent).
+The parity pairing is preserved by reflection and change of origin.
+For $G$, each of the $N-1$ clusters has $k$ positive and $k$ negative
+offsets in the central arithmetic progression, and the extra point
+is outside that progression. All these offsets are odd and
+the clusters are disjoint and contained in the band.
+For even $e$, $a$ and $L$ are odd, so odd $t$ corresponds to even
+$n$. The remaining orders are Hamiltonian by the theorem.
+\end{proof}
+
+\section{Verification, scope and related work}
+The finite transfer is reproducible with Python~3 and NumPy.
+In addition to the decorated-map identities, a packed certificate
+retains both outcome bits for every representative order.
+A separately implemented finite raw-edge frontier algorithm starts
+from actual edges $|x-y|\in\{51,94\}$, enumerates the seam subsets
+and open paths by their edge-end pairings, and checks all 27 orders
+in the worked example. It reproduces exactly four no-cover and
+three cover-only orders; concrete cycles and the exhaustive
+negative-case search records for $726,728,732$ accompany the paper.
+No claim is made that the covering cycles have a minimum number
+of components. These are finite computational proofs, not
+independent formal proofs of every transfer state or negative
+certificate.
+
+The earlier work of van Dal et al.~\cite{vd} (see also
+Heuberger~\cite[Theorems 7 and 9]{heub}) establishes Hamiltonicity when $a,b$
+are coprime and $n$ is a multiple of $a+b$, in particular the left
+endpoint $5L$. Its lower non-Hamiltonicity interval ends before our
+band. L\"owenstein, Rautenbach and Sot\'ak~\cite{lrs} establish
+eventual Hamiltonicity at every parity-eligible order for fixed
+coprime jumps; our contribution is the explicit three-way status
+within a particular band, not another eventual-existence assertion.
+White, Guy and Scheidler~\cite{wgs} study the same cycles as
+difference necklaces, including finite-state enumeration and
+recurrences. Our transfer method is related to that approach;
+the contribution here is a bounded-representative reduction giving
+uniform residue formulas for both existence questions.
+A separate earlier preprint of the author treats $b=2a-1$ for all
+orders~\cite{near}; the present residue family has $e\ge7$,
+different formulas, and a restricted band.
+
+The gap formula and initial twin construction were developed with
+Claude Code in private Math research (Theorems 164 and 166).
+The missing-cover criterion, per-class counts, low-memory finite
+replay and the independent arithmetic audit were developed with
+OpenAI Dot assistance. The source bundle provides the exact
+algorithms for the scoped result, a fresh replay of the arithmetic
+Lean modules, and the explicit worked example. Lean verifies
+arithmetic, not the full graph-transfer computation or geometric
+reduction. The result does not classify all orders or all jump
+pairs and implies no general complexity separation.
+
+\paragraph{Disclosure.} This is an unrefereed preprint. Substantial AI
+assistance was used in developing, formalizing, independently checking
+and preparing the research. The author is responsible for the claims.
+No assertion of literature priority or peer review is made.
+
+\begin{thebibliography}{9}
+\bibitem{vd} R. van Dal, G. Tijssen, Z. Tuza, J. A. A. van der Veen,
+C. Zamfirescu and T. Zamfirescu, Hamiltonian properties of Toeplitz graphs,
+\emph{Discrete Mathematics} \textbf{159} (1996), 69--81.
+\href{https://doi.org/10.1016/0012-365X(95)00111-9}{doi:10.1016/0012-365X(95)00111-9}.
+\bibitem{heub} C. Heuberger, On Hamiltonian Toeplitz graphs,
+\emph{Discrete Mathematics} \textbf{245} (2002), 107--125.
+\href{https://www.math.aau.at/heuberger/publications/pdf/toeplitz.pdf}{Author preprint}.
+\bibitem{lrs} C. L\"owenstein, D. Rautenbach and R. Sot\'ak,
+On Hamiltonian paths and cycles in sufficiently large distance graphs,
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{16}(1) (2014), 7--30.
+\href{https://dmtcs.episciences.org/articles/1261/download}{Article}.
+\bibitem{wgs} E. P. White, R. K. Guy and R. Scheidler, Difference necklaces,
+\emph{Journal of Integer Sequences} \textbf{25} (2022), Article 22.5.3.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/White/white2.html}{Article}.
+\bibitem{near} A. Bondarionok, Hamiltonicity and spanning cycle covers
+for near-double jumps, unrefereed preprint (2026).
+\href{https://github.com/alluckyone/Results/tree/main/Papers/Toeplitz-Near-Double-Classification}{Source and preprint}.
+\end{thebibliography}
+\end{document}
