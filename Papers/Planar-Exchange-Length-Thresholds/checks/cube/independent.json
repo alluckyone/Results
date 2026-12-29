@@ -1,0 +1,36 @@
+{
+  "physicalVertices": 32,
+  "physicalEdges": 48,
+  "perfectMatchings": 729,
+  "hamiltonianCycles": 96,
+  "exchangeLengthHistogram": {
+    "6": 192,
+    "18": 648
+  },
+  "components": [
+    {
+      "cap": 5,
+      "count": 96
+    },
+    {
+      "cap": 6,
+      "count": 6
+    },
+    {
+      "cap": 10,
+      "count": 6
+    },
+    {
+      "cap": 14,
+      "count": 6
+    },
+    {
+      "cap": 17,
+      "count": 6
+    },
+    {
+      "cap": 18,
+      "count": 1
+    }
+  ]
+}

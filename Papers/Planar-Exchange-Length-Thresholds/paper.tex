@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Length Thresholds for Hamiltonian Exchanges in Planar Cubic Bipartite Graphs},pdfauthor={Aliaksei Bondarionok}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\mc}{\mathcal}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Exact Length Thresholds for Hamiltonian Exchanges\\in Planar Cubic Bipartite Graphs}
+\author{Aliaksei Bondarionok}
+\date{29 December 2026 \quad (unrefereed preprint, version 1)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study reconfiguration of Hamiltonian cycles by replacing edges along a single alternating cycle, with a bound on the number of edges in the exchange. A planar signing argument gives an exact parity invariant for arbitrary spanning 2-factors. A separate noncrossing-pairing identity determines the number of components created by a facial exchange. The realizable Hamiltonian-preserving exchange lengths in planar cubic bipartite 3-connected graphs are exactly $4r+2$, $r\ge1$. For every even prism on $N$ vertices we determine its entire weighted Hamiltonian exchange graph: its connectivity threshold is $N-2$, despite pathwidth at most five. We also give a family formed from cubes joined along three-edge interfaces. Every such cube tree admits an explicit route of at most $m+1$ moves between its Hamiltonian cycles, where $m$ is the number of cubes. For full cube trees of height $h$, length-capped reachability is exactly agreement on a depth prefix, and the connectivity threshold is $12\cdot2^h-6=\Theta(N^{\log_3 2})$. These results separate bounds on individual exchange length from move-count bounds. The arguments are mathematical proofs, accompanied by reproducible finite checks and scoped Lean certificates.
+\end{abstract}
+
+\section{Model and context}
+All physical graphs are finite, simple and undirected. A spanning 2-factor $F$ is identified with its edge set; write $c(F)$ for its number of cycles. A Hamiltonian cycle has $c(F)=1$. In a cubic host, the symmetric difference $F\sym H$ of two 2-factors has degree either zero or two at every vertex. A \emph{single exchange} is allowed exactly when the nonempty difference is one cycle, necessarily alternating between the two states. The length of the exchange is the number of edges in that cycle, not the number of removed edges. For a cap $\lambda\ge0$, let $\mc H_\lambda(G)$ have the Hamiltonian edge sets as vertices, and an adjacency whenever their single exchange has length at most $\lambda$. We keep all states Hamiltonian; routes through disconnected 2-factors are not permitted. The unrestricted graph is denoted $\mc H_\infty(G)$.
+
+Alternating-cycle reconfiguration of \emph{all} perfect matchings is studied by Ito et al.~\cite{ito}; in a cubic host the matching complement identifies those states with all 2-factors, not just Hamiltonian ones. Takaoka~\cite{takaoka} studies Hamiltonian reconfiguration under a four-edge switch, another specific move model. We restrict neither the allowed length to four nor the objective to the shortest number of moves. Instead our principal results are exact weighted exchange graphs and length-capped reachability on two explicit structural classes. The signing method, prism tour census and three-cut decomposition are classical or elementary antecedents; no priority is claimed for those ingredients.
+
+\section{Two planar identities}
+
+\begin{theorem}[Component parity]\label{thm:parity}
+Let $G$ be planar, cubic and bipartite, and let $F,H$ be spanning 2-factors. Write the nonempty components of $F\sym H$ as cycles of lengths $2k_1,\ldots,2k_d$. Then
+\[
+c(F)+c(H)\equiv \sum_{i=1}^{d}(k_i-1)\pmod2.
+\]
+For a single exchange of length $2k$, $c(H)-c(F)\equiv k-1\pmod2$. In particular no exchange of length divisible by four joins two Hamiltonian cycles.
+\end{theorem}
+
+\begin{proof}
+Fix orders on the two color classes, of equal size $n$. Every perfect matching $M$ induces a permutation of these lists; let $p(M)\in\{1,-1\}$ be its sign. If two matchings differ on cycles of lengths $2k_i$, their relative permutation has a cycle of length $k_i$ per changed component, and fixed points elsewhere. Hence
+\[
+p(M)p(N)=(-1)^{\sum_i(k_i-1)}.
+\]
+A planar bipartite Kasteleyn signing (see e.g.\ \cite[Sec.~3.1.1]{kenyon}) assigns signs to edges so that $p(M)s(M)$ is independent of the perfect matching $M$, where $s(X)$ denotes the product of signs on the edges of $X$.
+
+Here is a direct construction in the present setting. Work separately on each connected component in a plane embedding. There is no bridge, since for either side of a putative bridge the difference between the two color-class degree sums is both a multiple of three and $\pm1$. A bridgeless connected cubic graph has no cut vertex: such a vertex would split its three incident edges among at least two components, one attached by a single edge. Thus its face boundaries are cycles. Prescribe sign product $(-1)^{\ell-1}$ on every bounded face of length $2\ell$. Choose a spanning tree of the dual rooted at the outer face and assign signs to its edges from leaves to root, after assigning arbitrary signs to the remaining edges. This meets every bounded face equation.
+
+For a simple cycle $C$ of length $2k$, multiply the sign equations for faces inside it. If $v,e,f$ are the numbers of interior vertices, nonboundary edges in the disk, and faces inside it, Euler's relation is $v-e+f=1$ and the sum of the half-face-lengths is $k+e$. Thus $s(C)=(-1)^{k-1+v}$. If $C$ alternates with a perfect matching, its boundary vertices are matched on $C$ and its interior vertices are matched within the interior. Then $v$ is even. Applying this to the symmetric-difference cycles of two matchings proves $p(M)s(M)=p(N)s(N)$. This also proves the statement across disconnected components by multiplying their identities.
+
+Split $F$ into two perfect matchings $P,Q$ by alternating its cycle edges. Their relative permutation has $c(F)$ cycles, so $s(F)=p(P)p(Q)=(-1)^{n-c(F)}$. The same holds for $H$. Since $G$ is cubic, $M=E(G)\setminus F$ and $N=E(G)\setminus H$ are perfect matchings with $M\sym N=F\sym H$. Therefore
+\[
+(-1)^{c(F)+c(H)}=s(F)s(H)=s(M)s(N)=p(M)p(N),
+\]
+which gives the result.
+\end{proof}
+
+For arbitrary valid routes the parity of the number of moves of length divisible by four is fixed by the endpoints. In particular the square-only exchange graph of all spanning 2-factors is bipartite by component parity. These are necessary invariants, not complete reachability criteria.
+
+\begin{theorem}[Facial splitting]\label{thm:facial}
+Let $A$ be a facial simple cycle of length $2k$, $k\ge2$, alternating with a spanning 2-factor $F$ of a plane graph (no cubicity or bipartiteness needed). Put $H=F\sym A$ and let $t$ be the number of cycles of $F$ disjoint from $V(A)$. Then
+\[
+c(F)+c(H)=2t+k+1.
+\]
+In particular, if $F$ is Hamiltonian, then $H$ consists of exactly $k$ cycles.
+\end{theorem}
+\begin{proof}
+Write $R=A\cap F$ and $Q=A\setminus F$ as the two alternating boundary matchings of the $2k$ cyclic endpoints. Removing $R$ from $F$ leaves $t$ closed cycles and $k$ disjoint paths pairing those endpoints. The paths lie in the closed disk on the non-face side of $A$ on the sphere; their endpoints therefore give a noncrossing pairing $P$. Write $b(P,R)$ for the number of components in the union of pairings, counting a common edge as a doubled edge. Contracting the paths gives $c(F)=t+b(P,R)$ and $c(H)=t+b(P,Q)$.
+
+For any noncrossing pairing on $2k$ cyclic points,
+\[
+b(P,R)+b(P,Q)=k+1.
+\]
+For $k=1$ each union has one component. For larger $k$, a noncrossing pairing contains an adjacent pair: choose an innermost chord in a linear list of the points. The pair belongs to either $R$ or $Q$. If it belongs to $R$, deleting its two endpoints removes a doubled-edge component in $P\cup R$. In $P\cup Q$ suppress the path made of the pair and its two incident $Q$ edges, leaving the component count unchanged. The remaining $R,Q$ are the alternating boundary pairings on the surviving points, and $P$ is still noncrossing. Interchange $R,Q$ if necessary. Induction proves the identity and hence the formula.
+\end{proof}
+
+\section{Even prisms: the entire weighted exchange graph}
+
+\begin{theorem}\label{thm:prism}
+Let $m\ge4$ be even and $G=C_m\square K_2$, with $N=2m$. There are $m+2$ Hamiltonian edge sets. The unrestricted exchange graph is the join of a cycle $C_m$ and an independent pair of vertices. The cycle edges have exchange length six; all $2m$ edges of the join have length $2m-2$. Thus for $\lambda<6$ every state is isolated. For $6\le\lambda<2m-2$ the cycle states form a connected component and the two other states are isolated. For $\lambda\ge2m-2$ the graph is connected with diameter two. The exact connectivity threshold is $N-2$.
+\end{theorem}
+
+\begin{proof}
+Label the two rims $T_i,B_i$ with indices modulo $m$, with rungs $T_iB_i$. For each $i$ let $H_i$ consist of both rims except the two copies of edge $i,i+1$, together with just the rungs at $i$ and $i+1$. Let $Z_0,Z_1$ use all rungs and opposite alternating rim matchings. These are Hamiltonian cycles.
+
+For exhaustiveness, let $S$ be the indices of rungs in any spanning 2-factor. On each rim the omitted horizontal edges form a perfect matching of $C_m[S]$: each vertex of $S$ omits one and no vertex outside $S$ omits any. If $S$ is nonempty and proper, this induced subgraph is a union of paths, with at most one perfect matching. Therefore the omitted edges agree on the two rims, and the resulting rim paths join by rungs into $|S|/2$ disjoint cycles. Hamiltonicity forces the omission of just one rim edge on each side, giving $H_i$. For $S=\varnothing$ the two rims are separate. For $S$ all indices, the retained matchings on the rims are either identical (giving $m/2$ squares) or opposite (giving $Z_0,Z_1$).
+
+For adjacent $i,j$, $H_i\sym H_j$ is a six-cycle using two consecutive edges of each rim and their two noncommon rungs. For nonadjacent gap indices the difference is two disjoint squares. The difference $Z_0\sym Z_1$ is both rims, not a single cycle. By rotating indices and interchanging the layers it suffices to examine $H_0\sym Z_0$, with $Z_0$ retaining even-indexed top edges. After the vertices $T_0,T_1$, append
+\[
+T_j,B_j,B_{j+1},T_{j+1}\qquad(j=2,4,\ldots,m-2)
+\]
+and return to $T_0$. All vertices listed are distinct and all edges alternate between the two states; the cycle comprises every differing edge. Its length is $2m-2$. This proves the claimed weighted graph. Its connectedness and diameter follow directly from the two vertices adjacent to every cycle state but not to one another. The intermediate interval is empty for $m=4$.
+\end{proof}
+
+The prism is planar by the nested-polygon embedding, cubic and bipartite because $m$ is even. It is 3-vertex-connected: if two removed vertices are on one rim, the other rim is intact and every surviving vertex of the first connects via its rung. If one is on each, the two remaining rim paths connect through at least $m-2$ rungs. The same arguments handle fewer deletions. Bags
+\[
+\{T_0,B_0,T_i,B_i,T_{i+1},B_{i+1}\},\qquad 1\le i\le m-2
+\]
+give a path decomposition of width at most five. Thus the threshold is linear even under all these restrictions. In particular a route from either zigzag state to a different state must begin with a move of length $N-2$.
+
+\begin{corollary}
+For simple planar cubic bipartite 3-connected graphs, the set of realizable lengths of Hamiltonian-preserving single exchanges is exactly $\{4r+2:r\ge1\}$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:parity} excludes lengths divisible by four; simplicity excludes a 2-cycle, and all possible moves are even cycles. For each $r\ge1$, use Theorem~\ref{thm:prism} with $m=2r+2$.
+\end{proof}
+
+\section{Cube trees and the local-to-global move criterion}
+
+Define a cube $Q$ as the bipartite graph on $A=\{a_0,\ldots,a_3\}$ and $B=\{b_0,\ldots,b_3\}$, with edges $a_i b_j$ exactly when $i\ne j$. Given a nonempty tree $T$ with $m$ nodes and degree at most four, place a cube at each node. Assign distinct vertices of $A$ to the incident tree edges. For every tree edge remove the two assigned vertices and join their exposed triples of neighbors by an arbitrary bijection. Call the graph a cube tree. The construction data (tree, assigned ports and bijections) are part of the description. We call the surviving vertices of each cube a piece. Three-edge reductions of cubic graphs are a classical construction, for instance \cite{aldred}.
+
+There are $N=8m-2(m-1)=6m+2$ vertices. The graph is simple and cubic; the parity of the cube's color classes is reversed on alternate tree levels to give a bipartition. The removed ports are mutually nonadjacent in each cube. Planarity follows by successively gluing at the three exposed edges: every permutation of three boundary positions can be realized by a rotation or reflection of a punctured sphere. Each piece has four to eight vertices, and for $m>1$ at most seven. A degree-four piece may be internally disconnected; we do not assume connected pieces.
+
+The graph is also 3-vertex-connected. For completeness, a three-edge vertex sum of simple cubic 3-connected graphs preserves this property. Delete at most two surviving vertices. If one is deleted on each side, then both capped graphs minus their port and one vertex are connected and at least one cross edge survives. If both deletions are on the same side, the other side minus its port is connected. Every component of the affected side after deleting its port has a surviving neighbor of the port, because the original capped side minus the at most two deleted vertices is connected. Such a neighbor connects to the unaffected side. The same reasoning covers fewer deletions. The cube itself is 3-connected (it is the four-prism). Induction along the construction proves the assertion.
+
+\begin{lemma}[Local Hamiltonian states]\label{lem:cubelocal}
+The cube has exactly six Hamiltonian edge sets, namely complements of the 4-cycle permutations on four labels. Two local states are joined by one exchange iff their permutations agree in exactly one position. Each move has length six. At any port and for each of its three possible omitted edges, there are exactly two states; they are adjacent. From any local state and any prescribed new omitted edge at one port there is an adjacent state with that label.
+\end{lemma}
+\begin{proof}
+Perfect matchings are derangements $p$ using $a_i b_{p(i)}$. The possible cycle types are two transpositions or a 4-cycle. Simultaneously relabeling $A,B$ shows the first type has a complement of two squares, while the second type gives one 8-cycle (for the cyclic shift, the other two nonzero shifts give a single alternating cycle). Thus the six 4-cycles are exactly the states. Their signs are odd, so a relative nonidentity permutation is even: a 3-cycle or a pair of transpositions. The matching differences are respectively a six-cycle or two four-cycles, proving the adjacency condition.
+
+Fix an omitted edge $a_i b_j$, $j\ne i$. A 4-cycle starting with $i,j$ has two possible orders of the other labels. The two states in this fiber agree at $i$, hence are adjacent. At a given state the unique other vertex in each of the four port fibers is a distinct neighbor, so the local graph is the octahedral graph: exactly one distinct state is not adjacent. An alternate prescribed label has two choices of states and at most one is a nonneighbor. This proves the final assertion.
+\end{proof}
+
+\begin{lemma}[State and move correspondence]\label{lem:transfer}
+Hamiltonian cycles on a cube tree correspond bijectively to local state assignments agreeing under the wiring on the omitted edge at each interface. For two compatible assignments $S,H$, let $P$ be the set of cube nodes with a different local state and $C$ the set of tree edges with a different omitted label. The physical difference is a single exchange iff $P\ne\varnothing$, every changed local pair is adjacent, and $(P,C)$ is connected. In that case its length is $4|P|+2$.
+\end{lemma}
+\begin{proof}
+Each interface is a cut of size three. A Hamiltonian cycle must cross it positively and evenly, hence exactly twice. Its restriction on each side is a spanning path between the two crossing endpoints. Cap the path by a virtual port vertex. Cutting repeatedly along the tree gives one local Hamiltonian cycle in each full cube. Conversely local states with matching omitted labels splice across both retained port edges into a Hamiltonian cycle, by induction on the tree; the two constructions are inverse.
+
+Consider two assignments. At a cut with changed omitted label, the difference uses exactly two of the three cross edges; at an unchanged interface it uses none. If the physical difference is one cycle, cut it at both crossing edges and cap on each side giving one difference cycle per nonempty side. For an unchanged cut the whole difference is contained on one side. Apply this recursively: within each changed cube the local difference is one cycle and the changed support must be connected by changed interfaces. Conversely, if the local differences are single cycles and $(P,C)$ is connected, they splice to one cycle along those interfaces: two port edges on each side are replaced by two physical edges. Since $C$ is a subtree, every splice joins separate cycles. No unchanged interface contributes to the difference. This proves the criterion, also for $|P|=1$. As $|C|=|P|-1$, the length is
+\[
+6|P|-2|C|=4|P|+2.
+\]
+\end{proof}
+
+Root the tree. Choose any local state at the root; each other node then has precisely two choices compatible with its parent, by Lemma~\ref{lem:cubelocal}. The number of Hamiltonian cycles is consequently $6\cdot2^{m-1}$ for every wiring.
+
+\begin{theorem}[Unrestricted constructive routing]\label{thm:route}
+Any two Hamiltonian cycles on a cube tree can be joined by at most $m+1$ single exchanges, each of length at most $4m+2$. Given the tree description and endpoints, the route is computable in polynomial time.
+\end{theorem}
+\begin{proof}
+Any adjacent local change at the root extends to a single global exchange. For each child interface whose label changed, choose an adjacent state at that child with the new required label, using Lemma~\ref{lem:cubelocal}. Continue recursively; if an interface did not change, retain the entire subtree. The support is connected and the changed local pairs are adjacent. Lemma~\ref{lem:transfer} gives one global exchange. The same procedure starting from any node works if its incoming port is fixed, so no ancestor changes.
+
+At the root the octahedral graph has diameter two. Reach its target state in at most two moves, extending each. Process other nodes in parent-before-child order: their current and target states agree at their incoming port because the parent is already fixed, and thus are in one fiber. If different, use the unique adjacent correction that fixes the incoming port and extend downward. No processed node changes. There are at most $m-1$ such corrections. Each exchange has a support of at most $m$ cube nodes and is computed by traversing the tree, proving the bound and polynomial complexity.
+\end{proof}
+
+\section{Exact length-capped reachability on full cube trees}
+
+For height $h\ge0$ take the rooted tree with four children of the root when $h>0$, and three children of every other internal node. Its leaves are all at depth $h$. Thus every internal node has all four ports used. The number of cubes and physical vertices are
+\[
+m_h=2\cdot3^h-1,\qquad N_h=12\cdot3^h-4.
+\]
+
+\begin{theorem}\label{thm:full}
+On this family, every exchange whose topmost changed node has depth $j$ has exact length $L_{h-j}$, where $L_r=12\cdot2^r-6$. For $\lambda<6$, all $6\cdot2^{m_h-1}$ Hamiltonian states are isolated. Otherwise let $r$ be the largest integer $0\le r\le h$ for which $L_r\le\lambda$. Then two states are reachable under cap $\lambda$ iff their local states agree at every node of depth strictly less than $h-r$. For $r<h$, there are precisely
+\[
+6\cdot2^{m_{h-r-1}-1}
+\]
+components, each of size $2^{m_h-m_{h-r-1}}$. For $r=h$ the graph is connected. Its exact connectivity threshold is $L_h=\Theta(N_h^{\log_3 2})$, and the cap-specific reachability test and a route are computable in polynomial time from the tree description.
+\end{theorem}
+\begin{proof}
+The support of a move is connected by Lemma~\ref{lem:transfer}, so its topmost node is unique. A local exchange changes exactly three port labels. At the topmost internal node, three child interfaces must change, including when it is the root (which has four children). Every subsequent changed internal node has one changed incoming port and exactly two changed child ports. This gives layer sizes $1,3,6,\ldots,3\cdot2^{r-1}$ down to the leaves for $r=h-j>0$, and just one node for $r=0$. Thus $|P|=3\cdot2^r-2$. The length formula of Lemma~\ref{lem:transfer} gives $L_r=4|P|+2=12\cdot2^r-6$. Downward extension realizes the corresponding length whenever a legal local change is chosen at the highest affected node.
+
+If $\lambda<6$, no move is possible. Otherwise any allowed move has topmost depth at least $h-r$, so it preserves every shallower state. Conversely fix that depth prefix and correct each remaining rooted subtree by the algorithm of Theorem~\ref{thm:route}, keeping its incoming label fixed. If $r=h$ use the whole-tree algorithm. Each correction has topmost depth at least $h-r$ and therefore length at most $L_r$. This proves the iff statement and route bound, without enumerating states.
+
+For $r<h$, the fixed prefix is itself a full tree of height $h-r-1$, with each of its assignments extendible, so there are $6\cdot2^{m_{h-r-1}-1}$ possible prefixes. Each determines a component, with two choices per node outside the prefix. Thus the component formulas follow. Different root states exist, and any route changing the root has a move of length $L_h$, so the threshold is exact. Comparing prefix assignments and constructing the route require only polynomial work in the explicit tree. The physical order formula gives the last asymptotic relation.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+height $h$ & cubes $m_h$ & vertices $N_h$ & length threshold $L_h$ & components at $L_h-1$\\
+\hline
+0 & 1 & 8 & 6 & 6\\
+1 & 5 & 32 & 18 & 6\\
+2 & 17 & 104 & 42 & 6\\
+3 & 53 & 320 & 90 & 6\\
+4 & 161 & 968 & 186 & 6\\
+\hline
+\end{tabular}
+\end{center}
+
+Even pieces of at most seven vertices, with a three-edge interface tree, do not guarantee connectivity with any universal constant bound on individual moves. This sublinear power bound is not an improvement on the linear prism bound for general planar graphs; it applies to a bounded-piece family that also has an efficient routing algorithm. Neither result is a lower bound on the number of moves required without a length cap, or a hardness result about unrestricted Hamiltonian reachability.
+
+\section{Reproducibility and limits}
+The accompanying artifacts reproduce finite checks in Node.js and Python, and partial proofs in Lean 4.19.0. In particular:
+\begin{itemize}
+\item 5,413 opposite-parity chord matchings on fixed Hamiltonian presentations at orders 6 through 16 yield 136 planar presentations. The audit tests 5,160 spanning factors, 100,780 factor pairs and 10,256 facial exchanges; the abstract noncrossing identity is checked on all 6,917 pairings through $k=9$.
+\item A separate perfect-matching enumeration checks 9,361 prism factors (even rims 4 through 18), 104 Hamiltonian states and all 708 pairs. Explicit cross-exchange witnesses extend through rim size 128.
+\item The cube audit checks all local states, all 30 ordered distinct local pairs and 72 port extension cases, enumerates 96 compatible tours on the 32-vertex full star and checks all 4,560 pairs. Another implementation enumerates all 729 perfect matchings directly in its physical host. Constructive routes through height six, including order 8,744, check 1,395 moves and 1,402 physical states counting the starts.
+\item A new independently implemented physical matching census with randomized ports and bijections tests seven fixed-seed cube trees, 4,491 perfect matchings and 32,373 Hamiltonian pairs. This includes two additional full-star wirings and several non-full tree shapes.
+\end{itemize}
+All these computations are bounded tests; the unbounded conclusions rely on the written proofs above. Lean checks arithmetic consequences, finite prism witnesses, the complete local cube census and fiber/adjacency properties, and size-recurrence and length identities. It does not formalize the planar topology, universal prism classification, geometric gluing of moves or end-to-end routing and component-count arguments. There are no additional axioms or admitted proofs. Reproduction commands and exact outputs are in the accompanying source package.
+
+The present work explicitly distinguishes Hamiltonian-only exchange reachability from unrestricted perfect-matching reconfiguration; it does not settle general reachability complexity or $\mathrm P$ versus $\mathrm{NP}$. The exact length-cap results are the contributions emphasized here; the literature check is not a priority determination.
+
+\paragraph{AI assistance and status.}
+Substantial AI assistance was used for developing arguments, computations, formal checks and preparation. This is an unrefereed preprint, not a claim of a completed formal proof or independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto,
+\emph{Shortest reconfiguration of perfect matchings via alternating cycles},
+ESA 2019, LIPIcs 144, 61:1--61:15;
+journal version SIAM J. Discrete Math., DOI \href{https://doi.org/10.1137/20M1364370}{10.1137/20M1364370}.
+\bibitem{takaoka} A. Takaoka,
+\emph{Complexity of Hamiltonian cycle reconfiguration}, Algorithms 11 (2018), 140.
+\href{https://doi.org/10.3390/a11090140}{doi:10.3390/a11090140}.
+\bibitem{kenyon} R. Kenyon, A. Okounkov and S. Sheffield,
+\emph{Dimers and amoebae}, Ann. of Math. 163 (2006), 1019--1056.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p06.pdf}{Author paper, Sec. 3.1.1}.
+\bibitem{aldred} R. E. L. Aldred, S. Bau, D. A. Holton and B. D. McKay,
+\emph{Cycles through 23 vertices in 3-connected cubic planar graphs}.
+\href{https://www.maths.otago.ac.nz/webdata/resources/robert_aldred/C3CP23.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

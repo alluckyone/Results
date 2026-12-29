@@ -1,0 +1,5 @@
+'PlanarExchangeLength.oddHalfOfPreservingExchange' depends on axioms: [propext, Quot.sound]
+'PlanarExchangeLength.preservingLength' depends on axioms: [propext, Quot.sound]
+'PlanarExchangeLength.facialHamiltonianSplit' depends on axioms: [propext, Quot.sound]
+'PlanarExchangeLength.prismLengthThreshold' depends on axioms: [propext, Quot.sound]
+'PlanarExchangeLength.finitePrismWitnesses' does not depend on any axioms

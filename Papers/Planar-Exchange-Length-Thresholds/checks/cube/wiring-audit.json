@@ -1,0 +1,126 @@
+[
+  {
+    "parents": [],
+    "seed": 1,
+    "vertices": 8,
+    "factors": 9,
+    "hamiltonian": 6,
+    "pairs": 15,
+    "length_histogram": {
+      "6": 12
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0
+    ],
+    "seed": 2,
+    "vertices": 14,
+    "factors": 27,
+    "hamiltonian": 12,
+    "pairs": 66,
+    "length_histogram": {
+      "6": 12,
+      "10": 27
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0,
+      1
+    ],
+    "seed": 3,
+    "vertices": 20,
+    "factors": 81,
+    "hamiltonian": 24,
+    "pairs": 276,
+    "length_histogram": {
+      "6": 24,
+      "10": 36,
+      "14": 54
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "seed": 4,
+    "vertices": 32,
+    "factors": 729,
+    "hamiltonian": 96,
+    "pairs": 4560,
+    "length_histogram": {
+      "6": 96,
+      "10": 192,
+      "14": 168,
+      "18": 144,
+      "22": 216
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seed": 5,
+    "vertices": 32,
+    "factors": 729,
+    "hamiltonian": 96,
+    "pairs": 4560,
+    "length_histogram": {
+      "6": 192,
+      "18": 648
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seed": 6,
+    "vertices": 32,
+    "factors": 729,
+    "hamiltonian": 96,
+    "pairs": 4560,
+    "length_histogram": {
+      "6": 192,
+      "18": 648
+    },
+    "full_components": 1
+  },
+  {
+    "parents": [
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    "seed": 7,
+    "vertices": 38,
+    "factors": 2187,
+    "hamiltonian": 192,
+    "pairs": 18336,
+    "length_histogram": {
+      "6": 288,
+      "10": 192,
+      "14": 504,
+      "18": 252,
+      "22": 540,
+      "26": 324
+    },
+    "full_components": 1
+  }
+]

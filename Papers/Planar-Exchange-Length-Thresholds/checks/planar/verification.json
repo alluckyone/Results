@@ -1,0 +1,581 @@
+{
+  "presentations": [
+    {
+      "n": 6,
+      "chordMatchings": 1,
+      "planarPresentations": 0,
+      "factors": 0,
+      "factorPairs": 0,
+      "singleExchanges": 0,
+      "hamiltonianExchanges": {},
+      "facialExchanges": 0,
+      "facialHamiltonianExchanges": 0
+    },
+    {
+      "n": 8,
+      "chordMatchings": 2,
+      "planarPresentations": 2,
+      "factors": 18,
+      "factorPairs": 72,
+      "singleExchanges": 60,
+      "hamiltonianExchanges": {
+        "6": 24
+      },
+      "facialExchanges": 24,
+      "facialHamiltonianExchanges": 24
+    },
+    {
+      "n": 10,
+      "chordMatchings": 13,
+      "planarPresentations": 0,
+      "factors": 0,
+      "factorPairs": 0,
+      "singleExchanges": 0,
+      "hamiltonianExchanges": {},
+      "facialExchanges": 0,
+      "facialHamiltonianExchanges": 0
+    },
+    {
+      "n": 12,
+      "chordMatchings": 80,
+      "planarPresentations": 8,
+      "factors": 160,
+      "factorPairs": 1520,
+      "singleExchanges": 864,
+      "hamiltonianExchanges": {
+        "6": 48,
+        "10": 96
+      },
+      "facialExchanges": 272,
+      "facialHamiltonianExchanges": 224
+    },
+    {
+      "n": 14,
+      "chordMatchings": 579,
+      "planarPresentations": 28,
+      "factors": 756,
+      "factorPairs": 9828,
+      "singleExchanges": 5628,
+      "hamiltonianExchanges": {
+        "6": 336,
+        "10": 756
+      },
+      "facialExchanges": 1344,
+      "facialHamiltonianExchanges": 840
+    },
+    {
+      "n": 16,
+      "chordMatchings": 4738,
+      "planarPresentations": 98,
+      "factors": 4226,
+      "factorPairs": 89360,
+      "singleExchanges": 35244,
+      "hamiltonianExchanges": {
+        "6": 2032,
+        "10": 896,
+        "14": 384
+      },
+      "facialExchanges": 8616,
+      "facialHamiltonianExchanges": 5032
+    }
+  ],
+  "prisms": [
+    {
+      "rim": 4,
+      "vertices": 8,
+      "exchange": 6,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "start": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "difference": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "rim": 6,
+      "vertices": 12,
+      "exchange": 10
+    },
+    {
+      "rim": 8,
+      "vertices": 16,
+      "exchange": 14
+    },
+    {
+      "rim": 10,
+      "vertices": 20,
+      "exchange": 18
+    },
+    {
+      "rim": 12,
+      "vertices": 24,
+      "exchange": 22
+    },
+    {
+      "rim": 14,
+      "vertices": 28,
+      "exchange": 26
+    },
+    {
+      "rim": 16,
+      "vertices": 32,
+      "exchange": 30
+    },
+    {
+      "rim": 18,
+      "vertices": 36,
+      "exchange": 34
+    },
+    {
+      "rim": 20,
+      "vertices": 40,
+      "exchange": 38
+    },
+    {
+      "rim": 22,
+      "vertices": 44,
+      "exchange": 42
+    },
+    {
+      "rim": 24,
+      "vertices": 48,
+      "exchange": 46
+    },
+    {
+      "rim": 26,
+      "vertices": 52,
+      "exchange": 50
+    },
+    {
+      "rim": 28,
+      "vertices": 56,
+      "exchange": 54
+    },
+    {
+      "rim": 30,
+      "vertices": 60,
+      "exchange": 58
+    },
+    {
+      "rim": 32,
+      "vertices": 64,
+      "exchange": 62
+    },
+    {
+      "rim": 34,
+      "vertices": 68,
+      "exchange": 66
+    },
+    {
+      "rim": 36,
+      "vertices": 72,
+      "exchange": 70
+    },
+    {
+      "rim": 38,
+      "vertices": 76,
+      "exchange": 74
+    },
+    {
+      "rim": 40,
+      "vertices": 80,
+      "exchange": 78
+    },
+    {
+      "rim": 42,
+      "vertices": 84,
+      "exchange": 82
+    },
+    {
+      "rim": 44,
+      "vertices": 88,
+      "exchange": 86
+    },
+    {
+      "rim": 46,
+      "vertices": 92,
+      "exchange": 90
+    },
+    {
+      "rim": 48,
+      "vertices": 96,
+      "exchange": 94
+    },
+    {
+      "rim": 50,
+      "vertices": 100,
+      "exchange": 98
+    },
+    {
+      "rim": 52,
+      "vertices": 104,
+      "exchange": 102
+    },
+    {
+      "rim": 54,
+      "vertices": 108,
+      "exchange": 106
+    },
+    {
+      "rim": 56,
+      "vertices": 112,
+      "exchange": 110
+    },
+    {
+      "rim": 58,
+      "vertices": 116,
+      "exchange": 114
+    },
+    {
+      "rim": 60,
+      "vertices": 120,
+      "exchange": 118
+    },
+    {
+      "rim": 62,
+      "vertices": 124,
+      "exchange": 122
+    },
+    {
+      "rim": 64,
+      "vertices": 128,
+      "exchange": 126
+    },
+    {
+      "rim": 66,
+      "vertices": 132,
+      "exchange": 130
+    },
+    {
+      "rim": 68,
+      "vertices": 136,
+      "exchange": 134
+    },
+    {
+      "rim": 70,
+      "vertices": 140,
+      "exchange": 138
+    },
+    {
+      "rim": 72,
+      "vertices": 144,
+      "exchange": 142
+    },
+    {
+      "rim": 74,
+      "vertices": 148,
+      "exchange": 146
+    },
+    {
+      "rim": 76,
+      "vertices": 152,
+      "exchange": 150
+    },
+    {
+      "rim": 78,
+      "vertices": 156,
+      "exchange": 154
+    },
+    {
+      "rim": 80,
+      "vertices": 160,
+      "exchange": 158
+    },
+    {
+      "rim": 82,
+      "vertices": 164,
+      "exchange": 162
+    },
+    {
+      "rim": 84,
+      "vertices": 168,
+      "exchange": 166
+    },
+    {
+      "rim": 86,
+      "vertices": 172,
+      "exchange": 170
+    },
+    {
+      "rim": 88,
+      "vertices": 176,
+      "exchange": 174
+    },
+    {
+      "rim": 90,
+      "vertices": 180,
+      "exchange": 178
+    },
+    {
+      "rim": 92,
+      "vertices": 184,
+      "exchange": 182
+    },
+    {
+      "rim": 94,
+      "vertices": 188,
+      "exchange": 186
+    },
+    {
+      "rim": 96,
+      "vertices": 192,
+      "exchange": 190
+    },
+    {
+      "rim": 98,
+      "vertices": 196,
+      "exchange": 194
+    },
+    {
+      "rim": 100,
+      "vertices": 200,
+      "exchange": 198
+    },
+    {
+      "rim": 102,
+      "vertices": 204,
+      "exchange": 202
+    },
+    {
+      "rim": 104,
+      "vertices": 208,
+      "exchange": 206
+    },
+    {
+      "rim": 106,
+      "vertices": 212,
+      "exchange": 210
+    },
+    {
+      "rim": 108,
+      "vertices": 216,
+      "exchange": 214
+    },
+    {
+      "rim": 110,
+      "vertices": 220,
+      "exchange": 218
+    },
+    {
+      "rim": 112,
+      "vertices": 224,
+      "exchange": 222
+    },
+    {
+      "rim": 114,
+      "vertices": 228,
+      "exchange": 226
+    },
+    {
+      "rim": 116,
+      "vertices": 232,
+      "exchange": 230
+    },
+    {
+      "rim": 118,
+      "vertices": 236,
+      "exchange": 234
+    },
+    {
+      "rim": 120,
+      "vertices": 240,
+      "exchange": 238
+    },
+    {
+      "rim": 122,
+      "vertices": 244,
+      "exchange": 242
+    },
+    {
+      "rim": 124,
+      "vertices": 248,
+      "exchange": 246
+    },
+    {
+      "rim": 126,
+      "vertices": 252,
+      "exchange": 250
+    },
+    {
+      "rim": 128,
+      "vertices": 256,
+      "exchange": 254
+    }
+  ],
+  "noncrossing": [
+    {
+      "k": 1,
+      "count": 1
+    },
+    {
+      "k": 2,
+      "count": 2
+    },
+    {
+      "k": 3,
+      "count": 5
+    },
+    {
+      "k": 4,
+      "count": 14
+    },
+    {
+      "k": 5,
+      "count": 42
+    },
+    {
+      "k": 6,
+      "count": 132
+    },
+    {
+      "k": 7,
+      "count": 429
+    },
+    {
+      "k": 8,
+      "count": 1430
+    },
+    {
+      "k": 9,
+      "count": 4862
+    }
+  ]
+}

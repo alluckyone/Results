@@ -1,0 +1,13 @@
+'six_states' does not depend on any axioms
+'each_state_four_neighbors' does not depend on any axioms
+'each_label_two_states' does not depend on any axioms
+'extend_every_port' does not depend on any axioms
+'local_diameter_two' does not depend on any axioms
+'distinct_same_fiber_adjacent' does not depend on any axioms
+'CubeCensus.derangement_count' does not depend on any axioms
+'CubeCensus.exact_cube_census' does not depend on any axioms
+'CountArithmetic.single_exchange_length' depends on axioms: [propext, Quot.sound]
+'CountArithmetic.support_formula' depends on axioms: [propext, Quot.sound]
+'CountArithmetic.tree_formula' depends on axioms: [propext, Quot.sound]
+'CountArithmetic.threshold_formula' depends on axioms: [propext, Quot.sound]
+'CountArithmetic.physical_order_formula' depends on axioms: [propext, Quot.sound]
