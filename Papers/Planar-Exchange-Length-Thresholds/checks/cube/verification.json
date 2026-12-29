@@ -1,0 +1,67 @@
+{
+  "localPairs": 30,
+  "localPortChecks": 72,
+  "star": {
+    "states": 96,
+    "pairChecks": 4560,
+    "rootMoves": 648,
+    "rootLengths": [
+      18
+    ],
+    "componentsAt17": 6,
+    "componentsAt18": 1
+  },
+  "rows": [
+    {
+      "h": 0,
+      "pieces": 1,
+      "vertices": 8,
+      "threshold": 6,
+      "rootChangedPieces": 1
+    },
+    {
+      "h": 1,
+      "pieces": 5,
+      "vertices": 32,
+      "threshold": 18,
+      "rootChangedPieces": 4
+    },
+    {
+      "h": 2,
+      "pieces": 17,
+      "vertices": 104,
+      "threshold": 42,
+      "rootChangedPieces": 10
+    },
+    {
+      "h": 3,
+      "pieces": 53,
+      "vertices": 320,
+      "threshold": 90,
+      "rootChangedPieces": 22
+    },
+    {
+      "h": 4,
+      "pieces": 161,
+      "vertices": 968,
+      "threshold": 186,
+      "rootChangedPieces": 46
+    },
+    {
+      "h": 5,
+      "pieces": 485,
+      "vertices": 2912,
+      "threshold": 378,
+      "rootChangedPieces": 94
+    },
+    {
+      "h": 6,
+      "pieces": 1457,
+      "vertices": 8744,
+      "threshold": 762,
+      "rootChangedPieces": 190
+    }
+  ],
+  "routeMoves": 1395,
+  "physicalChecks": 1402
+}

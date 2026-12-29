@@ -1,0 +1,82 @@
+[
+  {
+    "rim": 4,
+    "vertices": 8,
+    "factors": 9,
+    "hamiltonianFactors": 6,
+    "exchangeEdges": 12,
+    "rimExchanges": 4,
+    "crossExchanges": 8,
+    "connectivityThreshold": 6
+  },
+  {
+    "rim": 6,
+    "vertices": 12,
+    "factors": 20,
+    "hamiltonianFactors": 8,
+    "exchangeEdges": 18,
+    "rimExchanges": 6,
+    "crossExchanges": 12,
+    "connectivityThreshold": 10
+  },
+  {
+    "rim": 8,
+    "vertices": 16,
+    "factors": 49,
+    "hamiltonianFactors": 10,
+    "exchangeEdges": 24,
+    "rimExchanges": 8,
+    "crossExchanges": 16,
+    "connectivityThreshold": 14
+  },
+  {
+    "rim": 10,
+    "vertices": 20,
+    "factors": 125,
+    "hamiltonianFactors": 12,
+    "exchangeEdges": 30,
+    "rimExchanges": 10,
+    "crossExchanges": 20,
+    "connectivityThreshold": 18
+  },
+  {
+    "rim": 12,
+    "vertices": 24,
+    "factors": 324,
+    "hamiltonianFactors": 14,
+    "exchangeEdges": 36,
+    "rimExchanges": 12,
+    "crossExchanges": 24,
+    "connectivityThreshold": 22
+  },
+  {
+    "rim": 14,
+    "vertices": 28,
+    "factors": 845,
+    "hamiltonianFactors": 16,
+    "exchangeEdges": 42,
+    "rimExchanges": 14,
+    "crossExchanges": 28,
+    "connectivityThreshold": 26
+  },
+  {
+    "rim": 16,
+    "vertices": 32,
+    "factors": 2209,
+    "hamiltonianFactors": 18,
+    "exchangeEdges": 48,
+    "rimExchanges": 16,
+    "crossExchanges": 32,
+    "connectivityThreshold": 30
+  },
+  {
+    "rim": 18,
+    "vertices": 36,
+    "factors": 5780,
+    "hamiltonianFactors": 20,
+    "exchangeEdges": 54,
+    "rimExchanges": 18,
+    "crossExchanges": 36,
+    "connectivityThreshold": 34
+  }
+]
