@@ -1,0 +1,4 @@
+'SectorMetricAudit.three_block_bound' depends on axioms: [propext, Quot.sound]
+'SectorMetricAudit.opposite_hub_three_block_bound' depends on axioms: [propext, Quot.sound]
+'SectorMetricAudit.alternating_chain_bound' depends on axioms: [propext, Quot.sound]
+'SectorMetricAudit.saving_component' depends on axioms: [propext, Classical.choice, Quot.sound]

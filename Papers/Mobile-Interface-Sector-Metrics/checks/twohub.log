@@ -1,0 +1,5 @@
+central pair checks 9936 histograms [(8, [((1, 5, 18), 24), ((12, 12), 12)]), (9, [((1, 5, 18), 24), ((12, 12), 12)]), (10, [((24,), 36)])]
+rank all-port label checks 24 minimum cross-partition cost 10
+five-core side states 96 pair tests 4560 fixed fibers 3x32 connected at K=6; transfer costs all 4; root flip minima all 6
+physical witness 2210 vertices 3315 edges; both Hamiltonian complements; difference single cycle 42
+cube-sum reconstruction 368 cubes 367 rank-wired interfaces; decoded both exact core endpoints and 10 changed cubes

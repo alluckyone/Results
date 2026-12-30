@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential Mobile-Interface Components and Exact Sector Distances in Decorated Cube Trees},pdfauthor={Aliaksei Bondarionok}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Hcal}{\mathcal H}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Exponential Mobile-Interface Components and\\Exact Sector Distances in Decorated Cube Trees}
+\author{Aliaksei Bondarionok}
+\date{30 December 2026 (unrefereed preprint, version 1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a cubic graph we consider the graph of Hamiltonian cycles in which two tours are adjacent when their symmetric difference is one alternating cycle of length at most $\lambda$. We construct a family of decorated trees of cubes, with $2400t-190$ vertices on any prescribed block tree of maximum degree four, whose reachability graph for $34\le\lambda\le41$ has exactly $2^t$ components under rank wiring. Nevertheless every core interface takes all three boundary labels within every component. The global connectivity threshold is 42, and component membership and constructive routes are linear in the supplied decomposition size. For $42\le\lambda\le137$, the minimum number of sector-changing exchanges on these block trees is exactly a mismatch count minus a maximum matching size in a forest. On standard rank paths we determine this sector metric through cap 209 via disjoint partitions. These are results for a restricted exchange model, not lower bounds for unrestricted computation. Proofs are mathematical, with exhaustive local computations and scoped kernel-checked Lean certificates.
+\end{abstract}
+
+\section{Model and context}
+Let $G$ be finite, simple, undirected and cubic. The vertices of $\Hcal_\lambda(G)$ are the Hamiltonian edge sets; a move between tours $F,H$ exists when $F\sym H$ is a single cycle with at most $\lambda$ edges. It is necessarily alternating. The complement of a tour is a perfect matching, with identical symmetric differences. This is a restriction of alternating-cycle reconfiguration of all perfect matchings, studied by Ito et al.~\cite{ito}; allowing all matching states also allows disconnected spanning 2-factors. Takaoka~\cite{takaoka} studies Hamiltonian reconfiguration using a four-edge switch. The model here permits arbitrary single alternating cycles subject to a length bound, but no intermediate disconnected factor. Our earlier cube-tree threshold results~\cite{previous} describe a depth-prefix invariant for full cube trees. We now exhibit an obstruction not explained by any core interface being frozen within a component. Exponential component count alone does not imply computational hardness.
+
+\section{Cube sums and a finite attachment}
+A cube is the bipartite graph on two sets $\{a_i\}_{i=0}^3,\{b_i\}_{i=0}^3$ with edges $a_i b_j$ for $i\ne j$. At the sites of a tree of maximum degree four take cubes with distinct $a$-ports for incident edges. For each tree edge remove the two assigned port vertices and connect their three neighbors by a bijection. With $m$ cubes there are $8m-2(m-1)=6m+2$ vertices. The result is simple, cubic, connected and bipartite (reverse colors on alternating tree levels). We use the three-edge-cut correspondence of~\cite{previous}, reproduced below to specify the model.
+
+\begin{lemma}[States and exchanges]\label{lem:glue}
+The Hamiltonian cycles are in bijection with compatible cube states from the following list, numbered from 0:
+\[
+1230,\quad 1302,\quad 2031,\quad 2310,\quad 3012,\quad 3201.
+\]
+A state's $i$th entry is the matching partner at port $i$, hence the omitted cut label. Compatibility means equality after applying the wiring. A nontrivial pair of compatible assignments is a single exchange iff every changed local state pair agrees at exactly one port, and the changed sites are connected by the changed interfaces. If $p$ cubes change the length is $4p+2$.
+\end{lemma}
+\begin{proof}
+A cube matching is a derangement of four labels. A pair of transpositions has a complement of two squares, whereas a 4-cycle permutation has a Hamiltonian complement. The six 4-cycles are the listed states; the difference between two is one six-cycle precisely when their relative permutation is a 3-cycle, equivalently they share one port. Otherwise it consists of two four-cycles. At each port precisely two states realize any permitted label, and they share exactly that port. The two-port and prescribed-change extension facts used below are also checked by finite enumeration.
+
+Each three-edge cut is crossed exactly twice by a Hamiltonian cycle. Capping the resulting spanning paths with the port vertex on both sides and recursively cutting the index tree gives these local states. Compatible states splice back to one Hamiltonian cycle, inductively. For two tours a changed cut carries exactly two differing edges, an unchanged cut none. Cutting a single difference cycle at changed cuts and capping gives one local difference cycle at each changed site; no changed support can lie on both sides of an unchanged cut. Conversely the local difference cycles splice along a connected subtree of changed cuts into one cycle. Each splice removes four local port edges and adds two physical edges. Thus the length is $6p-2(p-1)$.
+\end{proof}
+
+Define a fixed attachment $G_0$ using 15 cubes numbered 0 through 14. The parent list, starting at site 0, is
+\[
+(-1,0,0,1,1,2,2,3,3,4,4,5,5,6,6).
+\]
+Each child uses port 0; at the root the two children use ports 0,1, and at every other internal site the children use 1,2. Wire every edge by the increasing bijection of its allowed labels (\emph{rank wiring}). The attachment port is site 7, port 1. The following finite lemma is an exhaustive calculation, with a source code supplement rather than an unbounded formalization.
+
+\begin{lemma}[Attachment census]\label{lem:gadget}
+There are 98,304 compatible Hamiltonian states of $G_0$. For each fixed attachment label its 32,768 states are connected by exchanges of length at most 22. Between any two distinct labels there is a single exchange affecting just one cube.
+\end{lemma}
+\begin{proof}
+There are six choices at the root and two compatible choices at each child, giving $6\cdot2^{14}$ states. The supplied C++ certificate constructs all their physical perfect matchings, tests distinctness, verifies that every complement is connected, enumerates the 23,312 simple cycles of length at most 22 by least vertex and canonical orientation, and tests alternation and the resulting matching against the complete state list. Union-find on the accepted moves with attachment label fixed gives one class of size 32,768 for each of the three labels. Move counts at lengths 6, 14, 18 and 22 are respectively 393,216; 442,368; 147,456; 331,776. Length-six witnesses link each pair of label classes. This exhaustive test was reproduced from a clean copy. By Lemma~\ref{lem:glue} no extra Hamiltonian states are missing.
+\end{proof}
+Attach a copy of $G_0$ to one unused port of every subsequent core site. Put $K=\lfloor(\lambda-2)/4\rfloor$. For $K\ge5$, the corresponding core-state fiber is connected by fixed-label attachment moves, and a changed attachment label has exact minimum additional cost one cube. Consequently a connected core exchange has minimum cost equal to the number of changed core sites plus the number of changed attachment labels. To realize any such exchange from arbitrary compatible representatives, first prepare the fixed-label attachment fibers, then carry out the connected exchange. This counts cubes, not total preparatory moves. The converse bound follows from the connected-support criterion and at least one changed cube in each changed attachment.
+
+\section{The two-hub block and extension}
+The central sites of one block form a path $L-m-R$. Each hub uses port 0 for the path, ports 1,2 for two ordinary branches and port 3 for its attachment. The middle uses ports 0,1 for the left and right edges and port 2 for its attachment. A five-site ordinary branch, numbered 0--4, attaches via root port 0, and has port-edge list
+\[
+(0,1,1,0),\ (1,1,2,0),\ (0,2,3,0),\ (3,1,4,0)
+\]
+where $(u,p,v,q)$ joins port $p$ of $u$ to port $q$ of $v$. Its attachment ports are $3,2,1,2,1$. To extend a branch add site 5 by $(2,1,5,0)$; attachment ports become $3,2,2,2,1,2$ and the distal bridge port is $(5,1)$. Branch edges have rank wiring. Use two extended branches, one from each adjacent block, to make an edge of a prescribed block tree, assigning different branch positions to different incident edges. Bridge wiring is arbitrary. Each block has $3+4\cdot5=23$ ordinary core sites, and each block-tree edge adds two. Every core site is decorated by one $G_0$, so
+\[
+m=16(25t-2),\qquad N=6m+2=2400t-190 .
+\]
+
+\begin{lemma}[Branch table]\label{lem:branch}
+An ordinary branch has 96 compatible core configurations, an extended branch 192. At $K=8$ the three fixed-incoming ordinary fibers and nine fixed-incoming-and-distal extended fibers are all nonempty and connected. Every ordered root label change with distal fixed (when present) has minimum cost 4; with distal free the lower bound remains 4. Every distal label change at fixed incoming label has a minimum cost-two witness fixing the first five sites. Of the 36 ordered changes of both pins, six have minimum cost 5, twelve cost 6, and eighteen are infeasible.
+\end{lemma}
+\begin{proof}
+For each branch, generate the configurations by appending the two compatible states per child. Test each ordered pair by local adjacency and connected changed support, and charge one per changed site and one per changed attachment label. For each pinned fiber, include all moves costing at most eight and compute its connected component; for each ordered change of pins minimize over all pairs. The certificate \texttt{independent.py} tests 9,216 and 36,864 ordered pairs respectively and implements exactly these steps, including the requirement on the first five sites for the distal witness. By Lemmas~\ref{lem:glue} and~\ref{lem:gadget} these are exact minimum costs after preparation, not costs between all fixed representatives.
+\end{proof}
+
+For central wirings $f,g$, the compatible triples $(a,b,c)$ obey
+$f(S_a[0])=S_b[0]$ and $g(S_b[1])=S_c[0]$, where $S_i$ denotes state $i$. There are 24 triples. A central exchange between distinct triples has connected changed support iff the number of changed central edges equals the number of changed sites minus one, and every changed pair must be locally adjacent. Its minimum cost charges one for a changed site, one for a changed attachment, four for each changed branch root label. For rank central wiring the two cap-8 and cap-9 components are
+\[
+\begin{array}{ll}
+A:&002,003,014,102,103,114,234,334,540,541,552,553,\\
+B:&015,115,220,221,235,320,321,335,440,441,452,453.
+\end{array}
+\]
+The finite central table verifies closure at $K=9$, internal connectivity at $K=8$, and full connectivity at $K=10$. The pair $014$ and $015$ crosses at cost ten. Each rank component attains all three labels at every local port. Of all 36 central wiring pairs (six choices on each edge), twelve give components $12+12$ and twenty-four give $1+5+18$ at both caps 8 and 9; all connect at 10. These calculations use 9,936 unordered pair tests. The rank central finite Boolean certificate is kernel-checked in Lean without axioms; the all-wiring census is separately computed.
+
+\begin{theorem}[Mobile-interface components]\label{thm:amp}
+For any block tree of maximum degree four on $t\ge1$ blocks with rank central wiring, $\Hcal_\lambda$ has exactly $2^t$ components for $34\le\lambda\le41$. Every core interface attains all three labels in every component. At $\lambda=42$ the graph is connected. Given the decomposition and two endpoints, component membership and a constructive route between reachable endpoints take $O(t)$ operations (with each move output as its changed edges) and $O(t)$ physical exchanges in this range. For arbitrary central wirings the component count is the product of the local counts (2 or 3); no blanket all-label mobility assertion is made in this case.
+\end{theorem}
+\begin{proof}
+Project onto the 24 triples at each block. The projection of a single exchange is either unchanged or a connected central change. The index tree has unique paths, so an excursion through an attached branch or another block cannot connect disjoint central changes. Every changing peripheral root costs at least four, even with its distal label free. Hence the projected cost cannot exceed the total cost, and no local component ID changes at $K=8,9$.
+
+Conversely a central exchange can be realized with all distal labels fixed: prepare each affected branch in its fixed-pin fiber and use its minimum root transfer. The union of these transfers with the connected central changes is connected. At fixed central triples any bridge label can be changed by preparing the two extended branches and using their distal-only cost-two witnesses simultaneously, across that bridge. This is one connected exchange of cost four. Other bridge labels stay fixed. Any set of local central component IDs extends to a compatible choice of bridge labels by nonemptiness of all pin fibers. Within that set, first set all central triples using fixed distal labels; then set bridge labels independently; finally set branch states and attachment interiors in their fixed fibers. Thus the signature is complete, giving exactly the stated products. Since a rank component attains every label at its central ports, and bridge labels vary independently, every desired internal branch label can be realized by choosing an extendible branch assignment and setting both its pins. This does not assert all branch labels are mobile with the incoming pin held fixed.
+
+At $K=10$, all central triples connect, proving the sharp threshold. All prepared regions are of bounded size, so the number of operations and exchanges per block or bridge is bounded by a constant. Endpoint states and labels are obtained by tracing the supplied decomposition; this describes a linear-time algorithm in an explicit word model. It is not a recognition theorem for arbitrary input graphs.
+\end{proof}
+The case $t=1$ has $N=2210$ vertices. An archived witness for $014$ to $015$ has one 42-edge difference. Independently reconstructing the 368 cubes and decoding the actual physical matchings verifies the two endpoints and the changed support of ten cubes. This is an exact bottleneck example, not merely a disconnected abstract product.
+
+\section{Exact one-exchange thresholds and a matching metric}
+Retain rank central wiring and write the two components $A,B$ as bits. Above cap 41 the bit is still a projection, not a connected-component identifier. We count only exchanges that change at least one bit; moves preserving the entire bit vector are free in this metric. In particular, this is not the shortest total route between specified tours.
+
+For an ordered bridge label pair, $(h,k)$ must be one of six distinct ordered pairs of the three allowed labels. For a bridge-active branch let $B(a,b,h,k)$ be its minimum connected cost from Lemma~\ref{lem:branch}. Let $F(s,t;\Pi)$ be the minimum central cost for sector bits $s,t$ and prescribed active bridge pairs $\Pi$: minimize over all legal central pairs, counting changing G labels and central sites, charging $B$ at every active bridge branch, four for an inactive branch's changed root, and zero for an unchanged inactive root. On an active branch both pins must change. Infeasible entries have infinite cost.
+
+\begin{lemma}[Tree transfer]\label{lem:dp}
+For distinct sector signatures, let $U$ be the minimal block subtree spanning their differing bits. The minimum single-exchange cost is the minimum sum of $F$ over $U$ with ordered pairs compatible across its edges. It is computable in linear time by a six-entry min-plus message per edge.
+\end{lemma}
+\begin{proof}
+The unique paths in the cube index tree force every intervening block to change centrally and both pins of its bridge branches to change, by connected support. Actual transfer costs are bounded below by the local minima with the induced pairs. Removing off-subtree excursions does not increase the remaining cost, since fixed-distal root costs four are lower bounds even with distal free. Conversely take witness pairs realizing the finite minima, choose identical compatible labels on unused bridges, and assemble along $U$. Each included bridge joins changed components, so the union is connected in the underlying tree; prepare to these representatives in the sector by Theorem~\ref{thm:amp}. This proves exactness. Root $U$ and minimize over at most six ordered pairs per child, using degree at most four and fixed-size local tables.
+\end{proof}
+An isolated bit flip costs exactly 10. A flip in a block incident to an active bridge costs at least 11, because a joint root/distal transfer costs at least five instead of four. At a block incident to at least two active bridges the cost is at least 12: each such branch costs five, and the central support contributes at least two. Indeed a single changed central site changing both peripheral labels either changes G or changes the central interface (the latter requires an additional site). Thus any span of at least three blocks costs at least $11+12+11=34$, corresponding to length 138. This bound is attained by three blocks with both active middle branches at the same hub, identity bridge wiring, and sectors $001\to110$, by the local table and Lemma~\ref{lem:dp}. It is distinct from the standard opposite-hub path.
+
+There are 384 adjacent two-bit cases (16 port-position choices, six bridge bijections, four old bit pairs). Their costs depend only on equality or inequality of the old pair:
+\[
+\begin{array}{c|rrrrr}
+(K_{=},K_{\ne})&(22,24)&(23,23)&(24,22)&(23,24)&(24,23)\\
+\text{number of wirings/positions}&16&48&16&8&8
+\end{array}
+\]
+The physical thresholds are 90,94,98. These numbers follow from the finite table $F$ by minimizing over the six ordered bridge pairs. The supplemental independently computed table checks the symmetry and all five counts.
+
+\begin{theorem}[Matching metric]\label{thm:matching}
+For $42\le\lambda\le137$, let $D$ be the mismatches between two rank sector signatures $x,y$. Let $H$ be the subforest on $D$ of block edges whose adjacent pair flip is legal at the \emph{initial} bits $x$. Write $\nu(H)$ for maximum matching size. Then the exact minimum number of sector-changing exchanges is
+\[
+d_\lambda(x,y)=|D|-\nu(H).
+\]
+If $F_\lambda$ is the subforest of bridges eligible for both old parities, the sector diameter is $t-\nu(F_\lambda)$.
+\end{theorem}
+\begin{proof}
+Only singleton or adjacent pair flips are possible in this length range. A maximum matching of $H$ gives disjoint eligible pairs; each unmatched mismatch is flipped alone. As the moved sets are disjoint, eligibility at each pair is unchanged when it is used.
+
+For the lower bound consider any route, keeping only sector-changing moves. Form the forest of distinct pair-flip edges used. In one component let $v,m,c$ be its vertex count, initial mismatches and counted moves. Then $m\le v$ and $c\ge v-1$. If $c<m$, necessarily $m=v,c=v-1$, and every move in the component is one of its distinct pair edges. Its first pair is legal in the initial state; both endpoints mismatch. The first pairs of the saving components are a matching in $H$. Summing the per-component inequalities gives the lower bound.
+
+For fixed initial bits the expression $|D|-\nu(H)$ is nondecreasing when a mismatch is added, since the matching size increases by at most one. It is maximized by the complement signature. Every eligible forest contains $F_\lambda$; because the block graph is a tree we can independently prescribe the XOR on each edge so that every optional edge is ineligible. This attains the diameter formula.
+\end{proof}
+A maximum matching on a forest uses a two-state dynamic program, so optimization of the sector count is linear time. Preparations yield $O(t)$ total exchanges for this range; their exact minimum number is not given.
+
+\section{The standard path through cap 209}
+The standard rank path uses opposite hubs internally: the right port-position 2 on the left block, left position 0 on the right block, and identity distal wiring. Both active bridges at an internal block then cost at least 15, regardless of sector change, by the finite $F$ table. The pair-only metric extends through cap 149. For a span of $n\ge2$ flipping every bit, the lower bound is $K\ge22+15(n-2)$, hence length at least $60n-30$. The minimizing incoming and outgoing ordered pairs for old bit zero are $(2,0)$ and $(0,2)$, respectively, and reversed for bit one, by the table. Equality holds exactly for alternating initial words.
+
+For $150\le\lambda\le209$ a support whose flipped bits span four blocks costs at least $11+15+15+11=52$, length 210, so every move has span at most three. The exact costs in support units on three consecutive sites are
+\[
+\begin{array}{c|c}
+\text{flip support and old bits}&K\\\hline
+\text{adjacent pair, opposite/equal}&22/24\\
+\text{endpoints only, any triple}&39\\
+\text{all three, alternating}&37\\
+\text{all three, nonconstant nonalternating}&39\\
+\text{all three, constant}&41
+\end{array}
+\]
+The finite table is obtained from Lemma~\ref{lem:dp}; the supplement independently checks all eight triples, all sixteen four-flip lower bounds and equality cases. The span bound and witnesses separate the arbitrary-tree onset 138 from the path onset 150.
+
+\begin{lemma}[Downward-closed state-local moves]\label{lem:down}
+Suppose a binary state system allows every singleton flip, legal supports are downward closed among nonempty sets at each state, and eligibility of a support depends only on the bits in that support. Then minimum move distance equals minimum partition of the mismatch set into supports legal at the initial state.
+\end{lemma}
+\begin{proof}
+Execute a partition disjointly for the upper bound. If $x\to x'=x\oplus A$ is legal, take an optimal target-mismatch partition at $x'$. Replace each piece $B$ by $B\setminus A$ if nonempty; legality at $x'$ follows from downward closure and at $x$ from locality. They partition the old mismatches outside $A$. Add the old mismatches in $A$ as one legal piece, if nonempty. Thus the partition number at $x$ is at most one plus that at $x'$. Iterate on any route.
+\end{proof}
+
+At $158\le\lambda\le209$ every subset of a legal triple is legal (including its two endpoints); the hypotheses apply. At $150\le\lambda\le157$ only alternating triples are legal and gap pairs are forbidden. A separate interval argument gives the same partition statement, with only consecutive tiles. For a legal move on an interval $I$ of length $k\le3$, remove the $r$ target-mismatch tiles intersecting $I$ after the move. Their outside remnants consist of at most two consecutive fragments of length at most two, one at either side. Let $j$ be the number of new mismatches inside $I$, so the old mismatches are their complement there. If $j=0$ the old inside tile is the original legal move and there are no remnants. For $k=1,j=1$ there are at most two fragments, $r=1$, and no old inside mismatches. If $k=2,j=1$, at most one fragment and one old singleton suffice, with $r=1$; if $j=2$ at most two fragments suffice. For $k=3,j=1$ at an end, use at most one fragment plus one old adjacent pair; at the center, use two old singletons and no fragments, with $r=1$. If $j=2$ at adjacent sites, $r=1$ or 2, and at most $r$ fragments plus the old singleton suffice. If $j=2$ at separated sites then $r=2$, again at most two fragments and an old singleton. If $j=3$ at most two fragments suffice. All cases need at most $r+1$ tiles. Untouched tiles retain legality, so the same one-step inequality as Lemma~\ref{lem:down} holds.
+
+Thus for each regime the exact sector distance is the minimum disjoint partition into initial-eligible singletons, pairs and triples specified by the table. At most three adjacent positions are involved, and a left-to-right dynamic program records which of the next two positions are precovered: four states, constant possible choices each, $O(n)$ time. Consecutive tiles alone suffice in the first regime. At caps 150--165 the diameter is $\lceil n/2\rceil$: adjacent pairs always suffice for that upper bound, and the constant word to complement has no initial legal triple. At caps 166--209 it is $\lceil n/3\rceil$, by partition into groups of three and the lower bound for flipping all bits. Combined with Theorem~\ref{thm:matching}, the standard path has an exact linear-time sector-changing metric through cap 209. No claim is made for the length-four interaction beginning at cap 210 or for shortest total physical routes.
+
+\section{Evidence, scope and disclosure}
+The portable verification bundle has the exhaustive attachment source and log, a separate audit of branch and central transfers, a central all-wiring enumeration and a directly decoded physical two-hub witness, and a separate BFS versus subset-partition metric calculation (349,524 ordered endpoint pairs per three-block regime through nine sites, 1,048,572 total). The Lean 4.19.0 central Boolean certificate compiles kernel-only with no axioms; local finite lemmas and four metric arithmetic implications compile with standard axioms and no \texttt{sorry}, custom axiom or \texttt{native\_decide}. The proof of the cube-state correspondence, the G census, branch-to-physical lifting, simultaneous support, and unbounded metric arguments are not end-to-end Lean. Computational results are exact finite inputs to the written proofs; sample BFS is corroboration, not a proof for arbitrary lengths.
+
+The authorship is Aliaksei Bondarionok; substantial AI assistance was used in mathematical exploration, computation, formal checks and manuscript preparation. This is unrefereed and claims no literature priority. The results emphasize that exponentially many components may have a compact exact signature even when all core interfaces remain mobile; they neither establish PSPACE-hardness nor resolve P versus NP.
+
+\begin{thebibliography}{9}
+\bibitem{ito} T. Ito et al., Shortest Reconfiguration of Perfect Matchings via Alternating Cycles, ESA 2019, \url{https://doi.org/10.4230/LIPIcs.ESA.2019.61}; SIAM J. Discrete Math., \url{https://doi.org/10.1137/20M1364370}.
+\bibitem{takaoka} A. Takaoka, Complexity of Hamiltonian Cycle Reconfiguration, Algorithms 11(9), 140 (2018), \url{https://doi.org/10.3390/a11090140}.
+\bibitem{previous} A. Bondarionok, Exact Length Thresholds for Hamiltonian Exchanges in Planar Cubic Bipartite Graphs, unrefereed preprint (2026), \url{https://github.com/alluckyone/Results/tree/main/Papers/Planar-Exchange-Length-Thresholds}.
+\end{thebibliography}
+\end{document}

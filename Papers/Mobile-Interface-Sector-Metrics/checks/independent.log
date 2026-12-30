@@ -1,0 +1,8 @@
+ordinary states 96 fibers 3 ordered pairs 9216 all pin connectivity and root/distal minima checked
+extended states 192 fibers 9 ordered pairs 36864 all pin connectivity and root/distal minima checked
+joint ordered root-distal costs [(5, 6), (6, 12), (1000, 18)]
+total ordered branch pairs 46080
+384 adjacent pair cases [((22, 24), 16), ((23, 23), 48), ((23, 24), 8), ((24, 22), 16), ((24, 23), 8)]
+standard path all eight triple and gap costs, all sixteen four-flip lower bounds and equality cases checked
+unique alternating minimum incoming/outgoing bridge labels checked
+same-hub middle three-flip minimum 34 support units; physical length 138

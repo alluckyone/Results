@@ -1,0 +1,4 @@
+'TwoHubAudit.valid_mem' depends on axioms: [propext]
+'TwoHubAudit.list_closed' depends on axioms: [propext, Quot.sound]
+'TwoHubAudit.rank_partition_closed' depends on axioms: [propext, Quot.sound]
+'TwoHubAudit.endpoints' depends on axioms: [propext, Quot.sound]
