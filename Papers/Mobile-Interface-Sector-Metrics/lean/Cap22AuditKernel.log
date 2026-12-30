@@ -1,0 +1,8 @@
+'DecoratedCap22Audit.two_ports_determine_state' depends on axioms: [propext]
+'DecoratedCap22Audit.distinct_states_same_port_are_adjacent' depends on axioms: [propext]
+'DecoratedCap22Audit.ordered_extension' depends on axioms: [propext]
+'DecoratedCap22Audit.branches_cannot_touch' depends on axioms: [propext, Quot.sound]
+'DecoratedCap22Audit.active_branch_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecoratedCap22Audit.max_three_sites' depends on axioms: [propext, Quot.sound]
+'DecoratedCap22Audit.triple_requires_unit_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecoratedCap22Audit.interval_sum' depends on axioms: [propext, Quot.sound]

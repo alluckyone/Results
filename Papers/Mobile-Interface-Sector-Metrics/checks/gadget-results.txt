@@ -1,0 +1,14 @@
+states 98304 cycles 23312 free22 classes 1
+fixed18 0 9216 4096 19456
+fixed18 2 19456 9216 4096
+fixed18 3 16384 16384
+fixed22 0 32768
+fixed22 2 32768
+fixed22 3 32768
+move length 6 count 393216
+move length 14 count 442368
+move length 18 count 147456
+move length 22 count 331776
+transfer classes 2:0 3:128 length 6
+transfer classes 2:0 0:2048 length 6
+transfer classes 3:128 0:2048 length 6
