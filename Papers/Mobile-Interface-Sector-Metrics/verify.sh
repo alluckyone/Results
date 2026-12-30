@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+unset PYTHONOPTIMIZE
 cd "$(dirname "$0")"
 LEAN="${LEAN:-lean}"
 "$LEAN" --version
