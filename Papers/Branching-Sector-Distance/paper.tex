@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title{Exact Path Metrics and Strong NP-Completeness of Branching Sector Distance in Hamiltonian Exchange Graphs}
+\author{Aliaksei Bondarionok}
+\date{31 December 2026\\Preprint, version 1}
+\hypersetup{pdftitle={Exact Path Metrics and Strong NP-Completeness of Branching Sector Distance in Hamiltonian Exchange Graphs},pdfauthor={Aliaksei Bondarionok}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the minimum number of sector-changing Hamiltonian exchanges on rank-wired trees of decorated two-hub cube blocks, subject to a bound on alternating-cycle length. Exchanges within a sector are free in this objective. On arbitrary heterogeneous paths we prove an exact all-cap linear-time greedy algorithm. In contrast, on degree-three block trees with a growing cap the decision problem is strongly NP-complete, by an optimum-preserving embedding of unary bin packing, even if routes are required to be monotone. At fixed cap, depth shifting yields a linear-in-input-size approximation scheme; discounted hull congestion and ordered local histories give exact subexponential algorithms, including polynomial and linear algorithms in specified cap bands. We distinguish these projected distances from the minimum number of all physical exchanges, and distinguish written proofs from scoped kernel-checked certificates and independent finite tests.
+\end{abstract}
+
+\section{Model and statements}
+A Hamiltonian exchange replaces a Hamiltonian cycle by another whose symmetric difference is one alternating cycle, with length at most $L$. We restrict attention to the decorated rank-central two-hub cube-block family of \cite{mobile}, supplied with its block-tree decomposition. Each block has four distinct ports, two at each hub, and one sector bit. An edge uses one port at each endpoint and has a distal-label bijection. The host expands to a cubic bipartite graph on $2400n-190$ vertices for $n$ blocks. The results below use the exact min-plus transfer and connected-fiber theorem of \cite{mobile}; they do not require a recognition algorithm for this family.
+
+Write $K=\lfloor(L-2)/4\rfloor\ge10$. A projected move flips a nonempty set $A$ of bits. Its cost is the minimum sum of local block costs over the connected hull $H(A)$, matching old/new ordered bridge labels (six choices) on each edge. A bridge not in the hull is inactive. A projected move is legal exactly when this minimum is at most $K$. Its realization is one counted physical exchange, possibly preceded and followed by uncounted exchanges within a sector. Consequently the objective $d_L(x,y)$ counts only sector changes, irrespective of the chosen physical representatives. All signatures are reachable by singleton changes. Hull locality means the cost uses no outside bits. Restriction to a connected region preserves legality if the restricted support is nonempty: retain the minimizing common pins on the smaller hull and replace removed active ports by inactive ones, whose contribution cannot increase. We always restrict the move system, not the physical graph.
+
+The singleton cost is 10. A leaf of a nonsingleton hull has cost at least 11; an internal hull vertex has cost at least 12, whether or not its bit flips. Hence for any legal move,
+\[
+|H(A)|\le s=\max\{1,\lfloor(K+2)/12\rfloor\}.
+\]
+We use exact finite local tables, not a heuristic surrogate for the physical exchange length.
+
+\begin{theorem}[Path algorithm]
+On a block path with arbitrary distinct ordered internal ports, arbitrary endpoint ports and independent bridge bijections, for every $L\ge42$, the exact distance equals the minimum number of initially legal supports partitioning the mismatch set. There is an optimal partition with disjoint spans. Greedily take the longest legal prefix of the remaining ordered mismatches: the resulting distance and compressed route are computable in $O(n)$ arithmetic operations, using constant working words beyond the input and streamed output.
+\end{theorem}
+\begin{theorem}[Branching hardness]
+With $L$ part of the input, deciding $d_L(x,y)\le b$ is strongly NP-complete even on block trees of maximum degree three, identity bridge bijections, all-zero initial signature and target differing only on selected leaves. The reduction preserves the bin-packing optimum and also works for the monotone-route decision problem.
+\end{theorem}
+\begin{theorem}[Bounded cap]
+For bounded degree and fixed $K$, the problem admits an efficient polynomial-time approximation scheme with running time linear in $n$ times a function of $K$ and the reciprocal error. Furthermore, if $r=|\{v:x_v\ne y_v\}|$, $s\ge3$, $b_0=\Delta-1$ and $\rho=(s-2)/(s-1)$, the exact time is $O(n)+2^{O(r^\alpha)}$ when $b_0\rho>1$, where $\alpha=\log_{b_0}(b_0\rho)<1$. When $b_0\rho=1$ it is polynomial, and when $b_0\rho<1$ it is linear (for fixed $s,\Delta$). For $s\le2$ it is linear. The degree-four port-sensitive improvements are given in Section~\ref{sec:frozen}.
+\end{theorem}
+
+\section{All-port path uncrossing}
+The 12 ordered internal port types and four old/new bit letters satisfy the following finite conditions: every finite internal transition costs at least 12; every row and every column has a finite entry at most 19; every flipped terminal cost lies in $[11,13]$. The full tables and the exact reconstruction are provided with the reproducibility files. Arbitrary bridge bijections permute labels without affecting these properties. In particular common support across the four letters is not needed. For spans of length $m\ge2$,
+\[
+12m-2\le c\le19m-12.
+\]
+Thus any support spanning at most $\lceil s/2\rceil$ sites is legal, independently of the word; for $s=1$ this uses the singleton separately.
+
+Restriction of a move to a consecutive interval cannot raise the cost. On a newly exposed end replace an internal entry at least 12 by a terminal at most 13, removing an old terminal at least 11. The retained interior terms are unchanged. For an old end segment of $q\ge2$ sites one can change all its letters and retain $1\le p\le\lceil q/2\rceil$ sites at the inner side; keep the interface state, choose successive row or column minima and close at a terminal. The new cost is at most $19(p-1)+13\le12(q-1)+11$, the old lower bound. If an endpoint was not intended to flip, force it temporarily in the construction and then restrict to the true nonempty span. For a one-site overlap between two crossing spans both old supports flip that site, so it cancels; removing the old terminal and exposing the adjacent terminal cannot increase cost.
+
+\begin{lemma}[Crossing repair]
+Two crossing legal moves, either consecutive in time or initially legal with disjoint changed supports, can be replaced by at most two initially legal moves with disjoint spans and the same symmetric difference. If two disjoint-span later moves cross opposite ends of an earlier move, all three can be repaired into at most three initially legal disjoint-span moves.
+\end{lemma}
+\begin{proof}
+Split each overlap into two parts of sizes floor and ceiling of half its length. Outside the overlap the old word and final change agree with the corresponding original move. Reroute the end from the fixed interior interface by the inequalities above; at a one-site overlap delete the cancellation site. In the two-crossing case the original middle move keeps its path through its nonempty core and repairs its two ends independently. If there is no core, its replaced span length $r'$ is at most $\lfloor(m+2)/2\rfloor$ with $m$ the original length, omitting unit overlaps that cancel. For $m=2,3$ it retains at most one site; for $m\ge4$ and $r'\ge2$, $19r'-12\le12m-2$. The middle replacement is thus legal even without an original interior transition. Padded ends can then be removed by restriction. Empty supports are omitted.
+\end{proof}
+
+Let $Q(x,y)$ be the minimum disjoint-span initially legal partition size of $x\xor y$. Such a partition is executable in any order. For a legal move $A$ at $x$, let $x'=x\xor A$ and remove from a minimum partition at $x'$ the $j$ tiles whose spans meet that of $A$. Outside this span there can be at most two tails, each a legal consecutive restriction at $x$; inside it split into two half-spans. If $j\ge3$ this uses at most four moves; if $j=2$ with at most one tail it uses at most three. If $j=2$ with two tails the double-crossing lemma applies. If $j=1$, nested spans have a union of length at most $s$ and are covered by two half-spans, or the single crossing lemma applies. If $j=0$, simply add $A$. All repairs remain within the removed spans and the span of $A$. Hence $Q(x,y)\le1+Q(x',y)$, and iterating along an arbitrary, possibly nonmonotone route proves $Q\le d_L$. Executability gives equality. For a minimum unrestricted initially legal support partition, minimize also the sum of span lengths. A pair of overlapping spans can be replaced by two disjoint spans (nested or crossing as above) with strictly smaller sum, without affecting other changed supports. Hence an optimum already has disjoint spans.
+
+In such a partition each tile is a consecutive segment of the ordered mismatches. Feasible prefixes are hereditary under restriction, and singletons are feasible. In any optimum remove all tiles inside the longest feasible prefix, shorten a crossing tile to its legal suffix if needed, and prepend the chosen prefix. At least one tile has been removed. Induction proves greedy optimality. The six-state min-plus scan starts at each first mismatch with its terminal vector, updates intermediate sites once and tests the right-terminal closure at each new mismatch. At the first failure the preceding tile is emitted and the failing mismatch starts the next tile. No longer prefix can be legal. Only a failing mismatch may be visited twice; there are at most $2n$ visits, constant-size arrays and $O(\log n)$-bit cost words (clip larger caps). Output intervals specify the flipped mismatches without listing their physical preparations.
+
+\section{Exact bin-packing embedding}
+Use the arm port pair $(0,1)$ at one hub, with identity bridge bijections. All finite internal entries for all four letters cost at least 12. The unchanged $00$ matrix is finite with entries at most 23 and contains a directed two-cycle of cost 12 in each direction; the flipped terminal costs at most 13. Thus an arm of $\ell\ge1$ internal sites and one tip contributes at least $12\ell+11$ whenever the tip and another arm tip change, irrespective of temporary letters. At a monotone tip flip with all internal bits zero, for any prescribed input label state enter the cheap two-cycle at cost at most 23, traverse $\ell-1$ transitions at cost 12, and close at cost at most 13. The arm cost is at most $12\ell+24$. The finite degree-three spine table has a one-prescribed-pin minimum at most 21, no matter the input state.
+
+For $m$ positive unary items $a_i\le B$ take $M=4m$, $C=45m$, $K=12MB+C$ and $L=4K+2$. Construct a spine of $m$ blocks; attach at vertex $i$ an arm of $Ma_i$ internal blocks followed by a tip. Use rank central wiring and identity bridges; the spine uses ports 0 and 1, arms port 2. There are $2m+M\sum_i a_i$ blocks. Start at all zero and target exactly the tips. If a move flips tips in a set $I$ of size at least two, their full arms lie in its hull, so its cost is at least $12M\sum_{i\in I}a_i$. Since $C<12M$, exceeding capacity would exceed $K$. Singleton groups also fit. Assign each tip to the first move that flips it. The resulting nonempty groups partition the items into feasible bins, giving a lower bound by the bin optimum even for transient changes.
+
+Conversely each feasible group with at least two items is realized by keeping all other bits fixed and routing along its spine subpath and arms. The spine can be traversed from an arbitrary root, choosing compatible local states conditional on each incoming pin. Each arm meets any prescribed state at its boundary. The total cost is at most
+\[
+12M\sum_{i\in I}a_i+21m+24|I|\le K.
+\]
+Singletons cost 10. Execute bins in any order; previously flipped tips lie outside later hulls. Thus $d_L$ equals the minimum number of bins, with a monotone optimal route in these instances. Specializing to strongly NP-complete 3-PARTITION \cite{gj}, choose the budget equal to the number of required triples; input sizes and cap remain polynomial on unary instances. Membership in NP follows because there is always a route of at most $n$ singleton moves, and each signature transition has an exact linear-time tree transfer check. The monotone variant adds a simple local certificate test. This proves strong NP-completeness in the growing cap, not in a fixed cap, and not for reachability (all signatures are reachable). It also shows that a fully polynomial approximation scheme uniform in the cap would imply $P=NP$, by taking error smaller than $1/n$ and using the integral bounded optimum.
+
+\section{Depth shifting and exact locality}
+For any edge cut set $F$ let $D(F)$ be the sum of exact confined component distances, using original local labels and inactive boundary ports. Concatenation is legal by hull locality, whereas projecting any optimal route into the components creates at most $1+|F\cap E(H_i)|$ nonempty moves for hull $H_i$. Therefore
+\[
+ d\le D(F)\le d+\sum_i|F\cap E(H_i)|.
+\]
+Root at a leaf and cut edges whose child depth is $j$ modulo $k$, for each $0\le j<k$. Writing $D_j$ for the component sum, every edge is cut once:
+\[
+ k d\le\sum_j D_j\le(k+s-1)d,\quad
+ d\le\min_jD_j\le(1+(s-1)/k)d.
+\]
+The computed integer lower bound $\lceil\sum_jD_j/(k+s-1)\rceil$ certifies optimality when equal to the best solution. For each fixed cap and error choose $k\ge(s-1)/\epsilon$. Components have at most $(3^k-1)/2$ vertices, and exact BFS on their bit configurations is finite with a cost depending only on $k$. This gives the claimed EPTAS with no monotonicity assumption. The factor is attained for odd $k$ on a standard complementary path of length $2kt$, at $K=24$: each offset costs $t(k+1)$ versus optimum $kt$. This is sharpness for the shifting method, not an approximation hardness theorem.
+
+Nonmonotonicity matters: at $K=34,35$ a five-block star with masks $22$ and $9$ has exact distance three, while every monotone route needs four. The two length-three sector paths $22,19,10,9$ and $22,21,12,9$ flip the center three times. The supplied complete small local adjacency tables verify this finite obstruction and the written separated-region argument amplifies it to arbitrarily many distinct required triple-flip centers (not unbounded flips at a single vertex).
+
+For exact preprocessing project into the mismatch Steiner tree. There is no cost increase because restricting a legal move to a connected region preserves legality, and the discarded vertices have matching endpoints. Take the skeleton of mismatches and degree-at-least-three vertices. For each maximal unmarked degree-two corridor of edge length at least $s$, retain its endpoints but omit its entire interior and do not join the endpoints. The retained regions are pairwise separated by at least $s$ edges. Each legal hull has diameter at most $s-1$, hence meets at most one region. Projecting any route there and omitting empty moves gives the additive lower bound; concatenating the confined optima gives equality. The skeleton has at most $2r-2$ vertices and $2r-3$ edges; each retained short corridor adds at most $s-2$ interior vertices, giving at most $1+(2r-3)(s-1)$ retained vertices for $r,s\ge2$, with additive confined optima. This is projection, not simplification by deleting physical gadgets.
+
+\section{Discounted congestion and ordered histories}
+Let $B_R(v)$ be a closed ball, and $Q_i(R)$ the number of components outside it meeting the $i$th hull. Project each route into those components and finally correct mismatches inside by singletons. Optimality of a shortest route gives
+\[
+ \sum_i(1-Q_i(R))\le |D\cap B_R(v)|.
+\]
+For $s\ge3$, set $h=s-1$, $\rho=1-1/h$. An arbitrary hull has unique shallowest depth $m$, height $t\le h$, and $k_j\ge1$ vertices at depth $m+j$ for $1\le j\le t$. Its geometrically weighted total contribution is
+\[
+ \rho^m\left(\frac{\rho^t}{1-\rho}-\sum_{j=1}^t(k_j-1)\rho^{j-1}\right)\ge0
+\]
+using $\sum_j(k_j-1)\le h-t$ and Bernoulli's inequality. Restrict to radii $R\ge h$: for a hull not wholly inside $B_h$ removed terms were nonpositive, and a hull wholly inside contributes one after normalization by $(1-\rho)\rho^{-h}$. In particular every hull containing $v$ contributes exactly one. Summing the optimality inequality yields the following bound for every shortest route:
+\[
+ C(v)\le W(v)=\sum_{u\in D}\rho^{\max(0,\operatorname{dist}(u,v)-h)}.
+\]
+For $s=2$ take $R=1$ directly; for $s=1$ only singletons occur. The count is of hull events, not only flips. In bounded degree, splitting the sum at radius $\max(h,\lceil\log_{b_0}r\rceil)$ yields $O(1)$, $O(\log(r+1))$, or $O(r^{\log_{b_0}(b_0\rho)})$ as $b_0\rho<1,=1,>1$ respectively. In particular subcubic trees have a polynomial algorithm for $s=3$, i.e. physical caps 138--185.
+
+For a uniform bound $C$ on hull-event count per site, enumerate a word of at most $C$ base events at each vertex. A base event specifies its hull, changed subset and old word, each from a constant-size catalog at fixed $s,\Delta$. Require consecutive local simulation from the initial to final bit. For adjacent vertices the projected ordered histories on shared events must agree. Repeated events require no chosen extra indices: number occurrences of a fixed support in the local history. All its occurrences have the same connected hull, so these indices agree in the edge projection. Consecutive-event precedence arcs of the resulting distinct indexed events are acyclic. This follows by gluing along the host tree: the root-separation order compatibility on the shared sequence preserves acyclicity, and a leaf's exclusive events can be inserted in their prescribed gaps. The resulting global topological order is legal, since all actual bits agree with each event's recorded old word by local simulation. Count an event once at a canonical owner. A tree DP over the ordered edge projections finds the minimum compatible total. There are $2^{O(C)}$ histories per vertex, not $2^{O(C\log C)}$. With the corridor compression the stated exact time bounds follow. The detailed ordered-history proof and correction of the empty-gap cases are supplied in the companion notes and scoped Lean check.
+
+\section{Port-sensitive refinements}\label{sec:frozen}
+For $34\le K\le45$ hulls have at most three vertices and all adjacent pairs are unconditional. Freeze any set $U\supseteq B_2(v)$ at a bit word $z$; pay $R(U,z)=\sum_{u\in U}([x_u\ne z_u]+[y_u\ne z_u])$, replay outside support, and split any illegal projected pair into singletons. If replay step $i$ costs $j_i$ moves, then $\sum_i(1-j_i)\le R(U,z)$. The only possible splitting case is a path triple with frozen middle and two outside endpoints. Let $G[a]$, $H[a]$ be respectively the local cost of endpoint and all-three flips from old mask $a$ (middle at bit zero). A frozen bit $c$ is dangerous precisely if some $a$ satisfies
+\[
+ (G[a]\le K\text{ or }H[a]\le K)\quad\text{and}\quad G[(a\mathbin{\&}6)|c]>K.
+\]
+The exact census of 55,296 three-block transfer calls verifies: no danger at $K=36$ or $K\ge40$; at $K=39$ all possible child pairs have a common safe bit, with forbidden masks depending only on the same-hub anchor port and its outgoing permutation. No mask forbids both bits. Freeze $B_2$ at $x$ in the first bands, giving $C(v)\le17$. At $K=39$ use a safe bit on the boundary and $x$ inside, giving $C(v)\le5+2\cdot12=29$. Hence exact linear time for degree at most four at physical caps 146--149 and 158--185. The prior binary fork projection yields polynomial time at 138--145. For $K=41$ through 45 all hull-size-at-most-three supports are unconditional, so a static monotone partition also suffices.
+
+For $K=37,38$, danger occurs only for cross-hub pairs. Root at $v$; always include $B_2(v)$, and thereafter include the anchor child with conditional probability $1-\varepsilon$, other children with probability $\varepsilon$, only if the parent is included. For dangerous pairs the two conditional probabilities sum to one, so expected replay loss is nonnegative (both included contributes one, both excluded at worst minus one). Thus $C(v)\le\sum_{u\in D}w(u)$ with $w(u)$ the inclusion probability. Choose $k\ge2$ minimal with $r\le2^{k^2}$, $\varepsilon=2^{-k}$ and $q=1+1/k$. The outgoing $q$-moment sum is at most
+\[
+ (1-\varepsilon)^q+2\varepsilon^q\le1-\varepsilon/(2k).
+\]
+Iterating from the core gives $\sum w^q\le17+24k2^k$, so H\"older yields
+\[
+ C(v)\le\min\{r,2^k(17+24k2^k)\}.
+\]
+Together with histories and compression this gives exact $O(n)+2^{2^{O(\sqrt{\log(r+1)})}}$ time at physical caps 150--157, not polynomial or quasipolynomial by this estimate. The companion proof gives an all-root deterministic certificate DP and recursive examples forcing $2^{\Omega(\sqrt{\log r})}$ expected repair cost for the specified universal per-event frozen-region certificates, even with correlated regions. This is not a lower bound on actual optimal-route congestion or computational complexity.
+
+\section{Related work, scope and verification}
+Alternating-cycle matching reconfiguration \cite{ito} counts arbitrary perfect-matching exchanges rather than the Hamiltonian-only length-limited and sector-projected objective here. Token swapping \cite{token} and planning on polytrees \cite{planning} illustrate distinct notions of path/tree optimization with different move systems. Depth shifting is an instance of the general decomposition idea of \cite{baker}; the contribution here is the exact connected restriction inequality for state-dependent hull moves. We do not assert priority over all prior work.
+
+The manuscript uses written proofs of the geometric transfer, uncrossing, complexity reduction, histories and projection estimates. Accompanying Lean 4.19.0 certificates verify local table conditions, arithmetic and scoped gluing and witness statements, not the full graph-to-complexity theorem. The reproducibility bundle includes exact enumerations and independent finite checks of paths, monotone and nonmonotone branching, arm transfer, depth shifting, compression, histories and frozen projection. None of these finite checks alone establishes an asymptotic theorem. The independent checks include 522,560 path-distance comparisons, exhaustive local transfer tables, packing instances, and millions of congestion comparisons. No claim of fixed-cap hardness, a general exact all-cap branching algorithm, total physical shortest-path hardness, or a solution of P vs NP is made.
+
+\paragraph{AI assistance.} AI tools contributed substantially to mathematical exploration, proof development, Lean formalization, numerical checking, and drafting. The proofs and artifacts are provided for review. This repository preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{mobile} A. Bondarionok. \emph{Exponential Mobile-Interface Components and Exact Sector Distances in Decorated Cube Trees}. Preprint, 2026. \url{https://github.com/alluckyone/Results/tree/main/Papers/Mobile-Interface-Sector-Metrics}.
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi, Y. Okamoto. Shortest reconfiguration of perfect matchings via alternating cycles. SIAM J. Discrete Math. 36 (2022), 1102--1123. \url{https://doi.org/10.1137/20M1364370}.
+\bibitem{gj} M. R. Garey and D. S. Johnson. \emph{Computers and Intractability}. Freeman, 1979, problem SP15.
+\bibitem{token} O. Aichholzer, E. D. Demaine, M. Korman, A. Lubiw, J. Lynch, Z. Mas\'arov\'a, M. Rudoy, V. Vassilevska Williams, N. Wein. Hardness of Token Swapping on Trees. ESA 2022, LIPIcs 244, 3:1--3:15. \url{https://doi.org/10.4230/LIPIcs.ESA.2022.3}.
+\bibitem{planning} R. I. Brafman and C. Domshlak. Structure and complexity in planning with unary operators. J. Artif. Intell. Res. 18 (2003), 315--349. \url{https://doi.org/10.1613/jair.1146}.
+\bibitem{baker} B. S. Baker. Approximation algorithms for NP-complete problems on planar graphs. J. ACM 41 (1994), 153--180. \url{https://doi.org/10.1145/174644.174650}.
+\end{thebibliography}
+\end{document}

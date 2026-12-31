@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact Capped-Fiber Quotients and Synchronization in Length-Limited Hamiltonian Reconfiguration}
+\author{Aliaksei Bondarionok}
+\date{31 December 2026\\Preprint, version 1}
+\hypersetup{pdftitle={Exact Capped-Fiber Quotients and Synchronization in Length-Limited Hamiltonian Reconfiguration},pdfauthor={Aliaksei Bondarionok}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Hamiltonian cycles in a tree of simple cubic capped pieces, we give an exact weighted quotient for length-limited single alternating-cycle exchanges. The local states are connected components within complete omitted-edge words. We prove their contextual necessity using high-girth plugs, exhibit physical counterexamples to word-only minima even with identical fiber cardinalities, and show an exponential explicit-class requirement at every fixed cap. At ceilings six and seven each crossing changes just one cut. We give safe pair-support pruning, a constructive exact binary-interface synchronization theorem with a linear physical certificate bound, and a strictly more general ternary leaf elimination algorithm using edge visitation obligations. On chains of complete bipartite pieces it gives linear decision despite an arbitrarily large nonbinary region; an exact height formula shows quadratic physical diameter. The global graph proofs are written proofs, with kernel-checked local identities and finite certificates and independent reproducible audits.
+\end{abstract}
+
+\section{Cubic pieces and single exchanges}
+Let $T$ be a finite tree, and $P_v$ a simple cubic graph at every vertex $v$. Every incident tree edge has its own designated degree-three cap in $P_v$; all such caps are distinct and pairwise nonadjacent. To glue two pieces across a tree edge, delete the respective caps and join their three neighbors by a prescribed bijection of their edge labels $0,1,2$. Inductively assemble the tree. A move replaces a Hamiltonian cycle (HC) by another whose symmetric difference consists of one nonempty alternating cycle of edge length at most $L$. This is a length ceiling, not a ceiling on the number of components of an arbitrary 2-factor.
+
+Each local HC omits one cap edge at every designated cap. Its \emph{word} is the ordered tuple of omitted labels. Two local words agree across a tree edge if their omitted labels correspond under its prescribed bijection.
+
+\begin{lemma}
+Compatible tuples of local HCs are in bijection with global HCs. For two such tuples $a,b$, let $c_v$ be the number of nonempty symmetric-difference cycles in $P_v$, $\ell_v$ the number of differing local edges, and $F$ the set of cuts whose omitted labels change. The corresponding physical counts satisfy
+\[
+ c=\sum_v c_v-|F|,\qquad \ell=\sum_v\ell_v-2|F|.
+\]
+\end{lemma}
+\begin{proof}
+An HC crosses each three-edge cut exactly twice, since a spanning cycle crosses a proper nonempty cut positively and evenly. Removing a cut and capping its two spanning paths recovers their local cycles; induction recovers every piece. Conversely the two selected bridge edges join two capped paths into one spanning cycle, and leaf gluing is inverse to cutting. In a cubic graph any nonzero symmetric difference degree is two. At a changed cut the two differing cap edges belong to one local difference cycle on each side. Removing the two caps and reconnecting the two paths merges these cycles, because they were in distinct tree components, removing four edges and adding two. At unchanged cuts no edge of the difference is spliced. Count each changed cut once.
+\end{proof}
+If $F$ is empty, a single exchange has just one active piece with one local cycle. Otherwise a nonempty $F$ with $k$ components has $|F|+k$ incident vertices each with $c_v\ge1$. Hence $c=1$ exactly when $F$ forms one connected subtree, each incident piece has one local cycle, and all other pieces agree. If $t=|F|\ge1$, simplicity gives
+\[
+ \ell\ge4(t+1)-2t=2t+4.
+\]
+More generally each active girth may replace its local lower bound four. In particular at $L=6,7$ any cut-changing move crosses exactly one tree edge and uses a square at either end.
+
+\section{An exact component-indexed weighted quotient}
+Fix $L$. In a piece $P_v$, form the graph of its HCs with edges for single-cycle differences of length at most $L$ preserving the \emph{entire} boundary word. Call its components fixed-word fiber classes. For two distinct classes $A,B$ define
+\[
+ m_v(A,B)=\min\{|a\triangle b|: a\in A,b\in B,
+                       \ a\triangle b\text{ is one nonempty cycle}\},
+\]
+taking $\infty$ when there is no witness. The quotient states are compatible tuples of classes. For distinct states $A,B$ compute $F$ from their words and let $I$ be its incident pieces. Include an undirected edge if and only if
+\[
+ F\ne\varnothing\text{ is connected},\quad
+ A_v=B_v\ (v\notin I),\quad
+ \sum_{v\in I} m_v(A_v,B_v)-2|F|\le L.                \tag{1}
+\]
+\begin{theorem}
+Global reachability is exactly reachability in (1). The quotient graph distance equals the minimum number of cut-changing physical exchanges, with fixed-word preparation free, for any specified physical representatives. The number of physical components equals the number of quotient components.
+\end{theorem}
+\begin{proof}
+A physical exchange with unchanged word projects to a stutter. Any crossing satisfies (1) by the gluing identity and its actual local witnesses. Conversely choose an attaining pair in every active component. From the current representatives prepare each active piece within its fiber to the chosen source. These private moves preserve all words and lengths and are globally legal. The local targets have compatible words and their differences splice into exactly one physical cycle of length (1); keep inactive pieces unchanged. Repeat along any quotient path, finally prepare to the exact target. Each quotient edge costs one crossing, and every quotient preimage is connected by private moves.
+\end{proof}
+If $\delta_v$ is the largest diameter of a local fixed-word class, $D=\max_v\delta_v$ and $d$ the quotient distance of a reachable pair, the construction gives
+\[
+ d\le d_{\rm phys}\le (1+D\lfloor(L-2)/2\rfloor)d+\sum_v\delta_v
+ \qquad(L\ge6).
+\]
+For smaller ceilings only within-piece preparation is needed. This is not an equality for the total physical distance.
+
+\section{Why classes cannot simply be discarded}
+\begin{theorem}
+Within one complete word, two local HCs are interchangeable for endpoint reachability in every compatible tree context if and only if they belong to the same fixed-word fiber class.
+\end{theorem}
+\begin{proof}
+Sufficiency follows from preparation. For necessity attach at every cap of the piece a locked plug: a simple cubic bipartite graph of girth $>L$ with an HC for each omitted label. Choose compatible plug HCs. No plug can change internally, since its difference cycle is longer than $L$; nor can it participate in a crossing, whose physical length is at least its local cycle length plus two for each changed cut by the previous bounds. Therefore all the designated labels of the original piece stay fixed, and different fiber classes cannot communicate.
+
+Construct such plugs starting with $K_{3,3}$ whose three color matchings are cyclic shifts and whose bichromatic unions are Hamiltonian. Given a colored graph of girth $g$, choose a prime $p$ larger than the number of girth cycles plus three. On left-to-right oriented edges choose voltages in $\mathbb F_p$ avoiding zero signed sum on each girth cycle and each bichromatic HC; each excluded hyperplane has $p^{|E|-1}$ points, so a choice exists. The cyclic lift preserves the three matchings and each bichromatic HC lifts to a single HC because its voltage is nonzero. A simple lifted cycle of length at most $g$ projects to a cyclically nonbacktracking walk, necessarily a girth cycle since a repetition would imply a shorter cycle. Its voltage is nonzero, a contradiction. Iterate to girth greater than the fixed ceiling. At any cap the three bichromatic HCs realize all labels. The graph is 3-edge-connected because every proper cut meets each of the three HCs twice or more and each edge belongs to two. For simple cubic graphs this also implies 3-vertex-connectivity: a vertex cut of size one produces an edge cut of size at most one; a separating adjacent pair has total outgoing degree four, insufficient for two cuts of size three; a nonadjacent pair has six edges, split three to each of two components, and one can adjoin the separator vertex with two edges to one component to get a cut of size two (the all-three case would disconnect the graph).
+\end{proof}
+This is minimality of endpoint distinctions in all contexts, not a bound on the bit length of an implicit representation.
+
+Two explicit small witnesses reinforce this distinction. In the ten-vertex cubic bipartite piece with cap 0 and sorted edges
+\[
+05,07,09,16,18,19,26,27,28,35,38,39,45,46,47,
+\]
+the label-1 HCs with masks 23773 and 26541 (bits in lexicographic edge order) are respectively locked and mobile at ceiling 6. The latter has a length-four local difference to a label-0 state. Gluing to the same $K_{3,3}$ with order-preserving labels gives 14 vertices, 16 HCs, component sizes $12,2,2$. The label-only positive minimum table
+$\left(\begin{smallmatrix}4&4&4\\4&8&6\\4&6&8\end{smallmatrix}\right)$
+does not distinguish the two starts. A second pair of nonisomorphic 14-vertex pieces each has 12 HCs, four per label and all nine positive label-pair minima exactly six, including the diagonal for distinct HCs. They have respectively six and two squares. With the same $K_{3,3}$ partner, each assembled graph has 18 vertices and 24 HCs; at $L=8$ one has three components of size eight (each sees only two labels), the other is connected. The exact edge lists, masks and component enumerations are in the public bundle. We do not claim equality of the finer fixed-word component statistics.
+
+\begin{theorem}
+For every fixed finite $L$ there are simple cubic bipartite 3-connected one-cap pieces on $N$ vertices with $2^{\Omega_L(N)}$ distinct fixed-word classes for a single label.
+\end{theorem}
+\begin{proof}
+Take a chain of $k$ 12-vertex hexagonal prisms, using independent caps numbered 0,2,4 for left, right and pendant respectively (the last pendant always present). Attach the ten-vertex witness at each pendant. Fix compatible prism HCs with mask 94069 and bridge bijections so the pendant's omitted label is 1. Each pendant has two distinct possible HCs of that label, producing $2^k$ global cycles with common full word. The graph has $18k+2$ vertices. The locked choice cannot change at $L=6,7$, so the selected cycles are in distinct components.
+
+For an arbitrary fixed $L$, replace each vertex of this base graph by a cap-deleted high-girth colored plug on $h-1$ surviving vertices, assigning the base incident edges to its three colors. Lift each base HC canonically using the bichromatic spanning path with the required omitted color. Distinct base cycles lift to distinct HCs; at a chosen replacement where all base cycles agree on the omitted edge, they induce identical incidences at every retained vertex. Designate one as the new cap. A cycle inside a replacement has length at least the plug girth $g>L$; otherwise any visited replacement is crossed exactly twice and its path between distinct ports has length at least $g-2$. Thus the expanded graph has girth at least $g$ and every HC is isolated. Its size is $(h-1)(18k+2)$, with $h$ fixed at fixed $L$. Gluing preserves simple cubic bipartiteness by choosing corresponding bipartition orientations. It preserves 3-connectivity: after deleting at most two vertices on both sides, either both cap-deleted sides remain connected with a surviving bridge, or the intact side connects every component of the affected side via a surviving cap neighbor. Induction gives the stated property.
+\end{proof}
+This is an explicit-state requirement only, not a lower bound for succinct algorithms.
+
+\section{Exact binary synchronization at ceilings six and seven}
+Consider the explicit graph of local HCs, retaining private word-preserving moves of length at most $L$, and tagged length-four crossing transitions changing precisely the indicated seam label. A global move is either one private step or a synchronized pair of crossing steps for one edge. In what follows this reversible transition model can also be used abstractly, with arbitrary explicitly listed local states, labeled seam transitions and private transitions.
+
+For each edge maintain the set $A_e$ of allowed unordered label-change pairs. Starting with all possible pairs, compute local start components $C_v$ ignoring synchronization but using only allowed transitions. Delete every pair absent in either endpoint's current component and recompute affected components until stable. Every reachable path remains in the retained graphs inductively: both sides must realize every crossing it uses. A target outside any final component is therefore impossible. Empty pair sets freeze the seam.
+
+\begin{theorem}
+If every stable $A_e$ has at most one pair, compatible endpoints are reachable exactly when every local target lies in its final component. A reachable pair has a route of length at most
+\[
+ 3\sum_v(|C_v|-1)+4|E(T)|.
+\]
+This counts all physical moves at ceiling six or seven, when the local states are actual HCs.
+\end{theorem}
+\begin{proof}
+On each local component take a DFS spanning-tree walk from the start and back, inserting one back-and-forth witness excursion per surviving incident seam when its endpoint is visited. Then take a spanning-tree path to the local target. Its length is at most $3(|C_v|-1)+2\deg(v)$ and each surviving seam occurs at least twice. Since each nonfrozen seam toggles a unique binary pair, the two traces have the same parity. Backtrack along any occurrence in the shorter trace to add pairs of crossings until the counts agree. This changes no other trace. The directed labels now match term by term. Identify the $i$th occurrences at opposite ends of each seam; private events remain distinct. Local word orders glue on the tree: an already merged connected subtree and the next adjacent subtree share only the same ordered seam sequence. Interleave their disjoint gaps, preserving both lists. Induction gives a total order of global events, equivalently a topological sort of consecutive local precedence arcs. Its execution follows exactly the valid local walks and reaches the target. For an original pair of counts $a_e,b_e$, the merged event count uses $\max(a_e,b_e)\le a_e+b_e$ instead of their sum; private occurrences are unchanged. This proves the bound.
+\end{proof}
+With bounded degree and explicit local graphs, pruning scans occur at most once initially and once per removed incident pair. The decision and construction are linear in the bounded-size local-description model. More generally contract each connected region of surviving seams with at least two pairs. Enumerate compatible local tuples in that region: private superstate transitions are internal single moves and exterior transitions change the original endpoint's state, preserving internal compatibility. This is an exact state/move correspondence. The quotient tree has only binary or frozen seams. With $q$ states per original piece and residual region size $k$, enumerating and synchronizing takes $O(n\,\mathrm{poly}(q,\Delta,k)q^{O(k)})$. The resulting algorithm is polynomial for $k=O(\log n)$ with fixed $q,\Delta$, not a claim that all instances have small regions.
+
+Pair-support pruning alone is insufficient for ternary seams. Two identical 18-vertex capped pieces glued along one cut give a 34-vertex cubic bipartite 3-connected example with 264 HCs and 31 physical components at cap six. The specified starts have equal label 1 and each reaches all three unordered pairs locally; their private start fibers allow immediate destinations only 2 and 0, respectively. There is no first synchronized crossing. Locally compatible targets lie in the individual start components, but the specified global endpoints lie in different components. The full tours and exact masks are supplied.
+
+\section{Ternary leaf elimination by pair mixing}
+For a leaf $v$ with neighbor $w$, restrict its local graph to the start component and form the components of its private-transition subgraph, called fibers. Each fiber has one current seam label. In the quotient graph of fibers, let $A$ be the supported unordered label pairs. For $ab\in A$, let $Q_{ab}$ be induced by \emph{all} fibers of labels $a,b$, including isolated ones. Call the leaf pair-mixing if every supported $Q_{ab}$ is connected. It need not be complete bipartite.
+
+For any retained parent transition changing $a$ to $b$, any leaf fiber of label $a$ can be sent to any of label $b$: take a path in $Q_{ab}$ (odd length) and alternate the parent transition and its reverse with each local crossing, preparing privately between them. The parent ends at the specified destination; all remaining labels are fixed. An even path provides a bounce within one label. This proves pair-specific uniform routing even though one parent step may require many physical steps.
+
+Delete the leaf, disable the parent's seam transitions not in $A$, and make the remaining ones private, preserving their identities. Different start and target labels force some crossing already. Equal labels in the same fiber allow empty traces; equal labels in different fibers require a new obligation to visit a parent transition of a pair incident to that label. This obligation is necessary to leave the initial fiber and sufficient by the bounce. For previously existing visitation obligations (one must traverse at least one transition in its set) at the leaf, translate each independently: a private member inside the initial fiber is automatically accessible; a private member in any other fiber contributes all pairs incident to its label; a crossing member contributes its own pair. Replace the obligation by the union of these tagged parent transitions, rejecting if empty. At other pieces retain their transition identities, discarding any disabled members.
+
+\begin{theorem}
+The original endpoint-and-visitation decision problem is equivalent to the reduced problem. In particular a fully pair-mixing-peelable ternary tree with bounded local state size and degree has linear-time endpoint decision.
+\end{theorem}
+\begin{proof}
+Project an original route by dropping leaf-private moves and replacing synchronized seam events by parent transitions. Every original nonautomatic obligation must project to a contributing pair. In the other direction lift reduced paths by the alternating simulation, with freely chosen destination leaf fibers. If an endpoint obligation occurs, include a reversible excursion through a witnessing edge; at the last crossing choose the target fiber. If there are no crossings, only same-fiber endpoints are accepted and private preparation suffices.
+
+For a propagated private obligation, lift a reduced excursion to its witnessing parent transition, then alternate within the pair graph to the desired fiber and traverse its private edge. For a propagated crossing obligation, similarly select its exact source fiber and execute the indicated crossing with the parent witness or reverse. The simulation can end at any matching fiber and any matching endpoint of the parent transition. Every obligation thus has an individually accessible witnessing event. Reversibility permits concatenating start-based excursions and the endpoint route without requiring a simultaneous choice of all local states. The union of pairs is existential; no conjunction over its members is taken.
+
+Repeat elimination. A ternary seam has only three pairs, hence at most seven different nonempty pair-subset obligations per deleted child after deduplication. Queue current leaves, recomputing locally after modifications. With bounded local graphs and degree this is linear if fully peelable; the last vertex uses ordinary component search. If peeling stops, prune and contract residual multi-pair regions as above, tagging superstate edges by the union of the original event identities. A tag asserts a witnessing transition, so each obligation can choose its own occurrence. In a binary residual tree require an allowed local witness for each obligation in its final component. The preceding DFS construction adds one backtrack pair per obligation and then synchronizes. Its residual route uses at most $3\sum_v(|C_v|-1)+4|E|+2h$ moves for $h$ obligations. The parameterized decision bound holds with the post-peeling maximum region size, but no general polynomial bound on the fully unpeeled physical certificate follows.
+\end{proof}
+
+Strict physical witnesses include a 20-vertex cap piece whose two supported pair-subgraphs each form a four-vertex path, not a complete bipartite graph. Glued to $K_{3,3}$ it yields 24 vertices and 72 tours: the specified pair requires three cut crossings and seven total physical moves, even though the reduced parent changes once. A 14-vertex piece with same-label distinct leaf fibers gives a reachable 18-vertex instance with $K_{3,3}$ but an unreachable 26-vertex instance with a square-free Heawood partner, demonstrating why the hidden endpoint obligation is essential.
+
+\section{Chains of $K_{3,3}$ and exact quadratic diameter}
+Take $k\ge2$ copies of $K_{3,3}$ in a chain with two nonadjacent caps in the same bipartition at each internal piece. There are $N=4k+2$ physical vertices. Both caps of an internal piece omit different colors, determining its unique local HC. An end piece has two private-connected HCs per label. Every seam supports all three pairs and survives pruning. Nevertheless the ends are pair-mixing, and peeling reclassifies transitions so the next end also has one private fiber per remaining label. Induction gives full reachability. For $m=k-1$ seams there are $3\cdot2^{m-1}$ proper three-colorings of the seam path, each with four physical representatives, hence $6\cdot2^{k-1}$ HCs.
+
+The cut quotient is precisely proper three-color path recoloring: every legal color change at a seam is the transposition of a cap's omitted color with the unique free color, with end-piece preparation if required. This makes the known height method for 3-coloring reconfiguration \cite{color} applicable. Lift colorings to integer paths $h,g$ congruent modulo three with adjacent differences $\pm1$ and even first entries. Recoloring is a height update $\pm2$, preserving parity. All target lifts are $g+6t$. For a fixed lift, the exact number of height updates is $\tfrac12\sum_i|h_i-g_i|$: the discrepancy decreases at most two per move; if there is a deficit, raise a lowest-height deficit by two. A lower neighbor would also be a deficit by unit differences and parity, contradicting minimality. Once no deficit remains, lower a highest excess analogously. Thus
+\[
+ d_{\rm cut}=\min_{t\in\mathbb Z}\frac12\sum_{i=0}^{m-1}|h_i-g_i-6t| .
+\]
+Select a median discrepancy, testing the nearest multiples of six on either side, in linear arithmetic time. Each crossing lifts to one physical move and at most two private end preparations, with two final repairs, so $d_{\rm cut}\le d_{\rm phys}\le3d_{\rm cut}+2$. Opposite ramps $h_i=i$, $g_i=-i$ give $d_{\rm cut}=\min_t\sum_i|i-3t|\ge\lfloor m^2/4\rfloor$. All lifts have a choice of offset giving discrepancy $O(m^2)$, hence physical diameter is $\Theta(N^2)$. This lower bound is on route length, not decision complexity, and rules out the linear certificate bound for all peelable trees.
+
+\section{Prior work and verification}
+Contracted solution graphs are an established reconfiguration framework \cite{csg}; our contribution concerns the exact weighted gluing formula, the contextual locked-plug distinction, literal equal-minimum witnesses and the small-cap synchronization/visitation criteria. Takaoka \cite{takaoka} treats Hamiltonian cycle switch reconfiguration in different graph classes; Ito et al. \cite{ito} handle shortest perfect-matching alternating-cycle reconfiguration. Acyclic distributed automata \cite{zielonka} provide a related but more general synchronization language. We make no claim that quotients, generic tree synchronization, or 3-color height distances themselves are novel. The explicit component lower bound is not PSPACE-hardness, and even polynomial decision on the stated bounded model is not a statement about unrestricted HC existence or $P$ versus $NP$.
+
+The full gluing and synchronization arguments are written proofs. Lean 4.19.0 checks scoped count, compatibility and trace identities, exact finite witnesses, and visitation lemmas. In particular the supplied split-enumeration kernel proofs certify the finite equal-minimum examples without native computation axioms. The independent replays include enumerations of literal cubic glues, 155,520 endpoint/fiber checks, binary synthetic comparisons and ternary direct-product tests. The physical enumeration and modular-lift examples are finite corroboration, not proofs of the uniform results. All relevant computations can be run with the included scripts. Substantial AI assistance was used in exploration, mathematical development, formalization, checking and drafting. This preprint has not been peer reviewed.
+{\small\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{csg} P. Bonsma and D. Paulusma. Using contracted solution graphs for solving reconfiguration problems. MFCS 2016. \url{https://doi.org/10.4230/LIPIcs.MFCS.2016.20}.
+\bibitem{takaoka} A. Takaoka. Complexity of Hamiltonian cycle reconfiguration. Algorithms 11(9), 140 (2018). \url{https://doi.org/10.3390/a11090140}.
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto. Shortest reconfiguration of perfect matchings via alternating cycles. SIAM J. Discrete Math. 36 (2022), 1102--1123. \url{https://doi.org/10.1137/20M1364370}.
+\bibitem{zielonka} B. Genest, H. Gimbert, A. Muscholl, I. Walukiewicz. Asynchronous Games over Tree Architectures. \url{https://arxiv.org/abs/1204.0077}.
+\bibitem{color} M. Johnson, D. Kratsch, S. Kratsch, V. Patel, D. Paulusma. Finding shortest paths between graph colourings. \url{https://arxiv.org/abs/1403.6347}.
+\end{thebibliography}}
+\end{document}
