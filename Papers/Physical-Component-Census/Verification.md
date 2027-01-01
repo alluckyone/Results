@@ -1,0 +1,15 @@
+# Verification and scope
+
+All included code, leaf predicates and original expected outputs are exact copies of independently reviewed, pinned sources. Source Git blob IDs are in the archive. The independent kernel-only leaf certificate replaces the prior native-decide certificate while retaining original definitions and theorem conclusions verbatim. The earlier native-decide file is not shipped. Lean 4.19.0 (official release, commit 6caaee842e94) with warnings treated as errors, together with Node.js and Python 3, reproduced all checks on January 1, 2027.
+
+- Framed-word model: three scoped Lean reports (two axiom-free), 33,867 symmetric matrices, 516,148 feasible states, 42,941,492 pivot comparisons, 900 diagrams and 102,200 circuit states, 26 actual hosts, 5,452 HCs and 848,258 raw pairs.
+- Fixed assignments: four scoped Lean reports, 1,099 matrices, 84,751 prescribed assignments, 149,810 rebased patterns, 1,400 component counts, 4,044 conditional determinant counts.
+- Ten-vertex leaf and physical star: seven scoped kernel-only Lean reports; the exact original finite predicates enumerate thirteen complementary matching masks, filter the eight Hamiltonian masks and prove all binary pairs. 744 sampled candidate hosts, 98 networks, 69,152 sector states, 3,024 physical representatives, 7,560 moves, 75 interpolations.
+- Independent raw physical audit: complete compatible raw adjacency for 24-, 48-, 68-vertex graphs, 42,016 Hamiltonian states, 995,520 candidate cycle flips, 286,784 undirected edges, exact component labels and 2,4,5 components.
+- Ising identity: 77 networks, 1,122 spin sets, 2,754 component labels, 292 favorable pinning checks, 772 cluster marginal identities, 1,502 exact local ratio checks, 22,530 dyadic comparisons.
+
+All 14 fresh reported Lean statements have only standard Lean axioms or none; no sorryAx, ofReduceBool, native_decide, bv_decide or custom axioms. The bit-model sampler's exactness and expected polynomial time are written arguments using the cited perfect sampler; the tests are exact algebraic checks, not implementation or throughput evaluation of the stochastic sampler.
+
+**Reproduce:** verify SHA256SUMS; extract verification-bundle.zip; enter the archive directory and run `bash replay.sh` with Lean 4.19.0, Git, Node.js and Python 3 installed. Set `LEAN` to an absolute executable path when not on PATH. This validates exact manifest hashes, runs the three Lean sources with warnings as errors, reproduces all finite output files, and compares the recorded fresh transcript. No private repo or network access is needed. The manuscript contains the full written physical, algebraic, counting, and bit-model reasoning with prior-art citations.
+
+The underlying generated physical family has zero joint voltage, but the explicit local quotient can be exponentially large. #P membership for generated-network data is not #P membership for arbitrary component census. Uniform samples are components, not Hamiltonian cycles. The external circuit-nullity, signed circle determinant, #P-hardness and Ising results are credited as prior art.

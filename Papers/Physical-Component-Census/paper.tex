@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},pdftitle={Exact counting and perfect sampling of physical Hamiltonian exchange components}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\iso}{\operatorname{iso}}
+\title{Exact Counting and Perfect Sampling of Physical\\Hamiltonian Exchange Components}
+\author{Aliaksei Bondarionok}
+\date{1 January 2027 \quad (unrefereed preprint, version 1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct simple connected cubic graphs with supplied Hamiltonian cycles whose length-limited Hamiltonian exchange graphs have hard exact counting problems despite tractable reachability and sampling. A framed double-occurrence word is realized by disjoint squares and forced diamond connectors. Hamiltonian patterns correspond to nonsingular principal minors of a binary interlacement matrix. For arbitrary symmetric binary matrices, we classify singleton-toggle components by the choices in loopless support blocks and give a quadratic-length constructive route within each component. In the physical word family with prescribed fixed bits this yields polynomial component counting, even though counting the Hamiltonian cycles of a promised connected exchange graph is $\#P$-complete under Turing reductions. Gluing a concrete ten-vertex leaf to designated squares realizes a second family, with zero closed seam voltage, whose complete component census is $\sum_{T\subseteq V}2^{|E(G[T])|}$ for a supplied loopless network $G$. This generated-family function is $\#P$-complete under Turing reductions, has an FPRAS, and admits exact uniform component sampling in expected polynomial bit time via a ferromagnetic Ising identity. The physical graphs have $24|V|+20|E|$ vertices and supplied decompositions. The claims concern succinct physical inputs, not arbitrary explicit quotient graphs. Scoped Lean certificates and independent exact computational audits accompany the written proofs.
+\end{abstract}
+
+\section{Model and separation of counting questions}
+For a simple cubic graph $H$, a state is a Hamiltonian cycle as an undirected edge set. An exchange replaces the edges on one alternating cycle, remaining Hamiltonian. Its length is the cardinality of the symmetric difference. At cap $L$, denote the resulting graph of states by $\mathcal H_L(H)$. Reachability between specified states, the number of states in a component, and the number of all components are distinct problems. We emphasize this distinction even for a host graph supplied explicitly with a Hamiltonian cycle.
+
+We prove two kinds of counting separation in generated simple cubic families. First, framed words yield graphs where endpoint reachability and component census are polynomial, but the number of states is hard even when the state graph is connected. Second, a capped-star gluing realizes an exact hard component census, even with zero signed seam voltage, while retaining efficient endpoint reachability in its components and perfect sampling of those components. The known interlacement and Ising counting/sampling results used in the proofs are not claimed as new.
+
+\section{A physical framed-word model}
+A framed double-occurrence word $W$ is a circular word with two occurrences of each of $m\ge1$ symbols and a framing bit $d_i$ for each symbol. For the two occurrences $t,u$ of symbol $i$, make four vertices $a_t,b_t,a_u,b_u$. Their square has two opposite matchings: the original $(a_t b_t),(a_u b_u)$, and the alternate $(a_t a_u),(b_t b_u)$ when $d_i=1$, or $(a_t b_u),(b_t a_u)$ when $d_i=0$. Insert a fresh diamond (a $K_4$ with one edge deleted, with its two degree-two vertices as terminals) between $b_t$ and the next $a_{t+1}$ in the circular word, connecting them to its terminals by distinct edges. The connected simple cubic host has $12m$ vertices. At most one vertex per square may be designated a cap; caps are pairwise nonadjacent.
+
+\begin{lemma}\label{lem:physical}
+Write $A$ for the symmetric matrix over $\F$ with $A_{ii}=d_i$ and $A_{ij}=1$ precisely when the two occurrences of $i$ alternate with those of $j$. The Hamiltonian square patterns are exactly
+\[
+          \mathcal F(A)=\{S\subseteq[m]: A[S]\text{ is nonsingular}\},
+\]
+with the empty principal minor nonsingular. Each feasible $S$ has $2^{2m}$ Hamiltonian extensions. At any $L\ge4$, one exchange changes either one feasible square bit or one private diamond choice, and each such transition is an actual four-edge exchange.
+\end{lemma}
+\begin{proof}
+Both edges of the proper two-edge cut around a diamond lie in every Hamiltonian cycle. Thus precisely one square edge meets each core vertex; the four vertices choose one of the two matchings of their square. A diamond has exactly two terminal spanning paths, differing on a square. The choices in distinct diamonds are independent. Contract the terminal paths and regard each symbol as a vertex of the four-regular multigraph with Euler word $W$. The original pairing follows its Euler circuit; the alternate joins incoming to incoming and outgoing to outgoing in framing one, and uses the other orientation-consistent transition in framing zero. The extended Cohn--Lempel identity \cite{traldi} gives the number of circuits as $1+\operatorname{nullity}_{\F} A[S]$. Therefore a Hamiltonian pattern is precisely a nonsingular minor. All forced connector edges are unchanged by an exchange. Deleting them leaves just disjoint squares and diamonds, so a single alternating difference is confined to one such piece and has length four. Conversely the stated transitions preserve Hamiltonicity.
+\end{proof}
+
+This realizes framed circle matrices, not arbitrary symmetric binary matrices. The following algebraic result nevertheless holds for the latter.
+
+\begin{theorem}\label{thm:reach}
+For a symmetric binary $m\times m$ matrix $A$, give $\mathcal F(A)$ edges for singleton toggles. Its components are classified by the selected subsets in the connected support blocks whose diagonal is identically zero. Each other support block contributes one connected component. Any connected pair of patterns has a route of at most $m^2$ toggles, constructible in polynomial time.
+\end{theorem}
+\begin{proof}
+The support graph has one vertex per index and an edge for each nonzero off-diagonal entry. Nonsingularity splits over its support components. A diagonal-zero block is alternating, so any nonsingular principal minor has even order; no legal singleton toggle changes that block.
+
+At a looped index $i$ with $A_{ii}=1$, apply a singleton principal pivot: row and column $i$ remain unchanged and other entries become $B_{xy}=A_{xy}+A_{xi}A_{iy}$ (including diagonal entries). Eliminating the unit pivot yields
+\[
+               \det B[U]=\det A[U\mathbin{\triangle}\{i\}]
+\]
+for every index subset $U$. The pivot is an involution. Any off-diagonal edge deleted by it has a replacement path through $i$, and conversely by involution. Hence the support components are unchanged and the pivoted block retains a loop. The pivoted matrices along a sequence of legal moves therefore encode relative feasible subsets by symmetric difference with the current state.
+
+Fix the target difference $D$ in a looped support block in current relative coordinates. If some $j\in D$ is looped, toggle it, thereby decreasing $|D|$. Otherwise $A[D]$ is nonsingular alternating. Choose a shortest support path from any looped vertex in this block to any index $j\in D$. Write its helper vertices $i_0,\ldots,i_{\ell-1}$ and terminal $j$. Helpers are outside $D$, only the first is looped, the path is induced, and no helper except the last has an edge to $D$. Nonsingularity supplies $k\in D\setminus\{j\}$ with $A_{jk}=1$.
+
+The prefix helpers form nonsingular principal matrices, with determinant recurrence $\det_\ell=\det_{\ell-2}$ and initial values $\det_0=\det_1=1$ (tridiagonal path, first diagonal one, others zero). The same holds after adjoining $j$. After adjoining both $j,k$, eliminating their alternating two-by-two unit block changes at most the last helper diagonal, and that correction is $ab+ba=0$ over $\F$. Thus every helper prefix joined with $\{j,k\}$ is nonsingular. Toggle the helpers in order, then $j,k$, then the helpers in reverse. Every intermediate relative subset is feasible, so the pivot identity gives an actual legal route. At most $2m$ moves decrease the target difference by two. A singleton repair costs at most $m$ and decreases it by one. Recompute the current matrix by singleton pivots and repeat, for at most $m^2$ moves.
+
+For a nonempty start in a looped block, compute an empty-to-start pivot sequence first and use its final matrix as the initial relative matrix; this computation requires no physical move from the given endpoint. Fix the initially loopless choices throughout. This supplies the same bound from the specified start. All computations are matrix operations and graph search. No enumeration of exponentially many principal subsets is required.
+\end{proof}
+
+By Lemma~\ref{lem:physical}, this theorem gives a polynomial physical reachability algorithm for the word hosts, with at most $2m$ additional private diamond exchanges. The bound is not a shortest-distance formula.
+
+\section{Fixed bits: easy census, hard cardinality}
+Prescribe disjoint sets $F,Z$ of symbols required to take alternate and original matchings, respectively. Such a pattern exists if and only if the rows indexed by $F$ of $A[U,U]$, $U=[m]\setminus Z$, are linearly independent. Necessity follows by restriction to any nonsingular principal matrix containing $F$. For sufficiency extend those rows to a basis of the allowed row space with index set $S$. A vector supported on $S$ annihilated by the principal matrix $A[S]$ is annihilated by every row of $A[U,U]$; symmetry implies the columns indexed by $S$ are independent, so that vector is zero. Hence $A[S]$ is nonsingular. The construction includes the empty basis.
+
+Traverse the unique core circuit of the chosen feasible pattern to obtain a new Euler word $W'$ on the same symbols, redefining framing relative to this circuit. The nonsingular principal patterns of the rebased matrix are precisely the old patterns xor the baseline, by the circuit-nullity identity. Equivalently the principal pivot transform swaps input and output coordinates of the graph of the linear map on the selected indices; invertibility on those indices makes the resulting relation a symmetric linear map and transposes principal singularity under the same xor. Delete the fixed indices from the rebased word.
+
+\begin{theorem}\label{thm:census}
+For the word hosts with any prescribed bits, the component count at $L\ge4$ is computable in polynomial time, with exact uniform component sampling and representative construction in expected polynomial bit time. Without prescriptions, counting Hamiltonian cycles is $\#P$-complete under polynomial-time Turing reductions even on the generated subclass whose exchange graph is connected and has polynomial diameter.
+\end{theorem}
+\begin{proof}
+In the rebased restricted matrix, every looped support block contributes one component by Theorem~\ref{thm:reach}. In a loopless block its signed skew-symmetric circle interlacement matrix $K$ is principally unimodular, and each principal determinant is zero or one (the orientable quasi-tree case of the known determinant theorem, see \cite{whistler}). Modulo two the signed matrix is the binary alternating matrix. Hence the count of feasible principal subsets is $\det(I+K)$, by multilinearity in the columns. The component count is the product of these integers over the loopless support blocks (or zero if the prescriptions are infeasible). The known principal unimodularity is a property of circle graphs, not arbitrary symmetric matrices. Exact determinant computation has polynomial bit complexity. To count subject to prescribed further subset bits, put column $K_j$ for required inclusion, the unit column $e_j$ for required exclusion, and $e_j+K_j$ if free. Column expansion yields exactly the desired principal minors, with no sign from expanding the identically indexed unit rows and columns. Successive conditioning and integer unranking samples feasible sets uniformly in each loopless block; choose any feasible state in the looped blocks and fixed diamond paths to construct a representative. The product is uniform on components, not on states.
+
+For cardinality hardness use Whistler's $\#P$-complete count of nonsingular principal subsets of a supplied framed circle representation \cite{whistler}, based on the hardness of counting A-trails \cite{ge}. In the word split off every loopless support block and compute its count by the known determinant. Delete those blocks from the word. The residual word, if nonempty, has only looped support blocks; its physical exchange graph is connected at $L\ge4$, with diameter at most $m^2+2m$. By Lemma~\ref{lem:physical} the number of Hamiltonian cycles is the residual count times the known factor $2^{2m'}$ for $m'$ remaining symbols. One exact query recovers the residual count; multiplication by the deleted block counts gives the original answer. If no symbols remain, no query is needed. Counting Hamiltonian edge sets is in $\#P$ by guessing and checking a unique edge subset; the promised subclass can be recognized on the supplied framed data. This proves the stated restricted Turing hardness and membership.
+\end{proof}
+
+\section{A physical star with hard start-free component counting}
+Let $G=(V,E)$ be a supplied nonempty, finite loopless network, possibly with distinguishable parallel edges. We now construct a different physical family, using a ten-vertex capped leaf. This family counts \emph{components}, not Hamiltonian cycles inside a component.
+
+\subsection{A binary locked/open leaf}
+The leaf before uncapping is the simple cubic graph on vertices $0,\ldots,9$ with the ten cyclic edges $(i,i+1\bmod10)$ in that order and then chords
+\[
+             (9,2),(8,3),(7,4),(0,5),(1,6).
+\]
+The cap vertex is 0 with ports $(1,9,5)$. A Hamiltonian cycle is encoded by the 15-bit mask of its complementary perfect matching, edge zero being the low bit. The exact eight masks are
+\[
+          1193,\ 3153,\ 4389,\ 6690,\ 7201,\ 8522,\ 17044,\ 31744 .
+\]
+The three cap omission labels $0,1,2$ correspond to edge indices $0,9,13$. For cap-preserving private exchanges of length at most seven the classes are
+\[
+\begin{array}{c|l}
+\text{label}&\text{classes}\\\hline
+0 & \{1193,3153,4389,7201\}\\
+1 & \{6690\},\{17044\}\\
+2 & \{8522\},\{31744\}.
+\end{array}
+\]
+When exterior compatibility forbids label 1, there is one isolated logical state 0 (physical label 2, mask 8522), and one two-state class transition joining physical label 2 (31744) to label 0 (the four-mask class) by the square $31744\mathbin{\mathrm{xor}}7201$. Relabel physical 2 as logical 0 and physical 0 as logical 1. Thus there is a locked component allowing only logical 0 and an open component allowing both bits. The binary restriction is essential.
+
+These finite facts can be checked by enumerating all 15-bit masks and testing complement degrees and connectivity. The independent kernel-only Lean verification uses the exact degree constraints to reduce to the thirteen perfect-matching masks, filters the same Hamiltonian predicate and proves equality of the full list, and checks every allowed binary pair. It does not assume the displayed list is exhaustive.
+
+\subsection{Constructing the central word and gluing}
+Use two private symbols $p_v,q_v$ for each vertex $v$, each of framing zero. Use one looped (framing-one) symbol for each edge of $G$, with occurrences in its two endpoint blocks. The block for $v$ is, in circular order,
+\[
+       p_v,\quad [\text{all incident edge-symbol endpoints}],\quad
+       q_v,\ p_v,\ q_v.
+\]
+Here parallel edges have distinct symbols. The pair $p_v,q_v$ interlaces, different private pairs do not interlace, and an edge interlaces precisely the two corresponding $p$ symbols among private symbols. Edge-edge interlacements are unrestricted.
+
+Construct the word host of Lemma~\ref{lem:physical}. Designate a cap at one occurrence vertex of each edge-symbol square and glue a fresh copy of the capped leaf by a port bijection. The original pattern bit maps to omission of leaf edge $0$--$5$, the alternate to omission of $0$--$1$, and the unused connector omission to $0$--$9$. The gluing deletes both cap vertices and matches the three ports. The center connector is forced in every local Hamiltonian cycle, so the unused third state is forbidden. The host is connected, simple and cubic with $24|V|+20|E|$ vertices, since the center uses $12(2|V|+|E|)$ vertices and each gluing adds eight. It has an explicit Hamiltonian cycle: original center pattern, arbitrary fixed diamond paths, and the locked leaf masks. The supplied capped decomposition is a star.
+
+\begin{lemma}\label{lem:splice}
+At global exchange length cap 6 or 7, a single Hamiltonian exchange in such a tree of three-port pieces either uses a single private local exchange, or changes one seam with a four-edge cap-changing local exchange on each side.
+\end{lemma}
+\begin{proof}
+Each global Hamiltonian cycle crosses each proper three-edge cut twice and so caps to compatible local Hamiltonian cycles. Conversely these splice along the tree to one global cycle. A changed cut joins one local alternating difference cycle on each side. Each local cycle has even length at least four. A single global difference changing $k$ seams needs a connected subtree of $k+1$ touched pieces with exactly one local difference cycle per piece: any additional difference cycle remains separate since the splicing graph is a tree. The total length is at least $4(k+1)-2k=2k+4$. Thus $k\le1$ under cap seven, and $k=1$ requires two length-four differences. With no changed seam exactly one local difference can occur. Conversely compatible such local differences splice to the stated single exchange; preparations within fixed-word connected classes are independent one-piece moves.
+\end{proof}
+
+\subsection{Exact components and hardness}
+Every leaf stays within its locked or open binary component. Let $S\subseteq E$ specify the open leaves. Locked leaves fix their square to original; open leaves permit either bit and the matching square transition. At fixed $S$, contracting fixed-word leaf and diamond choices leaves exactly the feasible principal-subset graph of the induced matrix with all private symbols and the edge symbols in $S$. Both directions follow from Lemmas~\ref{lem:physical} and \ref{lem:splice}, and no additional product-connectivity assumption is made. Every private pair touched by an active edge lies in a looped support block. Untouched pairs are precisely the private pairs for isolated vertices of $(V,S)$; they are loopless alternating $2\times2$ blocks with exactly two feasible subsets, empty and full. Edge-edge interlacements among active edge symbols only join looped blocks.
+
+\begin{theorem}\label{thm:hard}
+For the constructed physical family and $L\in\{6,7\}$, all Hamiltonian exchange components are in bijection with labels
+\[
+               (S,U),\qquad S\subseteq E,\quad
+               U\subseteq \iso(V,S).
+\]
+Here $\iso(V,S)$ is the set of isolated vertices in $(V,S)$. Endpoint reachability is polynomial and connected endpoints admit polynomial-length physical routes. The count
+\[
+     C(G)=\sum_{S\subseteq E}2^{|\iso(V,S)|}
+         =\sum_{T\subseteq V}2^{|E(G[T])|}
+\]
+is $\#P$-complete under polynomial-time Turing reductions on the generated family with supplied network. Its physical capped-star input has zero closed seam voltage.
+\end{theorem}
+\begin{proof}
+The component classification follows from Theorem~\ref{thm:reach} and the sector construction: $U$ records full private pairs at isolated vertices of $(V,S)$. All other pattern degrees of freedom are connected within their looped support blocks. Private representative repair is polynomial and leaf transition preparations have constant length. A path in the algebraic model therefore yields a physical polynomial-length path, not merely implicit quotient reachability.
+
+At each seam the only two allowed words are binary, and the signed ternary turn is the difference of two integer potentials, up to fixed orientation. Consequently the sum along a closed walk is zero in every coordinate; the joint voltage rank is zero even though the star degree is unbounded.
+
+For the second count, fix $U$ first. The allowed $S$ are exactly subsets of edges whose endpoints both lie in $T=V\setminus U$. This proves the identity. Given an arbitrary simple graph $G$ with $r$ edges, for $j=0,\ldots,r$ replace each edge by $j$ distinguishable copies in the network. The physical host remains simple because copies generate separate symbols and caps. Its component count evaluates
+\[
+               P_G(2^j),\qquad P_G(X)=\sum_{T\subseteq V}X^{|E(G[T])|}.
+\]
+The degree is at most $r$, all evaluation points are distinct, and counts and rational interpolation have polynomial bit lengths (the largest physical size is $O(|V|+r^2)$). The constant coefficient counts independent sets (complements of vertex covers, equivalently satisfying assignments of a monotone 2-CNF), a classical $\#P$-complete function \cite{valiant}. This proves Turing hardness; the $j=0$ evaluation is computable directly. Membership on generated data follows by guessing the unique two subsets $S,U$ and verifying isolation. No membership of arbitrary general physical component counting is asserted.
+\end{proof}
+
+The all-locked center already has $2^{|V|}$ distinct private fixed-word classes, even before gluing choices are included. In consequence the input here is succinct physical (a polynomial-order cubic host with the supplied construction), not a polynomial-size explicitly enumerated local quotient.
+
+\section{Approximation and exact uniform component sampling}
+\begin{theorem}\label{thm:ising}
+The component count in Theorem~\ref{thm:hard} has an FPRAS. Uniform sampling of its components, with an actual Hamiltonian representative, is possible in expected polynomial bit time.
+\end{theorem}
+\begin{proof}
+Let $n=|V|,m=|E|$ for the network. Merge parallel edges into a simple graph with agreement interaction $\beta_{uv}=2^{c_{uv}/2}$ for multiplicity $c_{uv}$, and let $\lambda_v=2^{-d_G(v)/2}$. Use the Ising convention of Feng--Guo--Wang \cite{fgw}, where spin 1 is on $U=V\setminus T$:
+\[
+ W(\sigma)=\prod_{uv:\sigma_u=\sigma_v}\beta_{uv}
+                          \prod_{v:\sigma_v=1}\lambda_v
+          =2^{|E(G[T])|-m/2}.
+\]
+Indeed the exponent before simplification is $(m-|\delta(T)|-\sum_{v\in U}d_G(v))/2$. Thus
+\[
+                  C(G)=2^{m/2}Z_{\rm Ising}.
+\]
+All interactions are ferromagnetic and all fields favor spin 0, including neutral fields. The established Jerrum--Sinclair consistent-field FPRAS applies \cite{js}. The possibly algebraic parameters can also be replaced by rational multiplicative approximations of accuracy $O(\epsilon/(n+m+1))$; every positive configuration weight and hence their sum retains bounded relative error. We give a second bit-model approximation argument below.
+
+Draw an exact Ising spin configuration, then choose a uniformly random edge subset $S$ of the distinguishable edges induced by $T$. Each admissible $(T,S)$ has probability
+\[
+                 \frac{2^{|E(G[T])|}}{C(G)}
+                    2^{-|E(G[T])|}=\frac1{C(G)}.
+\]
+This is uniform on components. Obtain its Hamiltonian representative by choosing original edge-symbol bits, full private pairs at vertices of $U$, empty pairs elsewhere, fixed diamond paths, and leaf mask 8522 for $e\notin S$ or 31744 for $e\in S$. Isolation makes every full private pair feasible; the center bits are all zero so the chosen leaf states are compatible. This constructs the representative without enumerating the exchange graph or walking from a previously specified component.
+\end{proof}
+
+We detail exact bit implementation, since a floating-point realization of a perfect sampler would not prove the theorem. Remove isolated network vertices and sample their spins separately. At any remaining edge, $\beta_e\ge\sqrt2$ and $\log\beta_{\max}=O(m)$; Feng--Guo--Wang's perfect sampler for consistent fields (Theorem 1.2 and Section 5 of \cite{fgw}) has expected polynomial arithmetic runtime on these instances. Its weighted random-cluster coupling-from-the-past step can use exact rational-algebraic arithmetic in $\mathbb Q(\sqrt2)$: all weights are powers of $\sqrt2$ and acceptance odds are ratios of products and sums of such powers. In particular insertion odds for an edge of multiplicity $c$ are $\beta_e-1$ if the endpoints are connected, and
+\[
+        (\beta_e-1)\frac{1+xy}{(1+x)(1+y)}
+\]
+if distinct components have field products $x,y$. Deletion odds are the reciprocal on the deleted configuration. Cluster spin probabilities are $x/(1+x)$. With field products $2^{-a/2}$ and $0\le a\le2m$, per edge there are only $O((m+1)^2)$ possible thresholds (including clipping at one), all represented with polynomially many bits as $(a+b\sqrt2)/d$. Exact signs use integer squares when coefficients have opposite signs, never evaluating a square root numerically.
+
+For each new timestamp in the coupling-from-the-past schedule, generate one uniform real by independent fair-bit dyadic prefixes until its interval lies entirely to one side of every possible threshold for the chosen edge. Store the comparison table and reuse it at every replay of that timestamp. This is essential: independent redraws on a replay would change the coupling. With $K$ thresholds, the probability of still being unresolved after $b$ bits is at most $\min(1,2K2^{-b})$, so expected bit and integer work per new timestamp is polynomial. The records generated in the doubling schedule and their replays have expected polynomial length by the cited theorem; the decision to generate a new block is based on already generated records. Summing conditional expectations and charging the geometric schedule gives expected polynomial bit time overall. Final cluster spins use ordinary independent dyadic comparisons. This proves an exact algorithmic specialization of the known sampler, not an independent Ising mixing-time result or a measured sampler throughput claim.
+
+For an alternative bounded-time FPRAS, successively condition vertices to belong to $T$. The remaining interactions remain ferromagnetic and the complement-spin field at a residual vertex becomes $2^{-(d_{\rm residual}(v)+2d_{\rm pinned}(v))/2}$; all fields are consistent. For each next vertex the conditional inclusion probability $p_i$ is at least $1/2$ because adding that vertex never decreases weight. The chain rule gives
+\[
+                   2^m/C(G)=\prod_{i=1}^{n}p_i .
+\]
+Independent exact conditional samples yield absolute accuracy $\epsilon/(8n)$ at each $p_i$ with failure probability at most $1/(8n)$ in polynomially many draws, by Hoeffding's inequality. Substitution in the reciprocal product gives relative error at most $\epsilon$ for $0<\epsilon\le1$. Expected total bit runtime has a uniform polynomial bound, since all field exponents remain at most $2m$. Truncate at eight times that bound, losing probability at most $1/8$ by Markov's inequality, and take the median of independent repetitions to amplify confidence. This also establishes an FPRAS entirely in an exact bit model, without requiring any representation convention from the Jerrum--Sinclair input model.
+
+\section{Verification, prior work, and scope}
+The accompanying bundle contains three kernel-only Lean verification groups: the framed-word algebraic local recurrence and pivot facts (three reports), the boundary rebase and row-basis interfaces (four reports), and the exhaustive original finite leaf predicates and binary moves (seven reports). The last proof uses explicit degree branching and kernel checking on thirteen perfect matchings, proving the full eight-mask list and all binary exchange pairs. There are no admitted or native computation axioms in the released Lean reports; Lean 4.19.0 is used with warnings as errors. Mathematical proofs supply the full graph correspondence, counting reductions, polynomial runtime and bit-sampling guarantees; none of these are claimed as end-to-end machine formalized.
+
+The exact independent audits cover 33,867 symmetric matrices, 516,148 feasible states, 42,941,492 pivot comparisons, 900 diagrams and 102,200 circuit states, 26 physical hosts and 848,258 raw exchange pairs; 1,099 further matrices and 84,751 prescribed assignments, 149,810 rebased patterns and 4,044 conditional determinant counts. For the star family there are 98 networks, 69,152 directly enumerated sector states and 75 exact interpolations. A separate complete small-host audit enumerates all compatible raw Hamiltonian cycles on 24-, 48- and 68-vertex hosts including their diamond and leaf choices, and independently checks every simple length-four or length-six cycle flip: 42,016 states, 995,520 proposed cycles and 286,784 undirected exchange edges with exact labels. The Ising algebraic audit checks 77 networks, 1,122 spin sets, 2,754 labels, 292 favorable pinning identities, 772 cluster marginal identities, 1,502 odds ratios and 22,530 exact dyadic comparisons. These are finite supplementary tests, not proofs of uniform asymptotic guarantees or a performance measurement of a random sampler.
+
+The circuit-nullity identity, principally unimodular circle orientation and orientable determinant counting, the external $\#P$-complete source problems, and the Ising algorithms are established prior work. The contributions here are the physical cubic representation, binary principal-minor connectivity theorem and explicit physical counting and sampling separations. We do not claim global component membership in $\#P$ for arbitrary implicit graphs, a polynomial explicit-size quotient for the hard star, a uniform sampler of Hamiltonian cycles, shortest-distance optimality, or P versus NP separation. There is no claim of exhaustive literature priority.
+
+\paragraph{Disclosure.} Mathematical research, formalization, independent computational review and manuscript preparation used substantial AI assistance. This is an unrefereed preprint; the author is responsible for its claims.
+
+\begin{thebibliography}{10}
+\bibitem{traldi} L. Traldi, Binary nullity, Euler circuits and interlace polynomials, \emph{European J. Combin.} 32 (2011), 944--950. \href{https://doi.org/10.1016/j.ejc.2011.02.004}{\nolinkurl{doi:10.1016/j.ejc.2011.02.004}}.
+\bibitem{whistler} W. Whistler, Counting spanning quasi-trees of ribbon graphs: determinants and \#P-completeness, 2026, Theorems A and C. \href{https://arxiv.org/abs/2607.19713v2}{arXiv:2607.19713v2}.
+\bibitem{ge} Q. Ge and D. \v{S}tefankovi\v{c}, The complexity of counting Eulerian tours in 4-regular graphs, \emph{Algorithmica} 63 (2012), 588--601. \href{https://arxiv.org/abs/1009.5019}{arXiv:1009.5019}.
+\bibitem{valiant} L. G. Valiant, The complexity of enumeration and reliability problems, \emph{SIAM J. Comput.} 8 (1979), 410--421. \href{https://doi.org/10.1137/0208032}{\nolinkurl{doi:10.1137/0208032}}.
+\bibitem{js} M. Jerrum and A. Sinclair, Polynomial-time approximation algorithms for the Ising model, \emph{SIAM J. Comput.} 22 (1993). \href{https://doi.org/10.1137/0222066}{\nolinkurl{doi:10.1137/0222066}}.
+\bibitem{fgw} W. Feng, H. Guo and J. Wang, Sampling from the ferromagnetic Ising model with external fields, Theorem 1.2 and Section 5, \url{https://homepages.inf.ed.ac.uk/hguo/papers/ferro-ising-field.pdf}; journal version, \emph{Inform. Comput.} 294 (2023), 105066, \href{https://doi.org/10.1016/j.ic.2023.105066}{\nolinkurl{doi:10.1016/j.ic.2023.105066}}.
+\end{thebibliography}
+\end{document}
+
