@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aliaksei Bondarionok},pdftitle={Parameterized complexity of chain-bag recognition}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CB}{\textup{\textsc{Chain-Bags}}}
+\newcommand{\TCG}{\textup{\textsc{TCG}}}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Parameterized Complexity of Chain-Bag Recognition:\\Single-Exponential Row Weight and XALP-Complete Height}
+\author{Aliaksei Bondarionok}
+\date{1 January 2027 \quad (unrefereed preprint, version 1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary matrix defines its intent lattice by intersections of rows, with the full column set as the empty intersection. Chain-bag recognition asks whether the undirected cover graph of this lattice has a tree decomposition whose bags are chains. We give a single-exponential fixed-parameter algorithm by the smaller of the maximum row and column weights, improving a previous XP bound. On chordal bipartite inputs, a $\Gamma$-free order allows chains within one row to be encoded by their minima and cardinalities; there are at most $1+4m8^r$ nonempty chains for $m$ rows of maximum weight $r$. A direct block dynamic program then yields running time $2^{O(r)}(m+n+1)^{O(1)}$. In contrast, parameterization by lattice height is XALP-complete under parameterized logarithmic-space reductions, even with a supplied $\Gamma$-free ordering for hardness. Membership holds for arbitrary explicitly given binary matrices, without a promised ordering. It uses the known bound on minimal generators of contexts without a three-element contranominal scale and a nondeterministic auxiliary-stack traversal of the block recurrence. Lean 4.19 verifies the core intent, encoding and reduction statements; the global counting, algorithm and complexity-class proofs are written mathematical arguments.
+\end{abstract}
+
+\section{Definitions and main results}
+Let $A$ have row supports $R_1,\ldots,R_m\subseteq U=[n]$. Write
+\[
+ \I(A)=\{\bigcap_{i\in F}R_i:F\subseteq[m]\},\qquad
+ \bigcap_{i\in\varnothing}R_i=U ,
+\]
+ordered by inclusion. Its height $h$ is the maximum cardinality of a chain (thus a one-element lattice has height one). Let $G$ denote the undirected cover graph of this order. The problem \CB{} asks whether $G$ has a finite tree decomposition with every bag a chain. Equivalently, $G$ has a chordal completion using only comparable pairs \cite{chain,complexity}: making occurrence subtrees adjacent when they intersect gives a chordal graph \cite{gavril}, and a clique decomposition of a chordal graph gives the reverse implication. The width of a bag here is its antichain width in the lattice, not the size of a treewidth bag.
+
+Let $r_R=\max_i|R_i|$ and $r_C$ be the maximum column weight, with an empty maximum defined to be zero. The order of intents of a matrix is anti-isomorphic to that of its transpose: a column intent corresponds to the set of all rows containing it, and the formal-concept closure gives the inverse. Cover graphs and chain bags are invariant under this duality.
+
+Write $\Gamma=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ in the specified row and column orders. The classical characterizations of totally balanced matrices identify chordal bipartite incidence graphs with matrices admitting a $\Gamma$-free order \cite{anstee,hks,lubiw}. Chain bags imply chordal bipartiteness \cite{chain}: the property is hereditary under row and column deletion, and the submatrix of an induced long incidence cycle is an obstruction. We use this necessary condition, not the false converse.
+
+\begin{theorem}\label{thm:weight}
+On arbitrary explicit binary matrices, \CB{} can be decided in
+\[
+      2^{O(r)}(m+n+1)^{O(1)},\qquad r=\min(r_R,r_C).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:height}
+For arbitrary explicit binary matrices, \CB{} parameterized by $h$ is XALP-complete under parameterized logarithmic-space reductions. Hardness holds even for square matrices written in a $\Gamma$-free order. The problem on explicitly given finite posets parameterized by their height is also XALP-complete.
+\end{theorem}
+
+The second result is a classification, not an unconditional proof of non-FPT: in particular FPT by height would imply $\mathrm{W}[1]=\mathrm{FPT}$. Neither result asserts hardness for fixed height, a lower bound under ETH, a decision algorithm for arbitrary antichain bag-width, or a resolution of P versus NP. The results refine earlier NP-completeness and XP bounds \cite{complexity}.
+
+\section{Enumerating chains by row weight}
+The algorithm first rejects matrices that are not chordal bipartite. Polynomial recognition suffices. For completeness, one can search over induced four-vertex paths $a,b,c,d$ in the bipartite incidence graph. Delete $b,c$ and their neighbors other than $a,d$; then ask whether $a,d$ remain connected. A shortest residual path is induced, has odd length at least three, and has no internal vertex adjacent to $b$ or $c$. Together with the original path it forms an induced cycle of length at least six. Conversely four consecutive vertices of any long induced cycle give such a residual path around the other side. This test is polynomial and also uses logarithmic workspace with undirected logspace connectivity \cite{reingold}. If a dimension is zero the answer is affirmative because the intent lattice has one element.
+
+After rejection, assume a $\Gamma$-free row and column order. We need only its existence for counting; the actual solver need not compute it. Work by rows after transposing if appropriate.
+
+\begin{lemma}\label{lem:min}
+In a $\Gamma$-free order, two nonempty intents having the same minimum column are comparable by inclusion. In particular the minimum and cardinality uniquely determine such an intent.
+\end{lemma}
+\begin{proof}
+Suppose incomparable intents $X,Y$ have minimum $j$. Choose $c\in X\setminus Y$ and $d\in Y\setminus X$. Both exceed $j$. Some defining row for $X$ misses $d$, and some defining row for $Y$ misses $c$. Both contain $j$. If the former row comes first, the columns $j,c$ give $\Gamma$; if the latter row comes first, the columns $j,d$ give $\Gamma$. The rows are distinct. This contradiction proves comparability, and equal cardinalities then force equality.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+If $A$ is chordal bipartite and $r=r_R$, the number $q$ of intents and the number $\lambda$ of nonempty chains satisfy
+\[
+               q\le 1+m2^r,\qquad \lambda\le 1+4m8^r .
+\]
+\end{lemma}
+\begin{proof}
+Every proper intent is contained in at least one row: a nonempty family of rows defines it. Thus there are at most $m2^r$ proper intents plus the global top.
+
+Every nonempty chain except the singleton top has a greatest proper intent, hence all its proper members lie in a single row $R$ of size $t\le r$. Temporarily discard the empty intent and the top if they occur (if they coincide, discard that single element). Write the surviving chain as $X_1\subsetneq\cdots\subsetneq X_k$. Let $s_i=|X_i|$ and let $u_i$ be the one-based rank in $R$ of the minimum column of $X_i$ in the $\Gamma$ order. Then $s_i$ strictly increase in $[t]$ and $u_i$ weakly decrease in $[t]$. Encode the first sequence by its subset of $[t]$, and the second by the subset of $[0,2t-1]$ with entries
+\[
+                     v_i=t-u_i+i-1 .
+\]
+The $v_i$ strictly increase, so sorting both subsets recovers both ordered sequences and $u_i=t+i-1-v_i$. By Lemma~\ref{lem:min}, this determines each $X_i$. Including the case $k=0$, the number of codes is at most $2^t2^{2t}=8^t$. Optional empty and top membership contributes a factor at most four. Each row contributes at most $4\cdot8^r$ chains, and the singleton top accounts for the leading one. Overcounting across rows only increases the bound.
+\end{proof}
+
+This sharper chain count uses chordal bipartiteness only after rejection. It is not claimed for all binary matrices without preprocessing.
+
+\section{The direct block algorithm}
+Given the explicit list of intents, compute strict inclusion and covers by coordinate scans. Enumerate all actual chains by starting with singletons and appending only a strictly greater intent to their current maximum. Each nonempty chain appears exactly once. Enumerate intents output-sensitively as well: start with $U$, process each row, add intersections of that row with all intents obtained so far, and remove duplicates. These procedures take polynomial time in $m+n+1$, $q$ and $\lambda$, rather than enumerating arbitrary row subsets or arbitrary subsets of intents.
+
+\begin{lemma}\label{lem:block}
+Let $G$ be the cover graph of a finite poset. For a chain $S$ and a nonempty connected component $C$ of $G-S$ with neighborhood $N_G(C)=S$, let $F(S,C)$ be feasibility of a chain-bag decomposition of $G[S\cup C]$ with a distinguished bag containing $S$. Then $F(S,C)$ holds exactly if there is a chain $K$ with
+\[
+ S\subseteq K\subseteq S\cup C,\qquad K\cap C\ne\varnothing,
+\]
+such that for every connected component $D$ of $G[C\setminus K]$, $F(N_G(D),D)$ holds. For empty interior the answer is true. A child $D$ is a component of both $G-K$ and $G-N_G(D)$, and $N_G(D)\subseteq K$.
+\end{lemma}
+\begin{proof}
+If the subproblems are feasible, use $K$ as a bag and attach each child decomposition at its distinguished bag. All cover edges are preserved and a vertex in two children must lie in $K$, hence its occurrence subtree stays connected.
+
+Conversely, in a feasible decomposition rooted at a distinguished bag containing $S$, the union of occurrence subtrees of vertices of $C$ is connected since $C$ is connected. Let $t$ be its nearest node to the root. Every $s\in S$ has a neighbor in $C$, so some bag in this connected union contains $s$ together with its neighbor, and the path to the root passes through $t$. Hence the bag at $t$ contains all of $S$ and some vertex of $C$. Its restriction to $S\cup C$ is an admissible $K$. For each $D$, restrict the original bags to $D\cup N_G(D)$ and root at $t$. This supplies the required distinguished bag. Finally, all edges leaving $C$ go to $S\subseteq K$, and distinct components of $C\setminus K$ have no mutual edges. Thus $N_G(D)\subseteq K$, and there are no edges leaving $D$ except those to its neighborhood.
+\end{proof}
+
+Start with $S=\varnothing$ and each component of $G$. Apply Lemma~\ref{lem:block} bottom-up with memoization: every non-root state is a component of $G-K$ for some enumerated chain $K$, together with its actual neighborhood (not necessarily all of $K$). The number of possible states is consequently at most $q(\lambda+1)$. Interior sizes strictly decrease. Scan every candidate chain and compute components and neighborhoods in polynomial time in $q$ for each state, using explicit bit strings for membership and comparability. This proves time polynomial in $q$, $\lambda$ and $m+n+1$, with a constant exponent. Substituting Lemma~\ref{lem:count} proves Theorem~\ref{thm:weight}.
+
+The recurrence is a direct use of tree-decomposition projection and gluing. It is consistent with the usual potential-maximal-clique approach to triangulation \cite{bt}, but the correctness proof needs no theorem about potential maximal cliques and does not enumerate arbitrary fill edges.
+
+\section{Height hardness}
+The source problem \TCG{} asks whether a properly vertex-colored simple graph admits a chordal completion that adds no edge within a color class. By de Vlas it is XALP-complete when parameterized by the number $k$ of distinct colors, under parameterized logarithmic-space reductions \cite{devlas}. Hardness for each $\mathrm{W}[t]$ was proved previously \cite{bfhww}. We use the existing lattice lift \cite{complexity}, whose generic equivalence (not merely its SAT specialization) is verified in the accompanying Lean source.
+
+Relabel used colors to $0,\ldots,k-1$ and orient each edge from lower to higher color. For a graph with $v$ vertices and $e$ edges, the poset has $k+1+v+e$ elements. The table gives lower and upper levels and optional lower and upper vertex endpoints:
+\[
+\begin{array}{c|cccc}
+ x&L(x)&U(x)&a(x)&b(x)\\\hline
+ s_i&i&i&-&-\\
+ v_u&c(u)&c(u)+1&u&u\\
+ e_{uv}&c(u)&c(v)+1&u&v
+\end{array}
+\]
+The order is
+\[
+ x\le y\quad\Longleftrightarrow\quad
+ U(x)\le L(y)\ \ \text{or}\ \ b(x)=a(y)\text{ is a vertex}\
+ \ \text{or}\ \ x=y\text{ is an edge element}.
+\]
+The prior lift proof establishes a lattice with top $s_k$, and equivalence of \TCG{} with chain bags. Briefly, a colored chordal completion extends by making separators adjacent to comparable elements and putting each edge element adjacent to its two ends; the edge elements can be eliminated first. Conversely the induced completion on vertex elements is properly colored, since equal colors are incomparable. The path through the separator chain between the ends of an edge element forces the corresponding edge of the source in any chordal sandwich: the internal path vertices are incomparable to the edge element, so the absence of the endpoint chord creates an induced cycle. All rows of the principal-ideal incidence matrix $A_G[r,x]=[x\le r]$ are principal ideals. As the poset is a finite lattice, their arbitrary intersections are exactly these principal ideals. Thus the intent lattice of $A_G$ is the poset itself, not a quotient or a different order.
+
+For strict comparable elements the rank $L(x)+U(x)$ strictly increases and is in $[0,2k]$. Hence the actual intent height is at most $2k+1$. Taking one vertex per used color and interleaving $s_0,v_0,s_1,\ldots,v_{k-1},s_k$ attains it.
+
+For the resource bound, enumerate the elements and recover their levels and endpoints by deterministic logarithmic-space scans of an explicit colored-graph input. Relabel colors by first occurrence (compare label strings by counter scans), test properness, and enumerate oriented edges in a fixed order. Each output matrix bit requires only the displayed order test. Write rows in increasing key $L(r)(q+1)+\mathrm{id}(r)$ and columns in increasing key $(k-U(x))(q+1)+\mathrm{id}(x)$, where $q=k+1+v+e$. Both keys are injective and polynomially bounded; scanning for their ranks uses logarithmic workspace, and the prior $\Gamma$-free ordering proof \cite{complexity} applies. This is an explicit square matrix of $q^2$ entries. A nonproper input may be sent to the fixed negative image of an alternating two-colored four-cycle, for which no proper chordal completion exists. Hence this reduction is a parameterized logarithmic-space reduction even when supplying the ordered matrix, with height bounded by $\max(5,2k+1)$. It proves the hardness in Theorem~\ref{thm:height} as well as the corresponding hardness on explicit posets.
+
+\section{Order-independent XALP membership}
+For unrestricted matrices a list of all intents need not be polynomial in the input length. We avoid both materializing an exponential lattice and computing a $\Gamma$ order.
+
+\begin{lemma}\label{lem:pair}
+If an incidence graph has no induced six-cycle, every intent is either the empty-family intersection $U$, one of the rows, or the intersection of two distinct rows.
+\end{lemma}
+\begin{proof}
+This is the three-element contranominal-scale case of the minimal-generator theorem of Albano and Chornomaz \cite{albano}. For a direct argument choose a shortest row family defining an intent. Each member has a private missing column, present in every other defining row. These columns are distinct. If there are at least three defining rows, any three of them and their three private missing columns give the $3\times3$ off-diagonal-one, diagonal-zero matrix. Its incidence graph is an induced six-cycle, contradiction.
+\end{proof}
+
+Reject an induced six-cycle by six logarithmic-space counters, which is sound by the necessary chordal-bipartite condition. On any remaining input (even one with longer holes), Lemma~\ref{lem:pair} gives at most $1+m+\binom m2$ candidates. Each candidate is an actual intent; a bit of a candidate is determined by at most two entry lookups, or the top convention. Deduplicate by repeated equality scans and retain the first ID for each subset. Every canonical ID has $O(\log N)$ bits for explicit input length $N$ (when dimensions are nonzero). Inclusion is one scan, and cover adjacency is tested by checking that there is no strict intermediate candidate. This supplies a polynomial-size graph with adjacency and order queries in deterministic logarithmic workspace, without sorting rows or columns. Degenerate zero-dimensional cases are handled first.
+
+We use XALP with its nondeterministic auxiliary-stack characterization: ordinary workspace $f(h)\log N$, time $f(h)N^{O(1)}$, and a last-in-first-out auxiliary stack \cite{xalp}. Here is the algorithm.
+
+At a block $(S,C)$ store the at most $h$ IDs in the chain $S$ and the least-ID representative of $C$. Connectivity in $G-S$ to this representative determines membership in $C$. Reingold's algorithm \cite{reingold} with the logspace adjacency oracle and scans of $S$ fits in $O((h+1)\log N)$ ordinary workspace and polynomial time up to a factor depending on $h$. Guess a chain $K$, checking distinctness, pairwise comparability, containment in $S\cup C$, inclusion of $S$, and nonempty intersection with $C$. Each valid partial chain has at most $h$ entries, so no bound external to the input is needed: an invalid additional entry is rejected before growing the frame. Termination of guessing is part of the nondeterministic choice. At most $q$ successful insertions are possible even without the height bound.
+
+Scan all components of $C\setminus K$ by their representatives; compute the child boundary by neighborhood scans. Push the current frame on the stack, recursively verify the child, and pop on success. Each child must succeed; nondeterminism only chooses bags, not which obligations to skip. The root loop runs over components with empty boundary. By Lemma~\ref{lem:block} an accepting computation exists exactly when the decomposition exists.
+
+Each visited recursive node consumes a vertex from its interior because $K$ meets $C$. Consumed vertices never return to a descendant interior, and sibling interiors are disjoint. Thus on every computation branch at most $q$ recursive nodes can be processed (including rejecting partial computations). Polynomial-time scans per node and stack operations on frames of size $O((h+1)\log N)$ give the required time and ordinary-space bounds. This establishes XALP membership for arbitrary explicit matrices, not just promised $\Gamma$-free instances. For an explicitly given finite poset, inclusion and cover queries are already logspace-accessible by scanning the order; the same proof applies. Together with Section 4 this completes Theorem~\ref{thm:height}.
+
+\section{Verification and limitations}
+The accompanying verification bundle includes the unchanged original \texttt{NPCompleteness.lean} (the same source as \cite{complexity}), the row-weight source, and three extensions replayed by inserting the exact statements inside the original namespace. Lean 4.19.0 checks the proper-intent row witness, chain locality and child boundary, the same-minimum comparison and minimum/cardinality key injection, strict rank and actual height bound, the ordered suffix lemma, and the pair-intersection lemma on the original intent definitions. The scripts compile with warnings as errors and compare the recorded axiom reports. There are 23 new reported statements across the four suites, in addition to three replays of the original 26 reports. All four exact replays passed. The permitted axiom reports contain only the standard Lean axioms, or no axioms.
+
+The finite independent checks include:
+\begin{itemize}
+\item 1,865 row-weight contexts comparing direct and earlier methods, including transpose and zero-dimensional cases;
+\item 17,427 ordered or sampled contexts with 390,989 nonempty chains and 142,777 row-local codes; 4,908 arbitrary matrix solver comparisons including 186 rejected non-chordal-bipartite matrices;
+\item 880 colored graphs, 45,031 strict-order comparisons and 9,809 accepting stack-tree nodes, plus 761 ordered contexts;
+\item all 65,536 labeled $4\times4$ matrices for the order-independent pair oracle, including 57,904 six-cycle-free contexts, and 768 further rectangular cases.
+\end{itemize}
+Finite checks do not establish asymptotic complexity. The counting of codes, resource analysis of the algorithm and auxiliary-stack machine, use of classical $\Gamma$ ordering, and external source hardness remain mathematical arguments with stated prerequisites. This is not a machine formalization of XALP itself. The earlier general-width questions are distinct: the present results concern width one only. We make no priority claim beyond locating and crediting the applicable earlier theorems.
+
+\paragraph{Disclosure.} Substantial AI assistance was used in developing proofs, implementations, formal verification and drafting. The author is responsible for the preprint. The code, exact proof sources, logs and reproducibility steps accompany this release.
+
+\begin{thebibliography}{99}
+\bibitem{chain} A. Bondarionok, \emph{Chain bags in concept lattices: a six-by-six obstruction and small-side classification}, unrefereed preprint, 20 Dec. 2026. \url{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-Obstructions}.
+\bibitem{complexity} A. Bondarionok, \emph{NP-completeness of chain-bag recognition on totally balanced matrices}, unrefereed preprint, 25 Dec. 2026. \url{https://github.com/alluckyone/Results/tree/main/Papers/Chain-Bag-NP-Completeness}.
+\bibitem{gavril} F. Gavril, The intersection graphs of subtrees in trees are exactly the chordal graphs, \emph{J. Combin. Theory B} 16 (1974), 47--56.
+\bibitem{anstee} R. P. Anstee and M. Farber, Characterizations of totally balanced matrices, \emph{J. Algorithms} 5 (1984), 215--230. \href{https://doi.org/10.1016/0196-6774(84)90028-2}{\nolinkurl{doi:10.1016/0196-6774(84)90028-2}}.
+\bibitem{hks} A. J. Hoffman, A. W. J. Kolen and M. Sakarovitch, Totally-balanced and greedy matrices, \emph{SIAM J. Alg. Discr. Meth.} 6 (1985), 721--730. \href{https://doi.org/10.1137/0606070}{\nolinkurl{doi:10.1137/0606070}}.
+\bibitem{lubiw} A. Lubiw, Doubly lexical orderings of matrices, \emph{SIAM J. Comput.} 16 (1987), 854--879. \href{https://doi.org/10.1137/0216057}{\nolinkurl{doi:10.1137/0216057}}.
+\bibitem{bt} V. Bouchitt\'e and I. Todinca, Treewidth and minimum fill-in: grouping the minimal separators, \emph{SIAM J. Comput.} 31 (2001). \href{https://doi.org/10.1137/S0097539799359683}{\nolinkurl{doi:10.1137/S0097539799359683}}.
+\bibitem{devlas} J. M. de Vlas, On the parameterized complexity of the perfect phylogeny problem, SOFSEM 2024, Theorem 3.3. \href{https://doi.org/10.1007/978-3-031-52113-3_12}{\nolinkurl{doi:10.1007/978-3-031-52113-3_12}}; \href{https://arxiv.org/abs/2305.02800v2}{arXiv:2305.02800v2}.
+\bibitem{bfhww} H. L. Bodlaender, M. R. Fellows, M. T. Hallett, H. T. Wareham and T. J. Warnow, The hardness of perfect phylogeny, feasible register assignment and other problems on thin colored graphs, \emph{Theor. Comput. Sci.} 244 (2000), 167--188. \href{https://doi.org/10.1016/S0304-3975(98)00342-9}{\nolinkurl{doi:10.1016/S0304-3975(98)00342-9}}.
+\bibitem{albano} A. Albano and B. Chornomaz, Why concept lattices are large: extremal theory for the number of minimal generators and formal concepts, CLA 2015, Lemma 1 and Theorem 2. \url{https://cla.inf.upol.cz/papers/cla2015/paper6.pdf}. Journal version, \emph{Linear Multilinear Algebra} 65 (2017), 440--457, \href{https://doi.org/10.1080/03081079.2017.1354798}{\nolinkurl{doi:10.1080/03081079.2017.1354798}}.
+\bibitem{xalp} H. L. Bodlaender, C. Groenland, H. Jacob, Marcin Pilipczuk and Micha\l{} Pilipczuk, On the complexity of problems on tree-structured graphs, IPEC 2022. \href{https://doi.org/10.4230/LIPIcs.IPEC.2022.6}{\nolinkurl{doi:10.4230/LIPIcs.IPEC.2022.6}}.
+\bibitem{reingold} O. Reingold, Undirected connectivity in log-space, \emph{J. ACM} 55 (2008). \href{https://doi.org/10.1145/1391289.1391291}{\nolinkurl{doi:10.1145/1391289.1391291}}.
+\end{thebibliography}
+\end{document}
+
